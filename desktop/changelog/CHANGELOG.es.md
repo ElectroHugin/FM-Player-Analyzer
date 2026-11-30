@@ -21,3 +21,5 @@
 - Mejor XI de FM27: un jugador puede cubrir un puesto fuera de sus demarcaciones en una de las dos alineaciones, para que los puestos ya no queden vacíos solo porque nadie tiene ambas demarcaciones. Su valor allí se reduce (factor 0,80, Ajustes → Plantilla y análisis); el rol aparece rayado.
 - Los jugadores también se valoran para roles que no tienen asignados cuando la alineación los necesita.
 - Vista combinada: un puesto libre con y sin posesión aparece como un solo recuadro, y los puestos libres ya no dibujan líneas de unión.
+- El perfil de valoración de FM27 «DWRS FM27 · harvestgreen22» usa las nuevas mediciones de harvestgreen22: niveles de atributo de 1 a 20 (antes hasta 18), partidos contra los 19 equipos de la Premier League con sus tácticas reales. Velocidad y Aceleración siguen contando más; Sacrificio cuenta menos, Recuperación física y Centros ya no cuentan, Decisiones ahora sí.
+- Las partidas con este perfil pasan a los nuevos datos y se recalculan una vez. Los perfiles editados conservan tus cambios; «Restaurar original» da los nuevos datos.

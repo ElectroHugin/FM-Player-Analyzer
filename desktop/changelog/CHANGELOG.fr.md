@@ -21,3 +21,5 @@
 - Meilleur XI FM27 : un joueur peut dépanner à une place hors de ses postes dans l'une des deux compositions, pour que des places ne restent plus vides simplement parce que personne n'a les deux postes. Sa valeur y est réduite (facteur 0,80, Paramètres → Effectif et analyse) ; le rôle apparaît hachuré.
 - Les joueurs sont aussi évalués pour des rôles qui ne leur sont pas attribués quand la composition en a besoin.
 - Vue combinée : une place libre avec et sans ballon s'affiche dans une seule case, et les places libres ne tracent plus de lignes de liaison.
+- Le profil de notation FM27 « DWRS FM27 · harvestgreen22 » utilise les nouvelles mesures de harvestgreen22 : niveaux d'attribut de 1 à 20 (jusqu'ici jusqu'à 18), matchs contre les 19 clubs de Premier League avec leurs vraies tactiques. Vitesse et Accélération comptent toujours le plus ; Volume de jeu compte moins, Qualités phys. nat. et Centres ne comptent plus, Décisions compte désormais.
+- Les sauvegardes utilisant ce profil passent aux nouvelles données et sont recalculées une fois. Les profils modifiés gardent vos changements ; « Restaurer l'original » donne les nouvelles données.

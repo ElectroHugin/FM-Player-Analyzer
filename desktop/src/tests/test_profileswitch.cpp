@@ -67,7 +67,8 @@ private slots:
         QString error; const auto profiles = loadBuiltinRatingProfiles(&error);
         QVERIFY2(error.isEmpty(), qPrintable(error)); QCOMPARE(profiles.size(), 2);
         QCOMPARE(profiles[0].attributes.size(), kAttrCount);
-        QVERIFY(profiles[1].attributes.value(QStringLiteral("Natural Fitness")).weight > 0);
+        QVERIFY(profiles[1].attributes.value(QStringLiteral("Pace")).weight > 0);
+        QCOMPARE(profiles[1].attributes.value(QStringLiteral("Natural Fitness")).weight, 0.0);
     }
     void initTestCase()
     {

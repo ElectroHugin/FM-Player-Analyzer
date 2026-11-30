@@ -21,3 +21,5 @@
 - FM27 Best XI: Ein Spieler kann in einer der beiden Aufstellungen auf einem Platz außerhalb seiner Positionen aushelfen, damit Plätze nicht mehr leer bleiben, nur weil niemand beide Positionen hat. Sein Wert dort wird verringert (Faktor 0,80, Einstellungen → Kader und Analyse); die Rolle erscheint schraffiert.
 - Spieler werden auch für Rollen bewertet, die ihnen nicht zugewiesen sind, wenn die Aufstellung sie braucht.
 - Kombinierte Ansicht: Ein Platz, der mit und ohne Ball frei ist, erscheint als ein Kasten, und freie Plätze zeichnen keine Verbindungslinien mehr.
+- FM27-Bewertungsprofil „DWRS FM27 · harvestgreen22“ nutzt die neuen Messungen von harvestgreen22: Attributwerte 1 bis 20 (bisher bis 18), Spiele gegen alle 19 Premier-League-Teams mit ihren echten Taktiken. Schnelligkeit und Antritt zählen weiter am meisten; Einsatzfreude zählt weniger, Grundfitness und Flanken zählen nicht mehr, Entscheidungen jetzt schon.
+- Spielstände mit diesem Profil wechseln auf die neuen Daten und rechnen einmal neu. Bearbeitete Profile behalten deine Änderungen; „Original wiederherstellen“ liefert die neuen Daten.

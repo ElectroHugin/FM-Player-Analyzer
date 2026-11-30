@@ -30,7 +30,25 @@ QString RatingProfileLibrary::seedBuiltins(const QList<RatingProfile> &profiles)
 {
     auto candidate = *this;
     for (const auto &profile : profiles) {
-        if (candidate.m_originals.contains(profile.id)) continue;
+        if (candidate.m_originals.contains(profile.id)) {
+            // Newer built-in data (an application update) replaces the original.
+            // An unedited profile follows it under its current name; an edited
+            // one keeps the user's changes, "Restore original" uses the new data.
+            const auto previous = candidate.m_originals.value(profile.id);
+            if (!profile.origin.startsWith(QStringLiteral("builtin-"))
+                || previous.revision() == profile.revision())
+                continue;
+            const auto error = profile.validate(); if (!error.isEmpty()) return error;
+            const auto current = candidate.m_profiles.constFind(profile.id);
+            if (current != candidate.m_profiles.constEnd() && current->revision() == previous.revision()) {
+                auto updated = profile; updated.name = current->name;
+                candidate.m_profiles.insert(profile.id, updated);
+            }
+            candidate.m_originals.insert(profile.id, profile);
+            if (!candidate.m_snapshots.contains(profile.revision()))
+                candidate.m_snapshots.insert(profile.revision(), profile);
+            continue;
+        }
         const auto error = candidate.insert(profile); if (!error.isEmpty()) return error;
     }
     *this = std::move(candidate); return {};
