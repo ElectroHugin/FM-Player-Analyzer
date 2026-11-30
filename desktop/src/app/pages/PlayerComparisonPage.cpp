@@ -464,7 +464,15 @@ void PlayerComparisonPage::rebuildComparison()
          }},
     };
 
-    m_detailTable->setRowCount(static_cast<int>(infoRows.size()) + kAttrCount);
+    // Hidden attributes (opt-in) only when one of the players has a value.
+    QList<int> shownAttributes;
+    for (int attrIndex = 0; attrIndex < kAttrCount; ++attrIndex) {
+        if (!isHiddenAttribute(attrIndex)
+            || std::any_of(players.begin(), players.end(),
+                           [attrIndex](const Player *p) { return p->hasAttr(attrIndex); }))
+            shownAttributes << attrIndex;
+    }
+    m_detailTable->setRowCount(static_cast<int>(infoRows.size()) + int(shownAttributes.size()));
     QStringList rowLabels;
     int row = 0;
     for (const InfoRow &info : infoRows) {
@@ -486,7 +494,7 @@ void PlayerComparisonPage::rebuildComparison()
         }
         ++row;
     }
-    for (int attrIndex = 0; attrIndex < kAttrCount; ++attrIndex) {
+    for (const int attrIndex : shownAttributes) {
         rowLabels << GameTerms::attribute(attrNames()[attrIndex]);
         int column = 0;
         for (const Player *player : players) {

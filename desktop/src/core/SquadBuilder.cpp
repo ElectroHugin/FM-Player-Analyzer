@@ -79,6 +79,7 @@ void SquadBuilder::reloadConfig()
     m_goalkeeperCap = m_config.ageThreshold(QStringLiteral("goalkeeper"));
     m_naturalPosMultiplier = m_config.selectionBonus(QStringLiteral("natural_position"));
     m_offPositionFactor = m_config.offPositionFactor();
+    m_familiarity = m_config.familiarityCurve();
 
     m_aptWeights.clear();
     for (const QString &apt : fieldPlayerAptOptions())
@@ -646,6 +647,7 @@ TwoPhaseSquadResult SquadBuilder::calculateTwoPhaseSquad(const std::vector<const
         double score = 0.0;  // rating x playing-time weight x natural bonus
         QString apt;
         bool offPosition = false; // stand-in without the slot's position
+        double positionFactor = 1.0; // familiarity curve or off-position factor
     };
     // Game positions per slot, built once per call (not per player).
     QHash<QString, QStringList> allowedBySlot;
@@ -687,10 +689,26 @@ TwoPhaseSquadResult SquadBuilder::calculateTwoPhaseSquad(const std::vector<const
         const QStringList &allowed = allowedBySlot[slot];
         const bool fits = std::any_of(allowed.cbegin(), allowed.cend(),
                                       [&](const QString &position) { return own.contains(position); });
+        // Familiarity with the slot's positions (FM27 save): the best value
+        // among them sets the factor (curve), below its lowest value the slot
+        // is closed. Unknown values (exports): a stand-in gets the off-position
+        // factor. Goalkeepers stay strict either way.
+        const bool goalkeeper = slot == QLatin1String("GK")
+                                || own.contains(QStringLiteral("GK")) || own.isEmpty();
+        const bool rated = PositionFamiliarity::known(player.positionRatings);
+        double positionFactor = 1.0;
         if (!fits) {
-            const bool goalkeeper = slot == QLatin1String("GK")
-                                    || own.contains(QStringLiteral("GK")) || own.isEmpty();
-            if (goalkeeper || m_offPositionFactor <= 0.0)
+            if (goalkeeper)
+                return std::nullopt;
+            positionFactor = rated ? m_familiarity.factor(PositionFamiliarity::best(player.positionRatings, allowed))
+                                   : m_offPositionFactor;
+            if (positionFactor <= 0.0)
+                return std::nullopt;
+        } else if (rated && !goalkeeper) {
+            const int best = PositionFamiliarity::best(player.positionRatings, allowed);
+            if (best > 0)
+                positionFactor = m_familiarity.factor(best);
+            if (positionFactor <= 0.0)
                 return std::nullopt;
         }
         const QString role = lineUp.value(slot);
@@ -701,11 +719,14 @@ TwoPhaseSquadResult SquadBuilder::calculateTwoPhaseSquad(const std::vector<const
             return std::nullopt;
         Option o;
         o.rating = rating;
-        o.offPosition = !fits;
+        // Shown as a stand-in: with familiarity values whenever they lower his
+        // value, otherwise when the slot is outside his listed positions.
+        o.offPosition = rated && !goalkeeper ? positionFactor < 1.0 : !fits;
+        o.positionFactor = positionFactor;
         o.apt = player.agreedPlayingTime.isEmpty() ? QStringLiteral("None")
                                                    : player.agreedPlayingTime;
         const double aptWeight = applyAptWeight ? m_aptWeights.value(o.apt, 1.0) : 1.0;
-        double naturalBonus = fits ? 1.0 : m_offPositionFactor;
+        double naturalBonus = 1.0;
         if (fits) {
             for (const QString &np : player.effectiveNaturalPositions()) {
                 if (allowed.contains(np)) {
@@ -714,7 +735,7 @@ TwoPhaseSquadResult SquadBuilder::calculateTwoPhaseSquad(const std::vector<const
                 }
             }
         }
-        o.score = rating * aptWeight * naturalBonus;
+        o.score = rating * aptWeight * naturalBonus * positionFactor;
         return o;
     };
 
@@ -923,6 +944,7 @@ TwoPhaseSquadResult SquadBuilder::calculateTwoPhaseSquad(const std::vector<const
                 c.rating = std::trunc(o.rating);
                 c.apt = o.apt;
                 c.offPosition = o.offPosition;
+                c.positionFactor = o.positionFactor;
                 return c;
             };
             ipTeam.insert(ipSlots[ipK], cell(ipO));
@@ -930,7 +952,7 @@ TwoPhaseSquadResult SquadBuilder::calculateTwoPhaseSquad(const std::vector<const
             result.slotsOfUid.insert(player.uid, {ipSlots[ipK], oopSlots[oopJ]});
             // A stand-in counts with the off-position factor.
             const auto shown = [&](const Option &o) {
-                return o.offPosition ? o.rating * m_offPositionFactor : o.rating;
+                return o.rating * o.positionFactor;
             };
             result.valueOfUid.insert(player.uid,
                                      ipShare * shown(ipO) + (1.0 - ipShare) * shown(oopO));

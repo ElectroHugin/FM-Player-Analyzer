@@ -3,7 +3,7 @@
 // and is never shown in the app.
 //
 //   fm27savedump SAVE.fm OUT.csv                 every player, raw (hidden values too)
-//   fm27savedump SAVE.fm OUT.csv --table [--unmasked]
+//   fm27savedump SAVE.fm OUT.csv --table [--unmasked] [--hidden]
 //                                                the import table the app would build
 
 #include "core/Fm27Save.h"
@@ -22,12 +22,13 @@ int main(int argc, char **argv)
     QCoreApplication app(argc, argv);
     const QStringList args = app.arguments();
     if (args.size() < 3) {
-        std::fprintf(stderr, "usage: fm27savedump SAVE.fm OUT.csv [--table [--unmasked]]\n");
+        std::fprintf(stderr, "usage: fm27savedump SAVE.fm OUT.csv [--table [--unmasked] [--hidden]]\n");
         return 2;
     }
     if (args.contains(QStringLiteral("--table"))) {
         fm::Fm27SaveImport::Options options;
         options.attributeMasking = !args.contains(QStringLiteral("--unmasked"));
+        options.hiddenAttributes = args.contains(QStringLiteral("--hidden"));
         fm::ImportTable table;
         fm::ImportError importError;
         if (!fm::Fm27SaveImport::buildTable(args[1], options, &table, &importError)) {

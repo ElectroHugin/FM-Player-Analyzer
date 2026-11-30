@@ -80,192 +80,192 @@
         <translation>Подготовка импорта…</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="63"/>
+        <location filename="../src/app/ImportRunner.cpp" line="64"/>
         <source>Creating backup…</source>
         <translation>Создание резервной копии…</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="67"/>
+        <location filename="../src/app/ImportRunner.cpp" line="68"/>
         <source>Analyzing file…</source>
         <translation>Анализ файла…</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="71"/>
+        <location filename="../src/app/ImportRunner.cpp" line="72"/>
         <source>Importing players… (%1/%2)</source>
         <translation>Импорт игроков… (%1/%2)</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="75"/>
+        <location filename="../src/app/ImportRunner.cpp" line="76"/>
         <source>Assigning roles automatically…</source>
         <translation>Автоматическое назначение ролей…</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="80"/>
+        <location filename="../src/app/ImportRunner.cpp" line="81"/>
         <source>Saving DWRS ratings…</source>
         <translation>Сохранение оценок DWRS…</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="81"/>
+        <location filename="../src/app/ImportRunner.cpp" line="82"/>
         <source>Calculating DWRS ratings…</source>
         <translation>Расчёт оценок DWRS…</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="85"/>
+        <location filename="../src/app/ImportRunner.cpp" line="86"/>
         <source>Preparing results…</source>
         <translation>Подготовка результатов…</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="141"/>
+        <location filename="../src/app/ImportRunner.cpp" line="142"/>
         <source>%1 players imported (%2 of them new).</source>
         <translation>Импортировано игроков: %1 (новых: %2).</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="145"/>
+        <location filename="../src/app/ImportRunner.cpp" line="146"/>
         <source>Full export: players missing from it age by one export.</source>
         <translation>Полный экспорт: отсутствующие в нём игроки стареют на один экспорт.</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="147"/>
+        <location filename="../src/app/ImportRunner.cpp" line="148"/>
         <source>Partial export: only the players it contains were refreshed, nobody ages.</source>
         <translation>Частичный экспорт: обновлены только игроки из него, никто не стареет.</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="150"/>
+        <location filename="../src/app/ImportRunner.cpp" line="151"/>
         <source>Now 22, manual U21 decision lifted (needs a registration slot): %1</source>
         <translation>Исполнилось 22, ручное решение U21 снято (нужно место в заявке): %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="154"/>
+        <location filename="../src/app/ImportRunner.cpp" line="155"/>
         <source>Roles were assigned automatically to %1 players.</source>
         <translation>Роли автоматически назначены игрокам: %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="157"/>
+        <location filename="../src/app/ImportRunner.cpp" line="158"/>
         <source>DWRS: %1 ratings calculated, %2 changed entries saved.</source>
         <translation>DWRS: рассчитано оценок: %1, сохранено изменённых записей: %2.</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="162"/>
+        <location filename="../src/app/ImportRunner.cpp" line="163"/>
         <source>Export read in the game language %1.</source>
         <translation>Экспорт прочитан на языке игры: %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="165"/>
+        <location filename="../src/app/ImportRunner.cpp" line="166"/>
         <source>In-game date %1: history recorded for %2 players.</source>
         <translation>Игровая дата %1: история записана для игроков: %2.</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="175"/>
+        <location filename="../src/app/ImportRunner.cpp" line="176"/>
         <source>Backup failed: %1</source>
         <translation>Не удалось создать резервную копию: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="177"/>
+        <location filename="../src/app/ImportRunner.cpp" line="178"/>
         <source>%1 malformed row(s) skipped (cell count did not match the header). Re-export the file from FM if needed.</source>
         <translation>Пропущено повреждённых строк: %1 (число ячеек не совпало с заголовком). При необходимости экспортируйте файл из FM заново.</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="181"/>
+        <location filename="../src/app/ImportRunner.cpp" line="182"/>
         <source>%1 row(s) without UID skipped.</source>
         <translation>Пропущено строк без UID: %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="184"/>
+        <location filename="../src/app/ImportRunner.cpp" line="185"/>
         <source>Duplicate UIDs in the file — only the last row was used: %1</source>
         <translation>Повторяющиеся UID в файле, использована только последняя строка: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="192"/>
+        <location filename="../src/app/ImportRunner.cpp" line="193"/>
         <source>The column headers are in %1, but the game language of this save is set to %2. The export was read as %1. Set the game language to %1 or to Automatic in Settings → Import.</source>
         <translation>Заголовки столбцов на языке %1, но для этого сохранения выбран язык игры %2. Экспорт прочитан как %1. Установите язык игры %1 или «Автоматически» в разделе Настройки → Импорт.</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="198"/>
+        <location filename="../src/app/ImportRunner.cpp" line="199"/>
         <source>Unknown columns (ignored): %1</source>
         <translation>Неизвестные столбцы (пропущены): %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="201"/>
+        <location filename="../src/app/ImportRunner.cpp" line="202"/>
         <source>Missing columns (these values are not updated): %1. Add them to the export view in FM if needed.</source>
         <translation>Отсутствующие столбцы (эти значения не обновляются): %1. При необходимости добавьте их в представление экспорта в FM.</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="205"/>
+        <location filename="../src/app/ImportRunner.cpp" line="206"/>
         <source>ID/name conflict skipped: %1. A numeric UID matches a known newgen ID, but the names differ.</source>
         <translation>Конфликт ID/имени пропущен: %1. Числовой UID совпадает с ID известного ньюгена, но имена различаются.</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="210"/>
+        <location filename="../src/app/ImportRunner.cpp" line="211"/>
         <source>Name changed under a known UID: %1. FM may have reissued the ID to a new newgen — assigned roles and DWRS history may still belong to the old player.</source>
         <translation>Имя изменилось при известном UID: %1. Возможно, FM выдал этот ID новому ньюгену. Назначенные роли и история DWRS могут относиться к прежнему игроку.</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="216"/>
+        <location filename="../src/app/ImportRunner.cpp" line="217"/>
         <source>Automatic role assignment failed: %1</source>
         <translation>Не удалось автоматически назначить роли: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="219"/>
+        <location filename="../src/app/ImportRunner.cpp" line="220"/>
         <source>The rating profile uses columns that are missing from this view: %1. Ratings are based on the remaining attributes; add the columns to the export view in FM.</source>
         <translation>Профиль оценки использует столбцы, которых нет в этом представлении: %1. Оценки основаны на оставшихся атрибутах; добавьте столбцы в представление экспорта в FM.</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="224"/>
+        <location filename="../src/app/ImportRunner.cpp" line="225"/>
         <source>DWRS calculation failed: %1</source>
         <translation>Ошибка расчёта DWRS: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="235"/>
+        <location filename="../src/app/ImportRunner.cpp" line="236"/>
         <source>File could not be opened: %1</source>
         <translation>Не удалось открыть файл: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="237"/>
+        <location filename="../src/app/ImportRunner.cpp" line="238"/>
         <source>This FM version cannot import %1 files.</source>
         <translation>Эта версия FM не может импортировать файлы %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="240"/>
+        <location filename="../src/app/ImportRunner.cpp" line="241"/>
         <source>No &lt;table&gt; element found in the file.</source>
         <translation>В файле не найден элемент &lt;table&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="242"/>
+        <location filename="../src/app/ImportRunner.cpp" line="243"/>
         <source>The first table row contains no column headers (&lt;th&gt;).</source>
         <translation>Первая строка таблицы не содержит заголовков столбцов (&lt;th&gt;).</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="244"/>
+        <location filename="../src/app/ImportRunner.cpp" line="245"/>
         <source>No header row found in the file.</source>
         <translation>В файле не найдена строка заголовков.</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="246"/>
+        <location filename="../src/app/ImportRunner.cpp" line="247"/>
         <source>Too few columns (%1), at least 10 are expected.</source>
         <translation>Слишком мало столбцов (%1), требуется не менее 10.</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="249"/>
+        <location filename="../src/app/ImportRunner.cpp" line="250"/>
         <source>Required column &apos;%1&apos; not found.</source>
         <translation>Обязательный столбец &apos;%1&apos; не найден.</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="251"/>
+        <location filename="../src/app/ImportRunner.cpp" line="252"/>
         <source>No importable rows found (every row was missing the UID).</source>
         <translation>Не найдено строк для импорта (во всех строках нет UID).</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="253"/>
+        <location filename="../src/app/ImportRunner.cpp" line="254"/>
         <source>The file must contain exactly ONE player, but %1 rows were found.</source>
         <translation>Файл должен содержать ровно ОДНОГО игрока, но найдено строк: %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="257"/>
+        <location filename="../src/app/ImportRunner.cpp" line="258"/>
         <source>Target player %1 not found.</source>
         <translation>Целевой игрок %1 не найден.</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="259"/>
+        <location filename="../src/app/ImportRunner.cpp" line="260"/>
         <source>The save could not be read. If the game is saving right now, wait a moment and try again. After an FM patch the analyzer may need an update.
 
 Details: %1</source>
@@ -1364,18 +1364,18 @@ Details: %1</source>
     <message>
         <location filename="../src/app/pages/BestXiPage.cpp" line="200"/>
         <location filename="../src/app/pages/BestXiPage.cpp" line="310"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1041"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1043"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1234"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1050"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1052"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1243"/>
         <source>Starting XI</source>
         <translation>Основной состав</translation>
     </message>
     <message>
         <location filename="../src/app/pages/BestXiPage.cpp" line="201"/>
         <location filename="../src/app/pages/BestXiPage.cpp" line="311"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1042"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1044"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1235"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1051"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1053"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1244"/>
         <source>B-Team</source>
         <translation>Команда B</translation>
     </message>
@@ -1388,16 +1388,16 @@ Details: %1</source>
     <message>
         <location filename="../src/app/pages/BestXiPage.cpp" line="225"/>
         <location filename="../src/app/pages/BestXiPage.cpp" line="291"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1041"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1042"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1050"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1051"/>
         <source>In possession</source>
         <translation>С мячом</translation>
     </message>
     <message>
         <location filename="../src/app/pages/BestXiPage.cpp" line="226"/>
         <location filename="../src/app/pages/BestXiPage.cpp" line="292"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1043"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1044"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1052"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1053"/>
         <source>Out of possession</source>
         <translation>Без мяча</translation>
     </message>
@@ -1701,109 +1701,114 @@ DWRS change from the assignment: Starting XI %3 · B-Team %4. Allowance per team
 Изменение DWRS относительно назначения: основной состав %3 · команда B %4. Допуск на команду: %5.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="972"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="979"/>
+        <source>Hatched role: the player is not fully familiar with this position, so his value there is lowered (Settings → Squad and analysis).</source>
+        <translation>Заштрихованная роль: игрок не полностью освоил эту позицию, поэтому его значение на ней ниже (Настройки → Состав и анализ).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="981"/>
         <source>Hatched role: the player does not have this position and stands in there (value × %1, Settings → Squad and analysis).</source>
         <translation>Заштрихованная роль: у игрока нет этой позиции, и он подменяет на ней (значение × %1, Настройки → Состав и анализ).</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="991"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1000"/>
         <source>Second Team XI (from main club surplus)</source>
         <translation>Состав второй команды (лишние игроки основного клуба)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="992"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1001"/>
         <source>Second Team XI (%1)</source>
         <translation>Состав второй команды (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1105"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1114"/>
         <source>↔ Change in-possession place (now %1)</source>
         <translation>↔ Сменить место с мячом (сейчас %1)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1106"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1115"/>
         <source>↔ Change out-of-possession place (now %1)</source>
         <translation>↔ Сменить место без мяча (сейчас %1)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1111"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1120"/>
         <source>No other place possible (position missing)</source>
         <translation>Другое место невозможно (нет позиции)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1114"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1123"/>
         <source>Place · swap with · DWRS points of the XI</source>
         <translation>Место · поменять с · очки DWRS состава</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1121"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1130"/>
         <source>%1 (free) · %2</source>
         <translation>%1 (свободно) · %2</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1122"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1131"/>
         <source>%1 · %2 · %3</source>
         <translation>%1 · %2 · %3</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1134"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1143"/>
         <source>↺ Leave %1 to the analyzer again</source>
         <translation>↺ Снова доверить %1 анализатору</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1143"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1152"/>
         <source>↺ Restore the analyzer&apos;s suggestion (%1)</source>
         <translation>↺ Вернуть предложение анализатора (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1173"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1182"/>
         <source>Planned in despite injury: %1.</source>
         <translation>Учтён несмотря на травму: %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1174"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1183"/>
         <source>Not planned in: %1.</source>
         <translation>Не учтён: %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1177"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1186"/>
         <source>Starting XI and B-team stay just as strong.</source>
         <translation>Основной состав и команда B остаются такими же сильными.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1180"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1189"/>
         <source>This is how the squad makes up for it — starting XI %1, B-team %2 DWRS points (sum over all positions):</source>
         <translation>Вот как состав это компенсирует: основной состав %1, команда B %2 очков DWRS (сумма по всем позициям):</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1188"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1197"/>
         <source>Long-term injured (%1)</source>
         <translation>Длительные травмы (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1243"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1252"/>
         <source>— unfilled —</source>
         <translation>— не занято —</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1267"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1276"/>
         <source>%1 (injured)</source>
         <translation>%1 (травмирован)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1353"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1355"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1362"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1364"/>
         <source>yes</source>
         <translation>да</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1353"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1355"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1362"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1364"/>
         <source>no</source>
         <translation>нет</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1369"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1378"/>
         <source>No further players suitable as depth options for this tactic.</source>
         <translation>Других подходящих игроков для глубины состава в этой тактике нет.</translation>
     </message>
@@ -3695,273 +3700,273 @@ The original file is not modified.</source>
 <context>
     <name>fm::NationalCallupPage</name>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="64"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="65"/>
         <source>Call-up Assistant</source>
         <translation>Помощник вызова</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="72"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="73"/>
         <source>1. Current squad</source>
         <translation>1. Текущий состав</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="74"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="75"/>
         <source>Use saved national squad</source>
         <translation>Использовать сохранённый состав сборной</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="75"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="76"/>
         <source>Upload squad from FM export (HTML or CSV)</source>
         <translation>Загрузить состав из экспорта FM (HTML или CSV)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="81"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="82"/>
         <source>Choose squad file…</source>
         <translation>Выбрать файл состава…</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="98"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="99"/>
         <source>2. Parameters</source>
         <translation>2. Параметры</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="108"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="109"/>
         <source>Total squad size:</source>
         <translation>Размер состава:</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="111"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="112"/>
         <source>of which goalkeepers:</source>
         <translation>из них вратарей:</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="114"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="115"/>
         <source>Tactic:</source>
         <translation>Тактика:</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="119"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="120"/>
         <source>3. Injured / unavailable (for this run)</source>
         <translation>3. Травмированные / недоступные (для этого расчёта)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="123"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="124"/>
         <source>Search pool by name…</source>
         <translation>Поиск в пуле по имени…</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="144"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="323"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="145"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="324"/>
         <source>%1 players marked as unavailable.</source>
         <translation>Игроков отмечено как недоступные: %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="151"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="152"/>
         <source>Compute call-up</source>
         <translation>Рассчитать вызов</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="167"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="168"/>
         <source>✅ Call up</source>
         <translation>✅ Вызвать</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="173"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="174"/>
         <source>❌ Drop</source>
         <translation>❌ Убрать</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="184"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="185"/>
         <source>Apply recommended squad</source>
         <translation>Применить рекомендуемый состав</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="207"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="208"/>
         <source>Copy name</source>
         <translation>Копировать имя</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="208"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="209"/>
         <source>Open profile</source>
         <translation>Открыть профиль</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="239"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="240"/>
         <source>⚠️ Please fully configure your national team first under Settings → National team (name, country code, age limit).</source>
         <translation>⚠️ Сначала полностью настройте сборную в разделе Настройки → Сборная (название, код страны, возрастной лимит).</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="246"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="247"/>
         <source>Pool: players with nationality &apos;%1&apos;%2. The assistant builds the strongest possible squad from the whole eligible pool and compares it with your current squad.</source>
         <translation>Пул: игроки с гражданством &apos;%1&apos;%2. Помощник собирает сильнейший возможный состав из всего доступного пула и сравнивает его с текущим.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="249"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="250"/>
         <source> up to age %1</source>
         <translation> до %1 лет</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="262"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="263"/>
         <source>Uploaded squad: %1 players.</source>
         <translation>Загруженный состав: %1 игроков.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="263"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="264"/>
         <source>No squad file loaded yet.</source>
         <translation>Файл состава ещё не загружен.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="266"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="267"/>
         <source>Saved national squad: %1 players.</source>
         <translation>Сохранённый состав сборной: %1 игроков.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="330"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="331"/>
         <source>Choose national-squad export</source>
         <translation>Выбрать экспорт состава сборной</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="331"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="332"/>
         <source>FM exports (*.html *.htm *.csv);;All files (*)</source>
         <translation>Экспорты FM (*.html *.htm *.csv);;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="339"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="349"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="400"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="416"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="424"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="428"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="437"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="447"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="537"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="551"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="342"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="352"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="403"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="419"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="427"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="431"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="440"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="450"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="540"/>
         <location filename="../src/app/pages/NationalCallupPage.cpp" line="554"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="557"/>
         <source>Call-up</source>
         <translation>Вызов</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="340"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="343"/>
         <source>Squad file could not be read: %1</source>
         <translation>Не удалось прочитать файл состава: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="350"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="353"/>
         <source>The file contains neither a &apos;%1&apos; nor a &apos;%2&apos; column.</source>
         <translation>В файле нет ни столбца &apos;%1&apos;, ни столбца &apos;%2&apos;.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="401"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="404"/>
         <source>No player from the file could be matched to the database. Does the export include a UID column?</source>
         <translation>Ни одного игрока из файла не удалось сопоставить с базой. Есть ли в экспорте столбец UID?</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="408"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="411"/>
         <source>%1 players from the file taken as the current squad.</source>
         <translation>Игроков из файла взято в текущий состав: %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="412"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="415"/>
         <source>%1 not matched: %2</source>
         <translation>Не сопоставлено %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="424"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="427"/>
         <source>No tactic selected.</source>
         <translation>Тактика не выбрана.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="429"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="432"/>
         <source>Please upload a squad file first or switch to the saved squad.</source>
         <translation>Сначала загрузите файл состава или переключитесь на сохранённый состав.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="438"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="441"/>
         <source>The number of goalkeepers must be smaller than the squad size.</source>
         <translation>Число вратарей должно быть меньше размера состава.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="448"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="451"/>
         <source>No eligible, available player in the pool. Check nationality/age limit and the injured markings.</source>
         <translation>В пуле нет доступных игроков. Проверьте гражданство, возрастной лимит и отметки о травмах.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="469"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="472"/>
         <source>(only %1 goalkeepers available in the pool)</source>
         <translation>(в пуле доступно вратарей: только %1)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="472"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="475"/>
         <source>&lt;b&gt;Recommended squad:&lt;/b&gt; %1 players (%2 goalkeepers%3) — tactic %4.&lt;br&gt;&lt;b&gt;%5&lt;/b&gt; to call up, &lt;b&gt;%6&lt;/b&gt; to drop.</source>
         <translation>&lt;b&gt;Рекомендуемый состав:&lt;/b&gt; %1 игроков (%2 вратарей%3), тактика %4.&lt;br&gt;Вызвать: &lt;b&gt;%5&lt;/b&gt;, убрать: &lt;b&gt;%6&lt;/b&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="483"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="486"/>
         <source>Starting XI</source>
         <translation>Основной состав</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="485"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="488"/>
         <source>B-Team</source>
         <translation>Команда B</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="486"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="489"/>
         <source>Squad depth</source>
         <translation>Глубина состава</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="492"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="495"/>
         <source>%1  ·  %2  ·  DWRS %3%</source>
         <translation>%1  ·  %2  ·  DWRS %3%</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="500"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="503"/>
         <source>None — the current squad is already optimal.</source>
         <translation>Нет — текущий состав уже оптимален.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="511"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="514"/>
         <source>Retired</source>
         <translation>Retired</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="513"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="516"/>
         <source>stale</source>
         <translation>устарел</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="515"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="518"/>
         <source>injured/blocked</source>
         <translation>травма/блок</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="517"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="520"/>
         <source>unavailable/ineligible</source>
         <translation>недоступен/не допущен</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="519"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="522"/>
         <source>surplus</source>
         <translation>лишний</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="521"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="524"/>
         <source>%1  ·  %2</source>
         <translation>%1  ·  %2</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="526"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="529"/>
         <source>None — no current player needs to make way.</source>
         <translation>Нет — никому из текущих игроков не нужно уступать место.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="538"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="541"/>
         <source>Save the recommended squad (%1 players) as the national squad? The previous national squad will be replaced.</source>
         <translation>Сохранить рекомендуемый состав (%1 игроков) как состав сборной? Прежний состав будет заменён.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="555"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="558"/>
         <source>%1 players saved in the national squad.</source>
         <translation>В состав сборной сохранено игроков: %1.</translation>
     </message>
@@ -5272,7 +5277,7 @@ Details: %1</source>
     </message>
     <message>
         <location filename="../src/app/pages/PlayerComparisonPage.cpp" line="447"/>
-        <location filename="../src/app/pages/PlayerComparisonPage.cpp" line="477"/>
+        <location filename="../src/app/pages/PlayerComparisonPage.cpp" line="485"/>
         <source>Personality</source>
         <translation>Характер</translation>
     </message>
@@ -5320,404 +5325,404 @@ Details: %1</source>
 <context>
     <name>fm::PlayerProfilePage</name>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="102"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="103"/>
         <source>Player Profile</source>
         <translation>Профиль игрока</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="114"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="115"/>
         <source>My club</source>
         <translation>Мой клуб</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="115"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="116"/>
         <source>Second team</source>
         <translation>Команда B</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="116"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="117"/>
         <source>Scouted</source>
         <translation>Просмотренные</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="117"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="118"/>
         <source>National squad</source>
         <translation>Сборная</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="118"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="119"/>
         <source>All players</source>
         <translation>Все игроки</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="127"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="128"/>
         <source>Search players</source>
         <translation>Поиск игроков</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="140"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="141"/>
         <source>Squad</source>
         <translation>Состав</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="141"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="142"/>
         <source>Pick a player from the list, sorted by team part</source>
         <translation>Выберите игрока из списка, отсортированного по линиям</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="201"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="408"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="202"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="409"/>
         <source>Market Value</source>
         <translation>Рыночная стоимость</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="201"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="408"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="202"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="409"/>
         <source>Wage</source>
         <translation>Зарплата</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="201"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="408"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="202"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="409"/>
         <source>Avg. Rating</source>
         <translation>Ср. оценка</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="231"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="232"/>
         <source>Update this player from an export file (HTML or CSV)</source>
         <translation>Обновить этого игрока из файла экспорта (HTML или CSV)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="242"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="243"/>
         <source>Upload an FM export that contains ONLY this player. The data is written directly onto this profile — even if the UID in the file differs (e.g. a missing &apos;r-&apos; prefix). Assigned roles, primary role and transfer/loan settings are preserved.</source>
         <translation>Загрузите экспорт FM, в котором есть ТОЛЬКО этот игрок. Данные записываются прямо в этот профиль — даже если UID в файле отличается (например, нет префикса &apos;r-&apos;). Назначенные роли, основная роль и настройки трансфера/аренды сохраняются.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="253"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="254"/>
         <source>No file selected…</source>
         <translation>Файл не выбран…</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="254"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="255"/>
         <source>Browse…</source>
         <translation>Обзор…</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="260"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1077"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1084"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1096"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1102"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="261"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1086"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1093"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1105"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1111"/>
         <source>Update Player</source>
         <translation>Обновить игрока</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="268"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="269"/>
         <source>Select FM export (HTML or CSV)</source>
         <translation>Выберите экспорт FM (HTML или CSV)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="269"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="270"/>
         <source>FM exports (*.html *.htm *.csv);;All files (*)</source>
         <translation>Экспорты FM (*.html *.htm *.csv);;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="287"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="288"/>
         <source>Roles (best first)</source>
         <translation>Роли (сначала лучшие)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="309"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1060"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="310"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1067"/>
         <source>in possession</source>
         <translation>с мячом</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="310"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1058"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="311"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1065"/>
         <source>out of possession</source>
         <translation>без мяча</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="314"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="315"/>
         <source>All Roles</source>
         <translation>Все роли</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="315"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="316"/>
         <source>In possession only (IP)</source>
         <translation>Только с мячом (СМ)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="316"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="317"/>
         <source>Out of possession only (OOP)</source>
         <translation>Только без мяча (БМ)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="317"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="318"/>
         <source>Which roles are shown as tiles.</source>
         <translation>Какие роли показываются плитками.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="334"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="335"/>
         <source>🌱 Talent Projection</source>
         <translation>🌱 Прогноз таланта</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="341"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="342"/>
         <source>🎯 Training Recommendation</source>
         <translation>🎯 Рекомендация по тренировкам</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="344"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="345"/>
         <source>Role:</source>
         <translation>Роль:</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="377"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="378"/>
         <source>Attribute Overview</source>
         <translation>Обзор атрибутов</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="390"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="391"/>
         <source>DWRS Development</source>
         <translation>Развитие DWRS</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="395"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="396"/>
         <source>Stored changes before the current value</source>
         <translation>Сохранённые изменения до текущего значения</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="403"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="404"/>
         <source>History by in-game date</source>
         <translation>История по игровой дате</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="408"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="409"/>
         <source>In-game date</source>
         <translation>Игровая дата</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="409"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="410"/>
         <source>Changed attributes</source>
         <translation>Изменённые атрибуты</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="416"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="417"/>
         <source>No history yet. Each time an FM27 save is read in, the analyzer keeps one state per in-game month: for your squad, the second team, the shortlist, the national squad and players from your scouting, or for all players if you choose (Settings → History and data freshness).</source>
         <translation>Истории пока нет. При каждом чтении сохранения FM27 анализатор хранит одно состояние на игровой месяц: для вашего состава, команды B, списка наблюдения, сборной и игроков из скаутинга или для всех игроков, если вы так выберете (Настройки → История и актуальность данных).</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="427"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="428"/>
         <source>This player has no rated roles yet. Assign roles to him under Roles &amp; Tactics → Assign Roles.</source>
         <translation>У этого игрока пока нет оценённых ролей. Назначьте ему роли в разделе «Роли и тактики» → «Назначить роли».</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="520"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="521"/>
         <source>Goalkeepers</source>
         <translation>Вратари</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="520"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="521"/>
         <source>Defence</source>
         <translation>Оборона</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="520"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="521"/>
         <source>Midfield</source>
         <translation>Середина поля</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="521"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="522"/>
         <source>Attack</source>
         <translation>Атака</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="569"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="570"/>
         <source>No players in this selection</source>
         <translation>В этой выборке нет игроков</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="628"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="629"/>
         <source>No player selected</source>
         <translation>Игрок не выбран</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="646"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="647"/>
         <source>%1 years</source>
         <translation>Возраст: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="676"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="677"/>
         <source>Primary role %1</source>
         <translation>Основная роль %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="695"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="696"/>
         <source>Retired (missed full exports: %1)</source>
         <translation>Retired (пропущено полных экспортов: %1)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="698"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="699"/>
         <source>Data outdated (missed full exports: %1)</source>
         <translation>Данные устарели (пропущено полных экспортов: %1)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="701"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="702"/>
         <source>missed full exports: %1</source>
         <translation>пропущено полных экспортов: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="703"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="704"/>
         <source>Data current</source>
         <translation>Данные актуальны</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="709"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="710"/>
         <source>Yes, this file is definitely an update for %1.</source>
         <translation>Да, этот файл точно является обновлением для %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="763"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="764"/>
         <source>The rating is based on the available attributes (%1 % of the role weight). Missing: %2.</source>
         <translation>Оценка основана на доступных атрибутах (%1 % веса роли). Отсутствуют: %2.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="786"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="787"/>
         <source>&lt;b style=&apos;font-size:14pt;&apos;&gt;Talent score (U%1): %2&lt;/b&gt;&lt;br/&gt;Best role DWRS &lt;b&gt;%3%&lt;/b&gt; + development headroom (%1−%4 years) + mentality (Det %5 / Wor %6) + personality (%7).</source>
         <translation>&lt;b style=&apos;font-size:14pt;&apos;&gt;Оценка таланта (U%1): %2&lt;/b&gt;&lt;br/&gt;DWRS лучшей роли &lt;b&gt;%3%&lt;/b&gt; + запас для развития (%1−%4 лет) + менталитет (Реш %5 / Раб %6) + характер (%7).</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="803"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="804"/>
         <source>Analysis as %1</source>
         <translation>Анализ как %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="807"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="814"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="808"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="815"/>
         <source>Strengths</source>
         <translation>Сильные стороны</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="814"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="815"/>
         <source>No outstanding strengths.</source>
         <translation>Выдающихся сильных сторон нет.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="816"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="823"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="817"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="824"/>
         <source>Weaknesses</source>
         <translation>Слабые стороны</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="823"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="824"/>
         <source>No notable weaknesses.</source>
         <translation>Заметных слабых сторон нет.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="842"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="843"/>
         <source>Key Attributes</source>
         <translation>Ключевые атрибуты</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="843"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="844"/>
         <source>Preferred Attributes</source>
         <translation>Желательные атрибуты</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="844"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="851"/>
         <source>No attribute definitions for this role.</source>
         <translation>Для этой роли нет определений атрибутов.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="873"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="880"/>
         <source>No historical DWRS data yet. Import more snapshots over time to see the development.</source>
         <translation>Исторических данных DWRS пока нет. Импортируйте новые состояния со временем, чтобы увидеть развитие.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="883"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="890"/>
         <source>%1: %2</source>
         <translation>%1: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="884"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="891"/>
         <source>Profile switches (marked in the chart, no development across a switch): %1</source>
         <translation>Смены профиля (отмечены на графике, развитие через смену не считается): %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="926"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="934"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="933"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="941"/>
         <source>%1 since %2</source>
         <translation>%1 с %2</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="930"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="937"/>
         <source>previously %1</source>
         <translation>ранее %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="938"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="945"/>
         <source>In-game state %1</source>
         <translation>Игровое состояние %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="963"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="970"/>
         <source>Season %1 (end)</source>
         <translation>Сезон %1 (конец)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="986"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="993"/>
         <source>first state</source>
         <translation>первое состояние</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1053"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1060"/>
         <source>Outline = role in “%1”:</source>
         <translation>Контур = роль в «%1»:</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1099"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1108"/>
         <source>✅ %1 was updated from the file.</source>
         <translation>✅ %1 обновлён из файла.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1101"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1110"/>
         <source> (Name in the file: &apos;%1&apos;.)</source>
         <translation> (Имя в файле: &apos;%1&apos;.)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1117"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1126"/>
         <source>No trainable role from &lt;i&gt;positions ∩ favorite tactic&lt;/i&gt;. Set a favorite tactic in the settings.</source>
         <translation>Нет тренируемой роли из &lt;i&gt;позиции ∩ избранная тактика&lt;/i&gt;. Задайте избранную тактику в настройках.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1126"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1135"/>
         <source>There is currently no useful training method for this role (attributes already high or locked by age).</source>
         <translation>Сейчас для этой роли нет полезного метода тренировки (атрибуты уже высокие или ограничены возрастом).</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1132"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1141"/>
         <source>Training methods in this order:</source>
         <translation>Методы тренировки в таком порядке:</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1138"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1147"/>
         <source>mental, trainable lifelong</source>
         <translation>психологический, тренируется всю жизнь</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1140"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1149"/>
         <source>limited by age</source>
         <translation>ограничен возрастом</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1142"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1151"/>
         <source>still fully trainable</source>
         <translation>ещё полностью тренируется</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1150"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1159"/>
         <source>⚠ Average rating below 7.0 — currently develops only slowly.</source>
         <translation>⚠ Средняя оценка ниже 7,0 — сейчас развивается медленно.</translation>
     </message>
@@ -5811,85 +5816,85 @@ Details: %1</source>
 <context>
     <name>fm::RatingProfileEditor</name>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="33"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="34"/>
         <source>Rating profile</source>
         <translation>Профиль оценки</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="38"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="39"/>
         <source>New</source>
         <translation>Новый</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="39"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="40"/>
         <source>Import</source>
         <translation>Импорт</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="40"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="41"/>
         <source>Export</source>
         <translation>Экспорт</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="41"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="42"/>
         <source>Delete</source>
         <translation>Удалить</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="43"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="363"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="375"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="44"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="374"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="386"/>
         <source>Profile name</source>
         <translation>Название профиля</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="45"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="49"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="46"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="50"/>
         <source>Use for this save</source>
         <translation>Использовать для этого сохранения</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="50"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="51"/>
         <source>The profile has unsaved changes. Save first and then use it?</source>
         <translation>В профиле есть несохранённые изменения. Сначала сохранить, а затем использовать?</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="63"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="66"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="64"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="67"/>
         <source>Key attribute factor</source>
         <translation>Множитель ключевых атрибутов</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="65"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="67"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="66"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="68"/>
         <source>Preferable attribute factor</source>
         <translation>Множитель желательных атрибутов</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="69"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="77"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="70"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="78"/>
         <source>Use</source>
         <translation>Использовать</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="73"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="75"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="74"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="76"/>
         <source>Role emphasis</source>
         <translation>Акцент роли</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="81"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="83"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="82"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="84"/>
         <source>Goalkeeper role emphasis</source>
         <translation>Акцент роли вратарей</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="85"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="86"/>
         <source>What is role emphasis?</source>
         <translation>Что такое акцент роли?</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="88"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="89"/>
         <source>The base curves of a profile are the same for every role. The factors for key and preferable attributes only strengthen attributes that already have a weight. In the FM27 profile, for example, Finishing, Passing or Tackling have hardly any base weight, so a player&apos;s roles would otherwise barely differ.
 
 The role share gives every key and preferable attribute of the role an extra, evenly rising weight (key 1.5 times). The percentage is the share of this role part in the finished rating; the scale stays 0 to 100.
@@ -5906,427 +5911,432 @@ On the test save the FM27 profile with 33 % predicts the average rating better t
 На тестовом сохранении профиль FM27 с 33 % предсказывает среднюю оценку лучше, чем без него (корреляция 0,207 вместо 0,188), и чётче разделяет роли. Без галочки профиль использует только базовые кривые.</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="121"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="161"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="122"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="163"/>
         <source>Unsaved draft. Existing ratings remain unchanged.</source>
         <translation>Несохранённый черновик. Существующие оценки не меняются.</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="131"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="132"/>
         <source>Search attributes</source>
         <translation>Поиск атрибутов</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="133"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="134"/>
         <source>Attributes</source>
         <translation>Атрибуты</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="134"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="135"/>
         <source>Attribute category</source>
         <translation>Категория атрибутов</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="135"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="136"/>
         <source>All attributes</source>
         <translation>Все атрибуты</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="135"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="136"/>
         <source>Technical</source>
         <translation>Технические</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="135"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="136"/>
         <source>Mental</source>
         <translation>Психологические</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="135"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="136"/>
         <source>Physical</source>
         <translation>Физические</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="135"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="136"/>
         <source>Goalkeeping</source>
         <translation>Вратарские</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="142"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="144"/>
         <source>Save profile</source>
         <translation>Сохранить профиль</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="143"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="363"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="145"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="374"/>
         <source>Save as new profile</source>
         <translation>Сохранить как новый профиль</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="144"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="146"/>
         <source>Restore original</source>
         <translation>Восстановить исходный</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="145"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="183"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="147"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="185"/>
         <source>Discard draft</source>
         <translation>Отбросить черновик</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="183"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="185"/>
         <source>Discard unsaved profile changes?</source>
         <translation>Отбросить несохранённые изменения профиля?</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="191"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="297"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="193"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="301"/>
         <source> · Customized</source>
         <translation> · Изменён</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="204"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="206"/>
         <source>Edit and exchange profiles. Saving does not change the save; “Use for this save” recalculates with the saved profile.</source>
         <translation>Редактируйте профили и обменивайтесь ими. Сохранение не меняет сохранение игры; «Использовать для этого сохранения» пересчитывает с сохранённым профилем.</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="210"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="212"/>
         <source>One vs One</source>
         <translation>Один на один</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="211"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="213"/>
         <source>Acceleration</source>
         <translation>Ускорение</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="212"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="214"/>
         <source>Aerial Reach</source>
         <translation>Уровень игры в воздухе</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="213"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="215"/>
         <source>Aggression</source>
         <translation>Агрессивность</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="214"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="216"/>
         <source>Agility</source>
         <translation>Ловкость</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="215"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="217"/>
         <source>Anticipation</source>
         <translation>Интуиция</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="216"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="218"/>
         <source>Balance</source>
         <translation>Координация</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="217"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="219"/>
         <source>Bravery</source>
         <translation>Храбрость</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="218"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="220"/>
         <source>Command of Area</source>
         <translation>Игра в штрафной</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="219"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="221"/>
         <source>Concentration</source>
         <translation>Концентрация</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="220"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="222"/>
         <source>Composure</source>
         <translation>Самообладание</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="221"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="223"/>
         <source>Corners</source>
         <translation>Угловые</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="222"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="224"/>
         <source>Crossing</source>
         <translation>Навесы</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="223"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="225"/>
         <source>Decisions</source>
         <translation>Принятие решений</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="224"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="226"/>
         <source>Determination</source>
         <translation>Решительность</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="225"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="227"/>
         <source>Dribbling</source>
         <translation>Дриблинг</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="226"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="228"/>
         <source>Finishing</source>
         <translation>Завершение атаки</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="227"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="229"/>
         <source>First Touch</source>
         <translation>Первое касание</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="228"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="230"/>
         <source>Flair</source>
         <translation>Импровизация</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="229"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="231"/>
         <source>Handling</source>
         <translation>Игра руками</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="230"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="232"/>
         <source>Heading</source>
         <translation>Игра головой</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="231"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="233"/>
         <source>Jumping Reach</source>
         <translation>Высота прыжка</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="232"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="234"/>
         <source>Kicking</source>
         <translation>Выбивание</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="233"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="235"/>
         <source>Leadership</source>
         <translation>Лидерство</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="234"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="236"/>
         <source>Long Shots</source>
         <translation>Дальние удары</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="235"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="237"/>
         <source>Marking</source>
         <translation>Опека</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="236"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="238"/>
         <source>Off the Ball</source>
         <translation>Игра без мяча</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="237"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="239"/>
         <source>Pace</source>
         <translation>Скорость</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="238"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="240"/>
         <source>Passing</source>
         <translation>Пас</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="239"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="241"/>
         <source>Positioning</source>
         <translation>Выбор позиции</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="240"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="242"/>
         <source>Reflexes</source>
         <translation>Реакция</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="241"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="243"/>
         <source>Rushing Out (Tendency)</source>
         <translation>Игра на выходах (Склонность)</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="242"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="244"/>
         <source>Stamina</source>
         <translation>Выносливость</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="243"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="245"/>
         <source>Strength</source>
         <translation>Сила</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="244"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="246"/>
         <source>Tackling</source>
         <translation>Отбор</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="245"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="247"/>
         <source>Teamwork</source>
         <translation>Игра на команду</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="246"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="248"/>
         <source>Technique</source>
         <translation>Техника</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="247"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="249"/>
         <source>Throwing</source>
         <translation>Ввод мяча</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="248"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="250"/>
         <source>Vision</source>
         <translation>Видение поля</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="249"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="251"/>
         <source>Work Rate</source>
         <translation>Работоспособность</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="250"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="252"/>
         <source>Communication</source>
         <translation>Взаимодействие</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="251"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="253"/>
         <source>Eccentricity</source>
         <translation>Эксцентричность</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="252"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="254"/>
         <source>Natural Fitness</source>
         <translation>Природные данные</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="253"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="255"/>
         <source>Free Kick Taking</source>
         <translation>Исполнение штрафных</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="254"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="256"/>
         <source>Long Throws</source>
         <translation>Вброс из-за боковой</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="255"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="257"/>
         <source>Penalty Taking</source>
         <translation>Пенальти</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="256"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="258"/>
         <source>Punching</source>
         <translation>Отбивание кулаками</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="272"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="276"/>
         <source>The Classic method calculates exactly as in 2.2.3 and has no role emphasis.</source>
         <translation>Классический метод считает точно как в 2.2.3 и не имеет акцента роли.</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="293"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="297"/>
         <source>This profile does not match the save&apos;s Football Manager version.</source>
         <translation>Этот профиль не соответствует версии Football Manager сохранения.</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="298"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="302"/>
         <source> · Active</source>
         <translation> · Активен</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="299"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="303"/>
         <source> · %1 only</source>
         <translation> · только %1</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="314"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="321"/>
         <source>Investigated – fitted measurement curve</source>
         <translation>Исследовано — подобранная кривая измерений</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="315"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="322"/>
         <source>Classified as noise – editable</source>
         <translation>Отнесено к шуму — можно изменить</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="316"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="323"/>
         <source>Not investigated – editable</source>
         <translation>Не исследовано — можно изменить</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="317"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="324"/>
         <source>Previous DWRS rating basis</source>
         <translation>Прежняя основа оценки DWRS</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="319"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="326"/>
         <source>Disabled – editable</source>
         <translation>Отключено — можно изменить</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="319"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="326"/>
         <source>Active</source>
         <translation>Активен</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="375"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="329"/>
+        <source>Hidden attribute – counts only for saves where reading hidden attributes is switched on (Settings → Import). Players without a value are rated without it.</source>
+        <translation>Скрытая характеристика — учитывается только в сохранениях, где включено чтение скрытых характеристик (Настройки → Импорт). Игроки без значения оцениваются без неё.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="386"/>
         <source>New profile</source>
         <translation>Новый профиль</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="388"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="399"/>
         <source>Delete profile</source>
         <translation>Удалить профиль</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="388"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="399"/>
         <source>Delete this profile?</source>
         <translation>Удалить этот профиль?</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="404"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="415"/>
         <source>Import profile</source>
         <translation>Импортировать профиль</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="404"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="427"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="415"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="438"/>
         <source>JSON profiles (*.json)</source>
         <translation>Профили JSON (*.json)</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="414"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="425"/>
         <source>Import as new profile</source>
         <translation>Импортировать как новый профиль</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="414"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="425"/>
         <source>A profile with this ID or name already exists. Enter a new name:</source>
         <translation>Профиль с таким ID или названием уже существует. Введите новое название:</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="427"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="438"/>
         <source>Export profile draft</source>
         <translation>Экспортировать черновик профиля</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="437"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="448"/>
         <source>Name or ID already exists. Please use a different name.</source>
         <translation>Такое название или ID уже существует. Используйте другое название.</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="439"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="450"/>
         <source>The profile library has changed. Please reopen settings before saving.</source>
         <translation>Библиотека профилей изменилась. Откройте настройки заново перед сохранением.</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="440"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="451"/>
         <source>The profile could not be saved or loaded. Check the name, file format, curve validity and write permissions.</source>
         <translation>Не удалось сохранить или загрузить профиль. Проверьте название, формат файла, корректность кривых и права на запись.</translation>
     </message>
@@ -7182,411 +7192,411 @@ On the test save the FM27 profile with 33 % predicts the average rating better t
 <context>
     <name>fm::SettingsPage</name>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="214"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="215"/>
         <source>Explanation</source>
         <translation>Пояснение</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="321"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2355"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2379"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="322"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2422"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2453"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="335"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="336"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="337"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="338"/>
         <source>Save</source>
         <comment>save game</comment>
         <translation>Сохранение</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="335"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="406"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="412"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="336"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="407"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="413"/>
         <source>Club</source>
         <translation>Клуб</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="336"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="464"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="469"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="337"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="465"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="470"/>
         <source>National Team</source>
         <translation>Сборная</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="337"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="511"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="338"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="512"/>
         <source>Squad Registration</source>
         <translation>Заявка на сезон</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="338"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="339"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="341"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="340"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="342"/>
         <source>Data</source>
         <translation>Данные</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="338"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="553"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1806"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="339"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="554"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1851"/>
         <source>Import</source>
         <translation>Импорт</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="339"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="721"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="340"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="736"/>
         <source>History and data freshness</source>
         <translation>История и актуальность данных</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="341"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="770"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="342"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="785"/>
         <source>Portraits and crests</source>
         <translation>Портреты и эмблемы</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="342"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="343"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="344"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="345"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="346"/>
         <source>Calculation</source>
         <translation>Расчёт</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="342"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="860"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="343"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="875"/>
         <source>DWRS Rating</source>
         <translation>Оценка DWRS</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="343"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1107"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="344"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1122"/>
         <source>Squad and analysis</source>
         <translation>Состав и анализ</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="344"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1003"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1007"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="345"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1018"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1022"/>
         <source>Personalities</source>
         <translation>Характеры</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="345"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1188"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="346"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1233"/>
         <source>Training</source>
         <translation>Тренировки</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="346"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="347"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="348"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="349"/>
         <source>Program</source>
         <translation>Программа</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="346"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1211"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="347"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1256"/>
         <source>Appearance</source>
         <translation>Внешний вид</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="347"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1332"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="348"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1377"/>
         <source>DWRS colours</source>
         <translation>Цвета DWRS</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="348"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1772"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="349"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1817"/>
         <source>Saves</source>
         <translation>Сохранения</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="366"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="367"/>
         <source>Discard</source>
         <translation>Отменить</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="367"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="368"/>
         <source>Resets all unsaved changes on this page.</source>
         <translation>Сбрасывает все несохранённые изменения на этой странице.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="368"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="369"/>
         <source>Save</source>
         <translation>Сохранить</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="407"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="408"/>
         <source>Your club in this save: name and logo for the window header, the second team and the favorite tactics.</source>
         <translation>Ваш клуб в этом сохранении: название и логотип для заголовка окна, команда B и избранные тактики.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="417"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="418"/>
         <source>As it should appear in the header</source>
         <translation>Как он должен отображаться в заголовке</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="422"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="423"/>
         <source>My club</source>
         <translation>Мой клуб</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="423"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="424"/>
         <source>Second team</source>
         <translation>Команда B</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="424"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="425"/>
         <source>Full club name</source>
         <translation>Полное название клуба</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="425"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="426"/>
         <source>Stadium</source>
         <translation>Стадион</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="426"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="427"/>
         <source>Club country</source>
         <translation>Страна клуба</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="427"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="428"/>
         <source>My club and second team come from the imported players. The second team (for example the reserves or U23) counts as part of your own squad, for loans and the youth XI, for instance. Club name and stadium appear in the window header. The club country is the three-letter nation code from the game; it drives the domestic filter in scouting.</source>
         <translation>Мой клуб и команда B берутся из импортированных игроков. Команда B (например, резерв или U23) считается частью вашего состава, например для аренд и молодёжного состава. Название клуба и стадион показываются в заголовке окна. Страна клуба — трёхбуквенный код страны из игры; по нему работает фильтр отечественных игроков в скаутинге.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="434"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1505"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1514"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1526"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="435"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1550"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1559"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1571"/>
         <source>Club logo</source>
         <translation>Логотип клуба</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="435"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="436"/>
         <source>Shown in the window header and on the start screen. Applied immediately.</source>
         <translation>Показывается в заголовке окна и на стартовом экране. Применяется сразу.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="442"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="498"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="443"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="499"/>
         <source>Choose image …</source>
         <translation>Выбрать изображение …</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="443"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="499"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="444"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="500"/>
         <source>Remove</source>
         <translation>Удалить</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="448"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="449"/>
         <source>Favourite Tactics</source>
         <translation>Избранные тактики</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="452"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="485"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="453"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="486"/>
         <source>Primary tactic</source>
         <translation>Основная тактика</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="453"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="486"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="454"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="487"/>
         <source>Secondary tactic</source>
         <translation>Запасная тактика</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="454"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="455"/>
         <source>The favorite tactics are preselected on Overview, Lineup, Squad and Transfers. The primary one sets the roles on the Development page.</source>
         <translation>Избранные тактики предварительно выбраны в разделах Обзор, Расстановка, Состав и Трансферы. Основная задаёт роли на странице Развитие.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="465"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="466"/>
         <source>Entering a team name turns on national team management.</source>
         <translation>Ввод названия команды включает управление сборной.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="472"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="473"/>
         <source>e.g. National team U21</source>
         <translation>например, Сборная U21</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="479"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="480"/>
         <source>99 = no age limit (senior national team); e.g. 21 for U21.</source>
         <translation>99 = без ограничения возраста (основная сборная); например, 21 для U21.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="482"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="483"/>
         <source>Team name</source>
         <translation>Название команды</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="483"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="484"/>
         <source>Country code</source>
         <translation>Код страны</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="484"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="485"/>
         <source>Age limit</source>
         <translation>Возрастное ограничение</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="484"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="485"/>
         <source>99 = none</source>
         <translation>99 = нет</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="490"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="491"/>
         <source>Flag</source>
         <translation>Флаг</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="491"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="492"/>
         <source>Shown in the window header while you manage the national team. Applied immediately.</source>
         <translation>Показывается в заголовке окна, пока вы руководите сборной. Применяется сразу.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="512"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="513"/>
         <source>Rules the registration assistant checks the squad list against. Wage budget and minimum wage are set directly on the Squad Registration page.</source>
         <translation>Правила, по которым помощник заявки проверяет заявку. Бюджет зарплат и минимальная зарплата задаются прямо на странице «Заявка на сезон».</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="518"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="519"/>
         <source>No registration rules are available for this Football Manager version.</source>
         <translation>Для этой версии Football Manager правила заявки недоступны.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="522"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="523"/>
         <source>Registration rules</source>
         <translation>Правила заявки</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="527"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="528"/>
         <source>Champions League / Europa League / Conference League</source>
         <translation>Лига чемпионов / Лига Европы / Лига конференций</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="531"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="532"/>
         <source>No rule requires it, but registering fewer than two goalkeepers is risky.</source>
         <translation>Ни одно правило этого не требует, но заявлять меньше двух вратарей рискованно.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="532"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="533"/>
         <source>League</source>
         <translation>Лига</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="533"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="534"/>
         <source>European cups</source>
         <translation>Еврокубки</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="534"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="535"/>
         <source>Minimum goalkeepers</source>
         <translation>Минимум вратарей</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="536"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="537"/>
         <source>Enables the home-grown / club-grown / U21 markings (edit player, right-click → Registration) and the registration assistant as soon as a competition requires a squad list. &apos;Default&apos; and leagues with 99 places (Bundesliga, Ligue 1, Austria) have no restriction: every player may play there. Checked are squad size and players trained in the country and at the club; the analyzer does not check limits for foreign or non-EU players. &apos;Default&apos; applies to every league whose rules are not stored yet. How to request more leagues is described in the README.</source>
         <translation>Включает отметки «воспитанник страны» / «воспитанник клуба» / U21 (изменить игрока, правый клик → Заявка) и помощника заявки, как только турнир требует заявку. «По умолчанию» и лиги с 99 местами (Бундеслига, Лига 1, Австрия) ограничений не имеют: там может играть любой игрок. Проверяются размер состава и игроки, подготовленные в стране и в клубе; лимиты на иностранцев и игроков не из ЕС анализатор не проверяет. «По умолчанию» действует для каждой лиги, правила которой ещё не сохранены. Как запросить другие лиги, описано в README.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="554"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="555"/>
         <source>Where player data comes from and how it is read.</source>
         <translation>Откуда берутся данные игроков и как они читаются.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="558"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2179"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="559"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2233"/>
         <source>Football Manager Version</source>
         <translation>Версия Football Manager</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="564"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="565"/>
         <source>%1 (not yet supported)</source>
         <translation>%1 (пока не поддерживается)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="571"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="572"/>
         <source>Version of this save</source>
         <translation>Версия этого сохранения</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="572"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="573"/>
         <source>Determines how the player attributes are read from the export, which roles and tactics apply and how the attributes are weighted. The version is chosen when a save is created and is fixed as soon as it contains players. Football Manager 2024 and 2027 are supported.</source>
         <translation>Определяет, как атрибуты игроков читаются из экспорта, какие роли и тактики действуют и как взвешиваются атрибуты. Версия выбирается при создании сохранения и фиксируется, как только в нём появляются игроки. Поддерживаются Football Manager 2024 и 2027.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="577"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="578"/>
         <source>HTML/CSV export</source>
         <translation>Экспорт HTML/CSV</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="580"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="693"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="793"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="581"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="708"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="808"/>
         <source>Browse …</source>
         <translation>Обзор …</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="581"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="582"/>
         <source>Open</source>
         <translation>Открыть</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="582"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="583"/>
         <source>Open folder in the file manager</source>
         <translation>Открыть папку в файловом менеджере</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="583"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="584"/>
         <source>Default folder</source>
         <translation>Папка по умолчанию</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="584"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="585"/>
         <source>Start folder of the file dialog when uploading HTML and CSV exports. Empty = automatic: the game folder of the Football Manager version under &apos;Sports Interactive&apos; in the current user&apos;s Documents folder (if it exists).</source>
         <translation>Начальная папка диалога при загрузке экспортов HTML и CSV. Пусто = автоматически: папка игры нужной версии Football Manager в &apos;Sports Interactive&apos; в папке «Документы» текущего пользователя (если она есть).</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="589"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="590"/>
         <source>Automatic (from the column headers)</source>
         <translation>Автоматически (по заголовкам столбцов)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="593"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="594"/>
         <source>Game language</source>
         <translation>Язык игры</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="594"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="595"/>
         <source>The language Football Manager runs in. The game writes column headers and values such as positions or foot strength in this language. It can differ from the language of the analyzer. Automatic recognises the language by the column headers; if the headers don&apos;t tell, English is assumed. Saves (.fm) don&apos;t depend on the language.</source>
         <translation>Язык, на котором работает Football Manager. Игра пишет на этом языке заголовки столбцов и значения, например позиции или силу ноги. Он может отличаться от языка анализатора. В автоматическом режиме язык определяется по заголовкам столбцов; если по ним не понять, считается английский. Сохранения (.fm) от языка не зависят.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="610"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="611"/>
         <source>Choose default folder for HTML/CSV import</source>
         <translation>Выберите папку по умолчанию для импорта HTML/CSV</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="628"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="629"/>
         <source>The folder %1 could not be created.</source>
         <translation>Не удалось создать папку %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="645"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="646"/>
         <source>No file could be copied to %1.</source>
         <translation>Не удалось скопировать ни одного файла в %1.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/pages/SettingsPage.cpp" line="650"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="651"/>
         <source>%n files copied to %1:
 %2</source>
         <translation>
@@ -7599,32 +7609,32 @@ On the test save the FM27 profile with 33 % predicts the average rating better t
         </translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="655"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="656"/>
         <source>Football Manager 27</source>
         <translation>Football Manager 27</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="656"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="657"/>
         <source>Game files for Football Manager 27.</source>
         <translation>Файлы игры для Football Manager 27.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="659"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="660"/>
         <source>Install views</source>
         <translation>Установить представления</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="660"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="661"/>
         <source>Install sample tactics</source>
         <translation>Установить примеры тактик</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="661"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="662"/>
         <source>Game files</source>
         <translation>Файлы игры</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="663"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="664"/>
         <source>Views: copies the bundled views (squad, player database, shortlist) into the &apos;views&apos; folder of Football Manager 27. In the game you load them from the list&apos;s views menu. Existing files with the same name are replaced, other views stay untouched.
 
 Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 and Counter Surge · 3-4-2-1) as game files into the &apos;tactics&apos; folder of Football Manager 27. In the game you load them in the tactics view via loading a tactic. They are already built into the analyzer; you create your own tactics in the tactic editor or import them.</source>
@@ -7633,795 +7643,840 @@ Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 
 Примеры тактик: копирует две встроенные тактики (Control Press · 4-2-3-1 и Counter Surge · 3-4-2-1) как файлы игры в папку &apos;tactics&apos; Football Manager 27. В игре их загружают на экране тактики через загрузку тактики. Они уже встроены в анализатор; свои тактики вы создаёте в редакторе тактик или импортируете.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="675"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="676"/>
         <source>FM27 views</source>
         <translation>Представления FM27</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="679"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="680"/>
         <source>FM27 tactics</source>
         <translation>Тактики FM27</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="682"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="683"/>
         <source>Attribute masking as in the game</source>
         <translation>Скрытие атрибутов как в игре</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="683"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="684"/>
         <source>Reading a save</source>
         <translation>Чтение сохранения</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="684"/>
-        <source>Applies when you read an FM27 save (.fm). When on, your squad, very well-known players and well-scouted players are exact; everyone else comes with ranges the analyzer makes itself. When off, all values are exact. Hidden values such as potential are never read.</source>
-        <translation>Действует при чтении сохранения FM27 (.fm). Если включено, ваш состав, очень известные и хорошо просмотренные игроки точны; у всех остальных диапазоны, которые анализатор вычисляет сам. Если выключено, все значения точны. Скрытые значения, например потенциал, никогда не читаются.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="689"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="704"/>
         <source>Follow save live</source>
         <translation>Отслеживать сохранение в реальном времени</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="690"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="705"/>
         <source>Follow live</source>
         <translation>Отслеживать в реальном времени</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="692"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="707"/>
         <source>Choose an FM27 save (.fm)</source>
         <translation>Выберите сохранение FM27 (.fm)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="694"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="709"/>
         <source>Save file</source>
         <translation>Файл сохранения</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="695"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="710"/>
         <source>While the Analyzer is open, it reads this save again automatically as soon as the game has saved it, autosaves included. It always takes the newest file of the career, including the versions “(v02)”, “(v03)”. If you save under a new name in the game, choose the new file here.</source>
         <translation>Пока анализатор открыт, он автоматически перечитывает это сохранение, как только игра его сохранила, включая автосохранения. Всегда берётся самый новый файл карьеры, включая версии «(v02)», «(v03)». Если в игре вы сохраняетесь под новым именем, выберите здесь новый файл.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="706"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="721"/>
         <source>Choose FM27 save</source>
         <translation>Выбрать сохранение FM27</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="707"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="722"/>
         <source>FM27 saves (*.fm);;All files (*)</source>
         <translation>Сохранения FM27 (*.fm);;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="722"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="737"/>
         <source>What the analyzer keeps over time and when players count as outdated.</source>
         <translation>Что анализатор хранит со временем и когда игроки считаются устаревшими.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="727"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="742"/>
         <source>Player history</source>
         <translation>История игроков</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="729"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="744"/>
         <source>Keep history for all players</source>
         <translation>Хранить историю для всех игроков</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="730"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="745"/>
         <source>Scope</source>
         <translation>Охват</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="731"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="746"/>
         <source>When an FM27 save is read in, the analyzer keeps one state per in-game month of the attributes, average rating, value and wage, but only when something changed. Unticked, this applies to your squad, the second team, the shortlist, the national squad and players from your scouting. Ticked, to every player read in; the database grows considerably. The current season and the two before it stay monthly; older seasons are condensed to their end-of-season state.</source>
         <translation>При чтении сохранения FM27 анализатор хранит одно состояние на игровой месяц для атрибутов, средней оценки, стоимости и зарплаты, но только если что-то изменилось. Без галочки — для вашего состава, команды B, списка наблюдения, сборной и игроков из скаутинга. С галочкой — для каждого прочитанного игрока; база данных заметно растёт. Текущий сезон и два предыдущих остаются помесячными; более старые сезоны сжимаются до состояния на конец сезона.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="742"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="757"/>
         <source>Season start</source>
         <translation>Начало сезона</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="743"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="758"/>
         <source>From this day on the history counts a new season, for example for the season shown on the overview and when condensing old seasons. 1 July fits most European leagues; for leagues that play in the calendar year, use 1 January.</source>
         <translation>С этого дня история считает новый сезон, например для сезона в обзоре и при сжатии старых сезонов. 1 июля подходит для большинства европейских лиг; для лиг, играющих по календарному году, используйте 1 января.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="748"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="763"/>
         <source>Data freshness</source>
         <translation>Актуальность данных</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="754"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="769"/>
         <source>Outdated after missed full exports (Y)</source>
         <translation>Устаревший после пропущенных полных экспортов (Y)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="755"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="770"/>
         <source>Retired from age (X)</source>
         <translation>Retired с возраста (X)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="756"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="771"/>
         <source>An import with at least a quarter as many players as the last full export counts as a full export itself. Smaller exports (squad, shortlist, scouting) only refresh their own players. Anyone missing from the last Y full exports counts as stale and is hidden from matrices, suggestions and pools, except players of your club and the shortlist. If they are also at least X years old, they are shown as Retired.</source>
         <translation>Импорт, в котором не меньше четверти игроков последнего полного экспорта, сам считается полным экспортом. Меньшие экспорты (состав, список наблюдения, скаутинг) обновляют только своих игроков. Кто отсутствует в последних Y полных экспортах, считается устаревшим и скрывается из матриц, предложений и пулов, кроме игроков вашего клуба и списка наблюдения. Если ему к тому же не меньше X лет, он показывается как Retired.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="771"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="786"/>
         <source>Optional: player faces and club logos from installed graphics packs. Without this setting nothing changes.</source>
         <translation>Необязательно: лица игроков и логотипы клубов из установленных графических паков. Без этой настройки ничего не меняется.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="778"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="793"/>
         <source>Graphics folder</source>
         <translation>Папка graphics</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="779"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="794"/>
         <source>Use portraits and crests from the graphics folder</source>
         <translation>Использовать портреты и эмблемы из папки graphics</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="787"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="802"/>
         <source>Only useful if you have installed graphics packs (player faces, club logos) for Football Manager. The analyzer reads the mappings from the packs&apos; config.xml files and shows portraits by player ID and crests by club ID. Nothing in the graphics folder is changed.</source>
         <translation>Полезно, только если вы установили графические паки (лица игроков, логотипы клубов) для Football Manager. Анализатор читает соответствия из файлов config.xml паков и показывает портреты по ID игрока и эмблемы по ID клуба. В папке graphics ничего не меняется.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="794"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="809"/>
         <source>Rescan</source>
         <translation>Пересканировать</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="795"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="810"/>
         <source>Reads the folder again, e.g. after installing a new graphics pack.</source>
         <translation>Перечитывает папку, например после установки нового графического пака.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="797"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="812"/>
         <source>Folder</source>
         <translation>Папка</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="810"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="825"/>
         <source>Choose crest …</source>
         <translation>Выбрать эмблему …</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="811"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="826"/>
         <source>Club ID of my club</source>
         <translation>ID моего клуба</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="813"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="828"/>
         <source>Exports contain no club IDs. Enter your club&apos;s ID or pick its crest in the logo pack (the number in the file name, e.g. 1234_club.png, is the ID). A club logo you chose yourself (Club page) takes precedence.</source>
         <translation>В экспортах нет ID клубов. Введите ID своего клуба или выберите его эмблему в паке логотипов (число в имени файла, например 1234_club.png, — это ID). Логотип клуба, выбранный вами (страница «Клуб»), имеет приоритет.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="826"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="841"/>
         <source>Choose graphics folder</source>
         <translation>Выбрать папку graphics</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="834"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="849"/>
         <source>Choose your club&apos;s crest</source>
         <translation>Выберите эмблему своего клуба</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="835"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="850"/>
         <source>Images (*.png *.jpg *.jpeg);;All files (*)</source>
         <translation>Изображения (*.png *.jpg *.jpeg);;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="842"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="857"/>
         <source>Club ID</source>
         <translation>ID клуба</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="843"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="858"/>
         <source>The file name contains no club ID. Please enter the ID by hand or choose the image as club logo on the Club page.</source>
         <translation>Имя файла не содержит ID клуба. Введите ID вручную или выберите изображение как логотип клуба на странице «Клуб».</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="861"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="876"/>
         <source>A rating profile defines how attributes enter the DWRS rating. Each save uses exactly one profile.</source>
         <translation>Профиль оценки определяет, как атрибуты входят в оценку DWRS. Каждое сохранение использует ровно один профиль.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="866"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="881"/>
         <source>This save&apos;s profile</source>
         <translation>Профиль этого сохранения</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="874"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="889"/>
         <source>Switching the profile recalculates all ratings of the save in the background. The history shows the switch as a marker; no development is calculated across it. Older ratings stay stored unchanged.</source>
         <translation>Смена профиля пересчитывает все оценки сохранения в фоне. История показывает смену отметкой; развитие через неё не считается. Старые оценки сохраняются без изменений.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="879"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="894"/>
         <source>Rating profiles</source>
         <translation>Профили оценки</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="880"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="895"/>
         <source>Edit drafts, save and exchange profiles.</source>
         <translation>Редактируйте черновики, сохраняйте профили и обменивайтесь ими.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="890"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="905"/>
         <source>The built-in profiles could not be loaded.</source>
         <translation>Не удалось загрузить встроенные профили.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="899"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="914"/>
         <source>Rating profile</source>
         <translation>Профиль оценки</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="929"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="944"/>
         <source>Outfield players</source>
         <translation>Полевые игроки</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="938"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="953"/>
         <source>Goalkeepers</source>
         <translation>Вратари</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="954"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="969"/>
         <source>Role Multipliers</source>
         <translation>Множители ролей</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="960"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="975"/>
         <source>Key attributes</source>
         <translation>Ключевые атрибуты</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="961"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="976"/>
         <source>Preferred attributes</source>
         <translation>Желательные атрибуты</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="963"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="978"/>
         <source>Playing time weights</source>
         <translation>Веса игрового времени</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="964"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="979"/>
         <source>Weight per agreed playing time.</source>
         <translation>Вес для каждого оговорённого игрового времени.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="988"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1003"/>
         <source>Recalculation</source>
         <translation>Пересчёт</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="989"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1004"/>
         <source>Recalculate all ratings</source>
         <translation>Пересчитать все оценки</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="992"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1007"/>
         <source>Recalculates the ratings of all players in the active save with this save&apos;s profile. Unsaved changes on this page are not taken into account.</source>
         <translation>Пересчитывает оценки всех игроков активного сохранения с профилем этого сохранения. Несохранённые изменения на этой странице не учитываются.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1004"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1019"/>
         <source>Classification for talent score, analysis and filters, for this save&apos;s FM version.</source>
         <translation>Классификация для оценки таланта, анализа и фильтров для версии FM этого сохранения.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1010"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1025"/>
         <source>Personality</source>
         <translation>Характер</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1016"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1031"/>
         <source>Restore standard</source>
         <translation>Восстановить стандарт</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1086"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1101"/>
         <source>Good</source>
         <translation>Хороший</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1087"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1102"/>
         <source>Neutral</source>
         <translation>Нейтральный</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1088"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1103"/>
         <source>Bad</source>
         <translation>Плохой</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1100"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1101"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1115"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1116"/>
         <source>Classification</source>
         <translation>Классификация</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1108"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1123"/>
         <source>Thresholds for lineup, youth, loans and the gap analysis.</source>
         <translation>Пороги для расстановки, молодёжи, аренд и анализа пробелов.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1113"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1128"/>
         <source>Lineup</source>
         <translation>Расстановка</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1124"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1139"/>
         <source>Natural position bonus</source>
         <translation>Бонус естественной позиции</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1125"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1140"/>
         <source>In-possession share (FM27+)</source>
         <translation>Доля с мячом (FM27+)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1126"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1141"/>
         <source>From FM27 every tactic has one line-up in possession and one out of possession. A player&apos;s value is this share of the role in possession plus the rest of the role out of possession. Default 50 %.</source>
         <translation>С FM27 у каждой тактики одна расстановка с мячом и одна без мяча. Ценность игрока — эта доля роли с мячом плюс остаток роли без мяча. По умолчанию 50 %.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1133"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1148"/>
         <source>DWRS allowance for shorter paths</source>
         <translation>Допуск DWRS для более коротких путей</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1134"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1149"/>
         <source>Maximum loss for the whole eleven compared with the original assignment. Also applies to the weighted selection score. 0 allows ties only. Within the allowance, manual side preferences come first, then short paths. The selected players stay the same.</source>
         <translation>Максимальная потеря для всей одиннадцати по сравнению с исходным распределением. Действует и для взвешенной оценки выбора. 0 допускает только равенство. В пределах допуска сначала учитываются ручные предпочтения сторон, затем короткие пути. Выбранные игроки остаются теми же.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1142"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1186"/>
         <source>Factor for a foreign position (FM27 and later)</source>
         <translation>Коэффициент для чужой позиции (с FM27)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1143"/>
-        <source>If a player lacks the position for a place, he can still stand in there so that no place stays empty. His value on that place is multiplied by this factor. 0 turns this off. Goalkeepers stay in goal. Default 0.80.</source>
-        <translation>Если у игрока нет позиции для места, он всё равно может подменить там, чтобы ни одно место не осталось пустым. Его значение на этом месте умножается на этот коэффициент. 0 отключает это. Вратари остаются в воротах. По умолчанию 0,80.</translation>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="685"/>
+        <source>Applies when you read an FM27 save (.fm). When on, your squad, very well-known players and well-scouted players are exact; everyone else comes with ranges the analyzer makes itself. When off, all values are exact. Ability and potential are never read.</source>
+        <translation>Действует при чтении сохранения FM27 (.fm). Если включено, ваш состав, очень известные и хорошо просмотренные игроки точны; у всех остальных диапазоны, которые анализатор вычисляет сам. Если выключено, все значения точны. Текущий и потенциальный уровень никогда не читаются.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1146"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="690"/>
+        <source>Also read hidden attributes</source>
+        <translation>Также читать скрытые характеристики</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="691"/>
+        <source>Hidden attributes</source>
+        <translation>Скрытые характеристики</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="696"/>
+        <source>Off by default. The game keeps these values hidden: %1. When on, the next read of an FM27 save (.fm) imports them exactly for every player, and DWRS rating profiles can weight them (weight 0 until you change it). This shows more than the game does. When off, they are deleted from this save&apos;s data.</source>
+        <translation>По умолчанию выключено. Игра держит эти значения скрытыми: %1. Если включено, следующее чтение сохранения FM27 (.fm) импортирует их точно для каждого игрока, и профили оценки DWRS могут их учитывать (вес 0, пока вы его не измените). Так вы видите больше, чем в игре. Если выключено, они удаляются из данных этого сохранения.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1169"/>
+        <source>Position familiarity: full value from</source>
+        <translation>Знание позиции: полное значение от</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1170"/>
+        <source>Position familiarity: lowest value</source>
+        <translation>Знание позиции: наименьшее значение</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1171"/>
+        <source>Factor at the lowest value</source>
+        <translation>Коэффициент при наименьшем значении</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1172"/>
+        <source>Curve shape</source>
+        <translation>Форма кривой</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1175"/>
+        <source>Preview</source>
+        <translation>Предпросмотр</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1176"/>
+        <source>An FM27 save holds every player&apos;s familiarity with every position (1–20, the coloured dots in the game). From the full value on, a player counts fully on a place; below it his value there drops along the curve; below the lowest value he does not play there. Curve shape 1 is a straight line, higher values keep the factor close to 1 for longer. Defaults: full from 8, lowest 5, factor 0.70, shape 2.0. Goalkeepers stay in goal.</source>
+        <translation>Сохранение FM27 содержит знание каждой позиции каждым игроком (1–20, цветные точки в игре). Начиная с полного значения игрок учитывается на месте полностью; ниже его значение там снижается по кривой; ниже наименьшего значения он там не играет. Форма 1 — прямая, большие значения дольше держат коэффициент около 1. По умолчанию: полное от 8, наименьшее 5, коэффициент 0,70, форма 2,0. Вратари остаются в воротах.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1187"/>
+        <source>For data without familiarity values (exports): if a player lacks the position for a place, he can still stand in there so that no place stays empty. His value on that place is multiplied by this factor. 0 turns this off. Goalkeepers stay in goal. Default 0.80.</source>
+        <translation>Для данных без значений знания позиций (экспорты): если у игрока нет позиции для места, он всё равно может подменить там, чтобы ни одно место не осталось пустым. Его значение на этом месте умножается на этот коэффициент. 0 отключает это. Вратари остаются в воротах. По умолчанию 0,80.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1191"/>
         <source>Max. roles per depth player</source>
         <translation>Макс. ролей на игрока глубины</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1148"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1193"/>
         <source>Youth and loans</source>
         <translation>Молодёжь и аренды</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1160"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1205"/>
         <source>Youth: outfield players up to age</source>
         <translation>Молодёжь: полевые игроки до возраста</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1161"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1206"/>
         <source>Youth: goalkeepers up to age</source>
         <translation>Молодёжь: вратари до возраста</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1162"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1207"/>
         <source>Min. talent score for loan</source>
         <translation>Мин. оценка таланта для аренды</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1163"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1208"/>
         <source>Minimum age for loan</source>
         <translation>Минимальный возраст для аренды</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1164"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1209"/>
         <source>Youth XI loan only above age</source>
         <translation>Аренда из молодёжного состава только старше</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1166"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1211"/>
         <source>Gap Analysis</source>
         <translation>Анализ пробелов</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1177"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1222"/>
         <source>Displacement threshold</source>
         <translation>Порог вытеснения</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1178"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1223"/>
         <source>Dropoff threshold</source>
         <translation>Порог спада</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1179"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1224"/>
         <source>Wrong side penalty</source>
         <translation>Штраф за неверную сторону</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1189"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1234"/>
         <source>Which attributes train up to which age and how strongly. Drives the training recommendation.</source>
         <translation>Какие атрибуты тренируются до какого возраста и насколько сильно. Определяет рекомендацию по тренировкам.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1194"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1239"/>
         <source>Training profile</source>
         <translation>Профиль тренировок</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1198"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1243"/>
         <source>A band groups attributes that develop alike. Up to “fully trainable until” training works fully, then its effect drops linearly until “locked from”; “always” means never locked. The weight strengthens or weakens a band in the recommendation. Bands marked “Mentoring only” only appear as a mentoring note. Attributes without a band are not recommended. The profile belongs to this save.</source>
         <translation>Полоса объединяет атрибуты, которые развиваются одинаково. До «полностью тренируется до» тренировка действует полностью, затем её эффект линейно снижается до «заблокировано с»; «всегда» означает, что блокировки нет. Вес усиливает или ослабляет полосу в рекомендации. Полосы с отметкой «Только наставничество» появляются только как примечание о наставничестве. Атрибуты без полосы не рекомендуются. Профиль принадлежит этому сохранению.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1212"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1257"/>
         <source>Colors and club header of this save.</source>
         <translation>Цвета и шапка клуба этого сохранения.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1216"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1261"/>
         <source>Colour Scheme</source>
         <translation>Цветовая схема</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1224"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1269"/>
         <source>Night (dark)</source>
         <translation>Ночь (тёмная)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1225"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1270"/>
         <source>Day (light)</source>
         <translation>День (светлая)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1226"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1271"/>
         <source>Mode</source>
         <translation>Режим</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1227"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1272"/>
         <source>Template</source>
         <translation>Шаблон</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1228"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1273"/>
         <source>Save as own template …</source>
         <translation>Сохранить как свой шаблон …</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1230"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1275"/>
         <source>Saves the colors below (day and night) as your own template. Own templates are available in every save and are kept across updates.</source>
         <translation>Сохраняет цвета ниже (день и ночь) как ваш шаблон. Свои шаблоны доступны в каждом сохранении и сохраняются при обновлениях.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1232"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1277"/>
         <source>Delete template</source>
         <translation>Удалить шаблон</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1242"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1287"/>
         <source>A preset sets a calm anthracite base and uses only the club colours as accents (header, buttons, interaction). Colours below can then be freely adjusted — that switches to &apos;Custom&apos;.</source>
         <translation>Пресет задаёт спокойную антрацитовую основу и использует цвета клуба только как акценты (шапка, кнопки, взаимодействие). Цвета ниже затем можно свободно менять — это переключает на «Своя».</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1255"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1300"/>
         <source>Club header</source>
         <translation>Шапка клуба</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1258"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1303"/>
         <source>Club colors with crest</source>
         <translation>Цвета клуба с эмблемой</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1259"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1304"/>
         <source>Single color (&quot;Header&quot; color)</source>
         <translation>Один цвет (цвет «Шапка»)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1260"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1305"/>
         <source>Style</source>
         <translation>Стиль</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1261"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1306"/>
         <source>Also show the crest as a subtle silhouette</source>
         <translation>Также показывать эмблему как неброский силуэт</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1263"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1308"/>
         <source>The club header uses the &quot;Primary&quot; color as its surface and &quot;Interaction&quot; as a narrow stripe. If the colors are too light or too bright, the Analyzer darkens the surface just enough to keep name and stadium readable.</source>
         <translation>Шапка клуба использует цвет «Основной» как фон и «Взаимодействие» как узкую полосу. Если цвета слишком светлые или яркие, анализатор затемняет фон ровно настолько, чтобы название и стадион оставались читаемыми.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1273"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1318"/>
         <source>Colors</source>
         <translation>Цвета</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1274"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1319"/>
         <source>Click a color to open the color picker.</source>
         <translation>Нажмите на цвет, чтобы открыть выбор цвета.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1276"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1321"/>
         <source>Background</source>
         <translation>Фон</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1277"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1322"/>
         <source>Panel / Cards</source>
         <translation>Панель / Карточки</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1278"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1323"/>
         <source>Sidebar</source>
         <translation>Боковая панель</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1279"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1324"/>
         <source>Header</source>
         <translation>Шапка</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1280"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1325"/>
         <source>Primary / Buttons</source>
         <translation>Основной / Кнопки</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1281"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1326"/>
         <source>Interaction (tabs, sliders)</source>
         <translation>Взаимодействие (вкладки, ползунки)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1282"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1327"/>
         <source>Text</source>
         <translation>Текст</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1288"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2150"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1333"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2204"/>
         <source>Night</source>
         <translation>Ночь</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1289"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2150"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1334"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2204"/>
         <source>Day</source>
         <translation>День</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1306"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1351"/>
         <source>Choose colour</source>
         <translation>Выбрать цвет</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1333"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1378"/>
         <source>How ratings are coloured in tables, on the pitch and on the dashboard.</source>
         <translation>Как раскрашиваются оценки в таблицах, на поле и на панели.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1337"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1382"/>
         <source>Colour scheme</source>
         <translation>Цветовая схема</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1340"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1385"/>
         <source>Scheme</source>
         <translation>Схема</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1341"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1386"/>
         <source>Save as own scheme …</source>
         <translation>Сохранить как свою схему …</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1342"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1387"/>
         <source>Own colour schemes are available in every save and survive updates.</source>
         <translation>Свои цветовые схемы доступны в каждом сохранении и сохраняются при обновлениях.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1344"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1421"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1389"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1466"/>
         <source>Delete scheme</source>
         <translation>Удалить схему</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1351"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1396"/>
         <source>&quot;Original&quot; is the rainbow of earlier versions. &quot;Rarity&quot; colours in tiers like items in role-playing games (Poor, Common, Uncommon, Rare, Epic, Legendary). &quot;Colour-blind friendly&quot; stays distinguishable with red-green colour blindness. Changing a colour or border below turns it into &quot;Custom&quot;; &quot;Save as own scheme&quot; keeps it. The Analyzer picks light or dark text automatically so it stays readable on every colour.</source>
         <translation>«Оригинал» — радуга прежних версий. «Редкость» раскрашивает по уровням, как предметы в ролевых играх (Плохой, Обычный, Необычный, Редкий, Эпический, Легендарный). «Для дальтоников» остаётся различимой при красно-зелёном дальтонизме. Изменение цвета или границы ниже превращает схему в «Свою»; «Сохранить как свою схему» сохраняет её. Анализатор сам выбирает светлый или тёмный текст, чтобы он оставался читаемым на любом цвете.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1358"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1403"/>
         <source>Bands and colours</source>
         <translation>Диапазоны и цвета</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1359"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1404"/>
         <source>From which value a colour applies, separately for outfield players and goalkeepers.</source>
         <translation>С какого значения действует цвет, отдельно для полевых игроков и вратарей.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1364"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1409"/>
         <source>A soft transition mixes the colours of neighbouring bands within this distance of the border, so that 71.5 and 72.5 no longer look completely different. Bands without fill are never mixed. Goalkeepers have their own borders because their rating uses a different basis.</source>
         <translation>Плавный переход смешивает цвета соседних диапазонов в пределах этого расстояния от границы, чтобы 71,5 и 72,5 не выглядели совсем разными. Диапазоны без заливки не смешиваются. У вратарей свои границы, потому что их оценка строится на другой основе.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1387"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1432"/>
         <source>%1 (own)</source>
         <translation>%1 (своя)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1390"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1408"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1435"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1453"/>
         <source>Own colour scheme</source>
         <translation>Своя цветовая схема</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1390"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1685"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1435"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1730"/>
         <source>Name:</source>
         <translation>Название:</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1409"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1454"/>
         <source>The colour scheme could not be saved: %1</source>
         <translation>Не удалось сохранить цветовую схему: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1422"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1467"/>
         <source>Delete the colour scheme &quot;%1&quot;?</source>
         <translation>Удалить цветовую схему «%1»?</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1447"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1492"/>
         <source>Custom</source>
         <translation>Своя</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1463"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1508"/>
         <source>Will be read when you save.</source>
         <translation>Будет прочитано при сохранении.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1467"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1512"/>
         <source>Folder not found or without graphics packs (config.xml): %1</source>
         <translation>Папка не найдена или в ней нет графических паков (config.xml): %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1471"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1516"/>
         <source>Reading graphics packs…</source>
         <translation>Чтение графических паков…</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1475"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1520"/>
         <source>%1 portraits and %2 club crests found.</source>
         <translation>Найдено портретов: %1, эмблем клубов: %2.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1478"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1523"/>
         <source>No portraits or crests found. Are the packs with their config.xml in this folder?</source>
         <translation>Портреты и эмблемы не найдены. Лежат ли паки с их config.xml в этой папке?</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1491"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1536"/>
         <source>There is no crest for this club ID in the folder.</source>
         <translation>В папке нет эмблемы для этого ID клуба.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1498"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1543"/>
         <source>Choose club logo</source>
         <translation>Выбрать логотип клуба</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1499"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1551"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1544"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1596"/>
         <source>Images (*.png *.jpg *.jpeg *.bmp);;All files (*)</source>
         <translation>Изображения (*.png *.jpg *.jpeg *.bmp);;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1506"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1558"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1551"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1603"/>
         <source>The file could not be loaded as an image.</source>
         <translation>Не удалось загрузить файл как изображение.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1515"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1560"/>
         <source>The logo could not be saved.
 %1</source>
         <translation>Не удалось сохранить логотип.
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1527"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1572"/>
         <source>The logo could not be removed.
 %1</source>
         <translation>Не удалось удалить логотип.
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1541"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1586"/>
         <source>(no logo)</source>
         <translation>(нет логотипа)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1550"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1595"/>
         <source>Choose national flag</source>
         <translation>Выбрать флаг страны</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1557"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1565"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1577"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1602"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1610"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1622"/>
         <source>National flag</source>
         <translation>Флаг страны</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1566"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1611"/>
         <source>The flag could not be saved.
 %1</source>
         <translation>Не удалось сохранить флаг.
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1578"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1623"/>
         <source>The flag could not be removed.
 %1</source>
         <translation>Не удалось удалить флаг.
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1592"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1637"/>
         <source>(no flag)</source>
         <translation>(нет флага)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1610"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1665"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1708"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1655"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1710"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1753"/>
         <source>Custom</source>
         <comment>league</comment>
         <translation>Своя</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1613"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1658"/>
         <source>%1 (own)</source>
         <comment>league</comment>
         <translation>%1 (свой)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1641"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1686"/>
         <source>Custom (not saved)</source>
         <translation>Своя (не сохранена)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1658"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1703"/>
         <source>Save own color template</source>
         <translation>Сохранить свой цветовой шаблон</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1686"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1731"/>
         <source>League:</source>
         <translation>Лига:</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1687"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1732"/>
         <source>A league files the template with the clubs of that league. &quot;Custom&quot; collects templates without a league. The same name in the same league replaces the template.</source>
         <translation>Лига относит шаблон к клубам этой лиги. «Своя» собирает шаблоны без лиги. То же название в той же лиге заменяет шаблон.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1712"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1735"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1757"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1780"/>
         <source>Color template</source>
         <translation>Цветовой шаблон</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1713"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1758"/>
         <source>The template could not be saved.
 
 %1</source>
@@ -8430,17 +8485,17 @@ Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1728"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1773"/>
         <source>Delete color template</source>
         <translation>Удалить цветовой шаблон</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1729"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1774"/>
         <source>Delete your template &quot;%1&quot;? Saves that use it keep their colors.</source>
         <translation>Удалить ваш шаблон «%1»? Сохранения, которые его используют, сохранят свои цвета.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1736"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1781"/>
         <source>The template could not be deleted.
 
 %1</source>
@@ -8449,178 +8504,178 @@ Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1773"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1818"/>
         <source>Switch, create or take over saves. These actions apply immediately.</source>
         <translation>Переключение, создание или перенос сохранений. Эти действия применяются сразу.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1778"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1823"/>
         <source>Active save</source>
         <translation>Активное сохранение</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1780"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1825"/>
         <source>Switch</source>
         <translation>Переключить</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1789"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1812"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1834"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1857"/>
         <source>Database</source>
         <translation>База данных</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1792"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1837"/>
         <source>New save …</source>
         <translation>Новое сохранение …</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1793"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1838"/>
         <source>Import legacy database …</source>
         <translation>Импортировать старую базу данных …</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1807"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1852"/>
         <source>Activate imported database &apos;%1&apos; now?</source>
         <translation>Активировать импортированную базу данных &apos;%1&apos; сейчас?</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1817"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1862"/>
         <source>Startup</source>
         <translation>Запуск</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1819"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1864"/>
         <source>Always open the last used save at startup</source>
         <translation>Всегда открывать последнее сохранение при запуске</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1825"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1870"/>
         <source>Unticked, the start screen with your saves appears at startup. Ticked, you can still bring it up by holding Shift while the app starts.</source>
         <translation>Без галочки при запуске появляется стартовый экран с вашими сохранениями. С галочкой его можно вызвать, удерживая Shift при запуске приложения.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1829"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1874"/>
         <source>Updates</source>
         <translation>Обновления</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1830"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1875"/>
         <source>Check for new versions at startup</source>
         <translation>Проверять наличие новых версий при запуске</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1831"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1876"/>
         <source>Include test versions</source>
         <translation>Включать тестовые версии</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1833"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1878"/>
         <source>Test versions come before a release, for trying out new features. They can still contain errors.</source>
         <translation>Тестовые версии выходят до релиза, чтобы опробовать новые функции. Они ещё могут содержать ошибки.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1839"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1884"/>
         <source>Show what&apos;s new after an update</source>
         <translation>Показывать новое после обновления</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1840"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1885"/>
         <source>Once, at the first start of a new version, in the language of the app. Works without the update check.</source>
         <translation>Один раз, при первом запуске новой версии, на языке приложения. Работает и без проверки обновлений.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1847"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1892"/>
         <source>Check now</source>
         <translation>Проверить сейчас</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1860"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1905"/>
         <source>The check only asks GitHub for the latest version number and its release notes. No data about you, your saves or your players is sent. A new version is shown as a hint with its changes and a download button that opens the release page; nothing is installed automatically. Without the check the app makes no connection to the internet.</source>
         <translation>Проверка запрашивает у GitHub только номер последней версии и описание изменений. Никакие данные о вас, ваших сохранениях или игроках не отправляются. Новая версия показывается как подсказка с изменениями и кнопкой загрузки, которая открывает страницу релиза; ничего не устанавливается автоматически. Без проверки приложение не подключается к интернету.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1866"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1911"/>
         <source>Data folder</source>
         <translation>Папка данных</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1871"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1916"/>
         <source>Can be changed in bootstrap.ini.</source>
         <translation>Можно изменить в bootstrap.ini.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1882"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1927"/>
         <source>Version %1 · last checked %2</source>
         <translation>Версия %1 · последняя проверка %2</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1884"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1929"/>
         <source>Version %1</source>
         <translation>Версия %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1897"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1942"/>
         <source>Version %1 is available.</source>
         <translation>Доступна версия %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1904"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1949"/>
         <source>You are using the latest version (%1).</source>
         <translation>У вас последняя версия (%1).</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1908"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1953"/>
         <source>GitHub could not be reached. Please try again later.</source>
         <translation>Не удалось связаться с GitHub. Попробуйте позже.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1914"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1959"/>
         <source>Checking …</source>
         <translation>Проверка …</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1923"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1968"/>
         <source>No profile active.</source>
         <translation>Нет активного профиля.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1923"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1968"/>
         <source>Active: %1</source>
         <translation>Активен: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1948"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1993"/>
         <source>The save contains players. Please create a new save for a different version.</source>
         <translation>В сохранении есть игроки. Создайте новое сохранение для другой версии.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2022"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2068"/>
         <source>Default (no restriction)</source>
         <translation>По умолчанию (без ограничений)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2055"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2101"/>
         <source>Weights for %1 saves.</source>
         <translation>Веса для сохранений %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2137"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2191"/>
         <source>Applies to the save “%1”</source>
         <translation>Действует для сохранения «%1»</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2149"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2203"/>
         <source>%1: text/background contrast only %2:1 (WCAG recommends at least 4.5:1)</source>
         <translation>%1: контраст текста и фона всего %2:1 (WCAG рекомендует не менее 4,5:1)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2155"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2209"/>
         <source>Text/background contrast OK</source>
         <translation>Контраст текста и фона в порядке</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2356"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2423"/>
         <source>The settings could not be saved. The save keeps its previous state.
 
 %1</source>
@@ -8629,9 +8684,19 @@ Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2379"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2453"/>
         <source>Settings saved.</source>
         <translation>Настройки сохранены.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2468"/>
+        <source>below %1: does not play there</source>
+        <translation>ниже %1: не играет там</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2471"/>
+        <source>from %1: %2</source>
+        <translation>от %1: %2</translation>
     </message>
 </context>
 <context>
@@ -9117,8 +9182,8 @@ Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 
     </message>
     <message>
         <location filename="../src/app/pages/SquadMatrixPage.cpp" line="449"/>
-        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1329"/>
-        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1336"/>
+        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1330"/>
+        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1337"/>
         <source>Export CSV</source>
         <translation>Экспорт CSV</translation>
     </message>
@@ -9282,7 +9347,7 @@ Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 
     </message>
     <message>
         <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1041"/>
-        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1321"/>
+        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1322"/>
         <source>Shortlist</source>
         <translation>Список наблюдения</translation>
     </message>
@@ -9302,12 +9367,12 @@ Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 
         <translation>Просмотренные игроки (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1226"/>
+        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1227"/>
         <source>Remove threshold</source>
         <translation>Удалить порог</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1331"/>
+        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1332"/>
         <source>CSV files (*.csv)</source>
         <translation>Файлы CSV (*.csv)</translation>
     </message>

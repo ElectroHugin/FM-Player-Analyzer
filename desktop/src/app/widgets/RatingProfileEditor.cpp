@@ -1,4 +1,5 @@
 #include "RatingProfileEditor.h"
+#include "core/GameTerms.h"
 #include "RatingCurveEditor.h"
 #include "FlowLayout.h"
 #include "core/Attributes.h"
@@ -132,7 +133,8 @@ RatingProfileEditor::RatingProfileEditor(const QString &path, const QString &gam
     m_attributes = new QListWidget; m_attributes->setObjectName(QStringLiteral("ratingAttributes")); m_attributes->setMinimumWidth(144); m_attributes->setMaximumWidth(200);
     m_attributes->setAccessibleName(tr("Attributes"));
     m_category = new QComboBox; m_category->setAccessibleName(tr("Attribute category"));
-    m_category->addItems({tr("All attributes"), tr("Technical"), tr("Mental"), tr("Physical"), tr("Goalkeeping")});
+    m_category->addItems({tr("All attributes"), tr("Technical"), tr("Mental"), tr("Physical"), tr("Goalkeeping"),
+                          GameTerms::text(QStringLiteral("attribute_group"), QStringLiteral("Hidden Attributes"))});
     left->addWidget(m_search); left->addWidget(m_category); left->addWidget(m_attributes, 1); body->addLayout(left);
     m_curve = new RatingCurveEditor; body->addWidget(m_curve, 1); layout->addLayout(body, 1);
     auto *actions = new FlowLayout;
@@ -254,6 +256,8 @@ QString RatingProfileEditor::attributeLabel(int index)
         tr("Long Throws"),
         tr("Penalty Taking"),
         tr("Punching")};
+    if (isHiddenAttribute(index))
+        return GameTerms::attribute(attrNames()[size_t(index)]);
     return index >= 0 && index < labels.size() ? labels[index] : QString();
 }
 void RatingProfileEditor::updateFactors()
@@ -303,7 +307,10 @@ void RatingProfileEditor::setActiveProfile(const QString &id)
 void RatingProfileEditor::fillAttributes()
 {
     const QSignalBlocker blocker(m_attributes); m_attributes->clear();
-    const int categories[] = {4, 3, 4, 2, 3, 2, 3, 2, 4, 2, 2, 1, 1, 2, 2, 1, 1, 1, 2, 4, 1, 3, 4, 2, 1, 1, 2, 3, 1, 2, 4, 4, 3, 3, 1, 2, 1, 4, 2, 2, 4, 4, 3, 1, 1, 1, 4};
+    // 5 = hidden (opt-in per save).
+    const int categories[] = {4, 3, 4, 2, 3, 2, 3, 2, 4, 2, 2, 1, 1, 2, 2, 1, 1, 1, 2, 4, 1, 3, 4, 2, 1, 1, 2, 3, 1, 2, 4, 4, 3, 3, 1, 2, 1, 4, 2, 2, 4, 4, 3, 1, 1, 1, 4,
+                              5, 5, 5, 5, 5, 5, 5, 5};
+    static_assert(std::size(categories) == size_t(kAttrCount));
     if (!m_selectedId.isEmpty()) for (int i = 0; i < kAttrCount; ++i) {
         const auto &key = attrNames()[i];
         const QString label = attributeLabel(i);
@@ -317,7 +324,11 @@ void RatingProfileEditor::fillAttributes()
         else if (state == QStringLiteral("legacy")) evidence = tr("Previous DWRS rating basis");
         const auto active = m_draft.attributes.value(key, RatingCurve::linear(0)).weight == 0
                             ? tr("Disabled – editable") : tr("Active");
-        item->setToolTip(label + QLatin1Char('\n') + active + QLatin1Char('\n') + evidence);
+        QString note = evidence;
+        if (isHiddenAttribute(i))
+            note = tr("Hidden attribute – counts only for saves where reading hidden attributes is "
+                      "switched on (Settings → Import). Players without a value are rated without it.");
+        item->setToolTip(label + QLatin1Char('\n') + active + QLatin1Char('\n') + note);
     }
     filterAttributes();
     if (m_attributes->count()) {

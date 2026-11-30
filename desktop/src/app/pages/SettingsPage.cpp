@@ -38,6 +38,7 @@
 #include <QFileDialog>
 #include "../widgets/TrainingProfileEditor.h"
 #include "core/GameTerms.h"
+#include "core/Fm27SaveImport.h"
 #include <QStandardPaths>
 #include <QFormLayout>
 #include <QGroupBox>
@@ -684,7 +685,21 @@ QWidget *SettingsPage::buildImportPage()
     addHint(form, tr("Applies when you read an FM27 save (.fm). When on, your squad, very "
                      "well-known players and well-scouted players are exact; everyone else comes "
                      "with ranges the analyzer makes itself. When off, all values are exact. "
-                     "Hidden values such as potential are never read."));
+                     "Ability and potential are never read."));
+
+    m_hiddenAttributesCheck = new QCheckBox(tr("Also read hidden attributes"));
+    addRow(form, tr("Hidden attributes"), m_hiddenAttributesCheck);
+    {
+        QStringList names;
+        for (int index = kFirstHiddenAttr; index < kAttrCount; ++index)
+            names << GameTerms::attribute(attrNames()[size_t(index)]);
+        addHint(form, tr("Off by default. The game keeps these values hidden: %1. When on, the "
+                         "next read of an FM27 save (.fm) imports them exactly for every player, "
+                         "and DWRS rating profiles can weight them (weight 0 until you change it). "
+                         "This shows more than the game does. When off, they are deleted from this "
+                         "save's data.")
+                          .arg(QLocale().createSeparatedList(names)));
+    }
 
     m_liveSaveCheck = new QCheckBox(tr("Follow save live"));
     addRow(form, tr("Follow live"), m_liveSaveCheck);
@@ -1139,10 +1154,40 @@ QWidget *SettingsPage::buildSquadPage()
     m_offPositionSpin->setRange(0.0, 1.0);
     m_offPositionSpin->setDecimals(2);
     m_offPositionSpin->setSingleStep(0.05);
+    m_familiarityFullSpin = sized(new QSpinBox, kNumberWidth);
+    m_familiarityFullSpin->setRange(1, 20);
+    m_familiarityLowestSpin = sized(new QSpinBox, kNumberWidth);
+    m_familiarityLowestSpin->setRange(1, 20);
+    m_familiarityFactorSpin = sized(new QDoubleSpinBox, kNumberWidth);
+    m_familiarityFactorSpin->setRange(0.0, 1.0);
+    m_familiarityFactorSpin->setDecimals(2);
+    m_familiarityFactorSpin->setSingleStep(0.05);
+    m_familiarityShapeSpin = sized(new QDoubleSpinBox, kNumberWidth);
+    m_familiarityShapeSpin->setRange(0.5, 5.0);
+    m_familiarityShapeSpin->setDecimals(1);
+    m_familiarityShapeSpin->setSingleStep(0.5);
+    addRow(form, tr("Position familiarity: full value from"), m_familiarityFullSpin);
+    addRow(form, tr("Position familiarity: lowest value"), m_familiarityLowestSpin);
+    addRow(form, tr("Factor at the lowest value"), m_familiarityFactorSpin);
+    addRow(form, tr("Curve shape"), m_familiarityShapeSpin);
+    m_familiarityPreview = new QLabel;
+    m_familiarityPreview->setWordWrap(true);
+    addRow(form, tr("Preview"), m_familiarityPreview);
+    addHint(form, tr("An FM27 save holds every player's familiarity with every position (1–20, "
+                     "the coloured dots in the game). From the full value on, a player counts "
+                     "fully on a place; below it his value there drops along the curve; below the "
+                     "lowest value he does not play there. Curve shape 1 is a straight line, higher "
+                     "values keep the factor close to 1 for longer. Defaults: full from 8, lowest 5, "
+                     "factor 0.70, shape 2.0. Goalkeepers stay in goal."));
+    for (QSpinBox *spin : {m_familiarityFullSpin, m_familiarityLowestSpin})
+        connect(spin, &QSpinBox::valueChanged, this, [this] { updateFamiliarityPreview(); });
+    for (QDoubleSpinBox *spin : {m_familiarityFactorSpin, m_familiarityShapeSpin})
+        connect(spin, &QDoubleSpinBox::valueChanged, this, [this] { updateFamiliarityPreview(); });
     addRow(form, tr("Factor for a foreign position (FM27 and later)"), m_offPositionSpin);
-    addHint(form, tr("If a player lacks the position for a place, he can still stand in there so "
-                     "that no place stays empty. His value on that place is multiplied by this "
-                     "factor. 0 turns this off. Goalkeepers stay in goal. Default 0.80."));
+    addHint(form, tr("For data without familiarity values (exports): if a player lacks the "
+                     "position for a place, he can still stand in there so that no place stays "
+                     "empty. His value on that place is multiplied by this factor. 0 turns this "
+                     "off. Goalkeepers stay in goal. Default 0.80."));
     addRow(form, tr("Max. roles per depth player"), m_maxDepthRolesSpin);
 
     cards->addWidget(makeCard(tr("Youth and loans"), QString(), &body));
@@ -1954,6 +1999,7 @@ void SettingsPage::refresh()
     m_graphicsCheck->setChecked(config.graphicsEnabled());
     m_graphicsBody->setVisible(config.graphicsEnabled());
     m_attributeMaskingCheck->setChecked(config.attributeMasking());
+    m_hiddenAttributesCheck->setChecked(config.hiddenAttributes());
     {
         const int index = m_gameLanguageCombo->findData(config.gameLanguage());
         m_gameLanguageCombo->setCurrentIndex(index < 0 ? 0 : index);
@@ -2069,6 +2115,14 @@ void SettingsPage::refresh()
     m_ipShareSpin->setValue(config.ipSharePercent());
     m_bridgeToleranceSpin->setValue(config.bridgeTolerance());
     m_offPositionSpin->setValue(config.offPositionFactor());
+    {
+        const PositionFamiliarity::Curve curve = config.familiarityCurve();
+        m_familiarityFullSpin->setValue(curve.full);
+        m_familiarityLowestSpin->setValue(curve.lowest);
+        m_familiarityFactorSpin->setValue(curve.lowestFactor);
+        m_familiarityShapeSpin->setValue(curve.shape);
+        updateFamiliarityPreview();
+    }
     m_maxDepthRolesSpin->setValue(
         config.squadManagementSetting(QStringLiteral("max_roles_per_depth_player")));
     m_minLoanTalentSpin->setValue(
@@ -2197,11 +2251,16 @@ void SettingsPage::saveAll()
     config.setHtmlExportDir(m_importDirEdit->text().trimmed());
     config.setGraphicsEnabled(m_graphicsCheck->isChecked());
     config.setAttributeMasking(m_attributeMaskingCheck->isChecked());
+    const bool hiddenBefore = config.hiddenAttributes();
+    const bool hiddenNow = m_hiddenAttributesCheck->isChecked();
+    config.setHiddenAttributes(hiddenNow);
+    Fm27SaveImport::setHiddenAttributes(hiddenNow);
+    const bool clearHidden = hiddenBefore && !hiddenNow;
     config.setGameLanguage(m_gameLanguageCombo->currentData().toString());
     {
-        // A different save (or masking switched) is read in afresh.
+        // A different save (or masking or hidden attributes switched) is read in afresh.
         const QString livePath = QDir::fromNativeSeparators(m_liveSaveEdit->text().trimmed());
-        if (livePath != config.liveSavePath() || !config.liveSaveEnabled())
+        if (livePath != config.liveSavePath() || !config.liveSaveEnabled() || hiddenBefore != hiddenNow)
             config.setLiveSaveLastModified(0);
         config.setLiveSavePath(livePath);
         config.setLiveSaveEnabled(m_liveSaveCheck->isChecked() && !livePath.isEmpty());
@@ -2271,6 +2330,14 @@ void SettingsPage::saveAll()
     config.setIpSharePercent(m_ipShareSpin->value());
     config.setBridgeTolerance(m_bridgeToleranceSpin->value());
     config.setOffPositionFactor(m_offPositionSpin->value());
+    {
+        PositionFamiliarity::Curve curve;
+        curve.full = m_familiarityFullSpin->value();
+        curve.lowest = std::min(m_familiarityLowestSpin->value(), curve.full);
+        curve.lowestFactor = m_familiarityFactorSpin->value();
+        curve.shape = m_familiarityShapeSpin->value();
+        config.setFamiliarityCurve(curve);
+    }
     config.setSquadManagementSetting(QStringLiteral("max_roles_per_depth_player"),
                                      m_maxDepthRolesSpin->value());
     config.setSquadManagementSetting(QStringLiteral("min_loan_talent_score"),
@@ -2373,11 +2440,36 @@ void SettingsPage::saveAll()
     if (analysisChanged)
         m_context.notifySettingsChanged();
 
-    if (weightsChanged) {
+    // Hidden attributes switched off: the values go at once, and the ratings
+    // are recalculated without them.
+    bool hiddenCleared = false;
+    if (clearHidden && db.clearHiddenAttributes()) {
+        hiddenCleared = true;
+        m_context.reloadFromDatabase();
+    }
+    if (weightsChanged || hiddenCleared) {
         emit recalcRequested();
     } else {
         QMessageBox::information(this, tr("Settings"), tr("Settings saved."));
     }
+}
+
+void SettingsPage::updateFamiliarityPreview()
+{
+    if (!m_familiarityPreview)
+        return;
+    PositionFamiliarity::Curve curve;
+    curve.full = m_familiarityFullSpin->value();
+    curve.lowest = std::min(m_familiarityLowestSpin->value(), curve.full);
+    curve.lowestFactor = m_familiarityFactorSpin->value();
+    curve.shape = m_familiarityShapeSpin->value();
+    QStringList parts;
+    if (curve.lowest > 1)
+        parts << tr("below %1: does not play there").arg(curve.lowest);
+    for (int value = curve.lowest; value < curve.full; ++value)
+        parts << QStringLiteral("%1: %2").arg(value).arg(QLocale().toString(curve.factor(value), 'f', 2));
+    parts << tr("from %1: %2").arg(curve.full).arg(QLocale().toString(1.0, 'f', 2));
+    m_familiarityPreview->setText(parts.join(QStringLiteral(" · ")));
 }
 
 } // namespace fm

@@ -80,192 +80,192 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="63"/>
+        <location filename="../src/app/ImportRunner.cpp" line="64"/>
         <source>Creating backup…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="67"/>
+        <location filename="../src/app/ImportRunner.cpp" line="68"/>
         <source>Analyzing file…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="71"/>
+        <location filename="../src/app/ImportRunner.cpp" line="72"/>
         <source>Importing players… (%1/%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="75"/>
+        <location filename="../src/app/ImportRunner.cpp" line="76"/>
         <source>Assigning roles automatically…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="80"/>
+        <location filename="../src/app/ImportRunner.cpp" line="81"/>
         <source>Saving DWRS ratings…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="81"/>
+        <location filename="../src/app/ImportRunner.cpp" line="82"/>
         <source>Calculating DWRS ratings…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="85"/>
+        <location filename="../src/app/ImportRunner.cpp" line="86"/>
         <source>Preparing results…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="141"/>
+        <location filename="../src/app/ImportRunner.cpp" line="142"/>
         <source>%1 players imported (%2 of them new).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="145"/>
+        <location filename="../src/app/ImportRunner.cpp" line="146"/>
         <source>Full export: players missing from it age by one export.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="147"/>
+        <location filename="../src/app/ImportRunner.cpp" line="148"/>
         <source>Partial export: only the players it contains were refreshed, nobody ages.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="150"/>
+        <location filename="../src/app/ImportRunner.cpp" line="151"/>
         <source>Now 22, manual U21 decision lifted (needs a registration slot): %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="154"/>
+        <location filename="../src/app/ImportRunner.cpp" line="155"/>
         <source>Roles were assigned automatically to %1 players.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="157"/>
+        <location filename="../src/app/ImportRunner.cpp" line="158"/>
         <source>DWRS: %1 ratings calculated, %2 changed entries saved.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="162"/>
+        <location filename="../src/app/ImportRunner.cpp" line="163"/>
         <source>Export read in the game language %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="165"/>
+        <location filename="../src/app/ImportRunner.cpp" line="166"/>
         <source>In-game date %1: history recorded for %2 players.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="175"/>
+        <location filename="../src/app/ImportRunner.cpp" line="176"/>
         <source>Backup failed: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="177"/>
+        <location filename="../src/app/ImportRunner.cpp" line="178"/>
         <source>%1 malformed row(s) skipped (cell count did not match the header). Re-export the file from FM if needed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="181"/>
+        <location filename="../src/app/ImportRunner.cpp" line="182"/>
         <source>%1 row(s) without UID skipped.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="184"/>
+        <location filename="../src/app/ImportRunner.cpp" line="185"/>
         <source>Duplicate UIDs in the file — only the last row was used: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="192"/>
+        <location filename="../src/app/ImportRunner.cpp" line="193"/>
         <source>The column headers are in %1, but the game language of this save is set to %2. The export was read as %1. Set the game language to %1 or to Automatic in Settings → Import.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="198"/>
+        <location filename="../src/app/ImportRunner.cpp" line="199"/>
         <source>Unknown columns (ignored): %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="201"/>
+        <location filename="../src/app/ImportRunner.cpp" line="202"/>
         <source>Missing columns (these values are not updated): %1. Add them to the export view in FM if needed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="205"/>
+        <location filename="../src/app/ImportRunner.cpp" line="206"/>
         <source>ID/name conflict skipped: %1. A numeric UID matches a known newgen ID, but the names differ.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="210"/>
+        <location filename="../src/app/ImportRunner.cpp" line="211"/>
         <source>Name changed under a known UID: %1. FM may have reissued the ID to a new newgen — assigned roles and DWRS history may still belong to the old player.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="216"/>
+        <location filename="../src/app/ImportRunner.cpp" line="217"/>
         <source>Automatic role assignment failed: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="219"/>
+        <location filename="../src/app/ImportRunner.cpp" line="220"/>
         <source>The rating profile uses columns that are missing from this view: %1. Ratings are based on the remaining attributes; add the columns to the export view in FM.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="224"/>
+        <location filename="../src/app/ImportRunner.cpp" line="225"/>
         <source>DWRS calculation failed: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="235"/>
+        <location filename="../src/app/ImportRunner.cpp" line="236"/>
         <source>File could not be opened: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="237"/>
+        <location filename="../src/app/ImportRunner.cpp" line="238"/>
         <source>This FM version cannot import %1 files.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="240"/>
+        <location filename="../src/app/ImportRunner.cpp" line="241"/>
         <source>No &lt;table&gt; element found in the file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="242"/>
+        <location filename="../src/app/ImportRunner.cpp" line="243"/>
         <source>The first table row contains no column headers (&lt;th&gt;).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="244"/>
+        <location filename="../src/app/ImportRunner.cpp" line="245"/>
         <source>No header row found in the file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="246"/>
+        <location filename="../src/app/ImportRunner.cpp" line="247"/>
         <source>Too few columns (%1), at least 10 are expected.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="249"/>
+        <location filename="../src/app/ImportRunner.cpp" line="250"/>
         <source>Required column &apos;%1&apos; not found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="251"/>
+        <location filename="../src/app/ImportRunner.cpp" line="252"/>
         <source>No importable rows found (every row was missing the UID).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="253"/>
+        <location filename="../src/app/ImportRunner.cpp" line="254"/>
         <source>The file must contain exactly ONE player, but %1 rows were found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="257"/>
+        <location filename="../src/app/ImportRunner.cpp" line="258"/>
         <source>Target player %1 not found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="259"/>
+        <location filename="../src/app/ImportRunner.cpp" line="260"/>
         <source>The save could not be read. If the game is saving right now, wait a moment and try again. After an FM patch the analyzer may need an update.
 
 Details: %1</source>
@@ -1358,18 +1358,18 @@ Details: %1</source>
     <message>
         <location filename="../src/app/pages/BestXiPage.cpp" line="200"/>
         <location filename="../src/app/pages/BestXiPage.cpp" line="310"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1041"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1043"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1234"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1050"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1052"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1243"/>
         <source>Starting XI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/pages/BestXiPage.cpp" line="201"/>
         <location filename="../src/app/pages/BestXiPage.cpp" line="311"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1042"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1044"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1235"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1051"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1053"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1244"/>
         <source>B-Team</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1382,16 +1382,16 @@ Details: %1</source>
     <message>
         <location filename="../src/app/pages/BestXiPage.cpp" line="225"/>
         <location filename="../src/app/pages/BestXiPage.cpp" line="291"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1041"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1042"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1050"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1051"/>
         <source>In possession</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/pages/BestXiPage.cpp" line="226"/>
         <location filename="../src/app/pages/BestXiPage.cpp" line="292"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1043"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1044"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1052"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1053"/>
         <source>Out of possession</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1692,109 +1692,114 @@ DWRS change from the assignment: Starting XI %3 · B-Team %4. Allowance per team
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="972"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="979"/>
+        <source>Hatched role: the player is not fully familiar with this position, so his value there is lowered (Settings → Squad and analysis).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="981"/>
         <source>Hatched role: the player does not have this position and stands in there (value × %1, Settings → Squad and analysis).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="991"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1000"/>
         <source>Second Team XI (from main club surplus)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="992"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1001"/>
         <source>Second Team XI (%1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1105"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1114"/>
         <source>↔ Change in-possession place (now %1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1106"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1115"/>
         <source>↔ Change out-of-possession place (now %1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1111"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1120"/>
         <source>No other place possible (position missing)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1114"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1123"/>
         <source>Place · swap with · DWRS points of the XI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1121"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1130"/>
         <source>%1 (free) · %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1122"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1131"/>
         <source>%1 · %2 · %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1134"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1143"/>
         <source>↺ Leave %1 to the analyzer again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1143"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1152"/>
         <source>↺ Restore the analyzer&apos;s suggestion (%1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1173"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1182"/>
         <source>Planned in despite injury: %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1174"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1183"/>
         <source>Not planned in: %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1177"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1186"/>
         <source>Starting XI and B-team stay just as strong.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1180"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1189"/>
         <source>This is how the squad makes up for it — starting XI %1, B-team %2 DWRS points (sum over all positions):</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1188"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1197"/>
         <source>Long-term injured (%1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1243"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1252"/>
         <source>— unfilled —</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1267"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1276"/>
         <source>%1 (injured)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1353"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1355"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1362"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1364"/>
         <source>yes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1353"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1355"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1362"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1364"/>
         <source>no</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1369"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1378"/>
         <source>No further players suitable as depth options for this tactic.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3679,273 +3684,273 @@ The original file is not modified.</source>
 <context>
     <name>fm::NationalCallupPage</name>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="64"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="65"/>
         <source>Call-up Assistant</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="72"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="73"/>
         <source>1. Current squad</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="74"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="75"/>
         <source>Use saved national squad</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="75"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="76"/>
         <source>Upload squad from FM export (HTML or CSV)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="81"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="82"/>
         <source>Choose squad file…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="98"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="99"/>
         <source>2. Parameters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="108"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="109"/>
         <source>Total squad size:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="111"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="112"/>
         <source>of which goalkeepers:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="114"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="115"/>
         <source>Tactic:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="119"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="120"/>
         <source>3. Injured / unavailable (for this run)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="123"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="124"/>
         <source>Search pool by name…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="144"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="323"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="145"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="324"/>
         <source>%1 players marked as unavailable.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="151"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="152"/>
         <source>Compute call-up</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="167"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="168"/>
         <source>✅ Call up</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="173"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="174"/>
         <source>❌ Drop</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="184"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="185"/>
         <source>Apply recommended squad</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="207"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="208"/>
         <source>Copy name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="208"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="209"/>
         <source>Open profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="239"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="240"/>
         <source>⚠️ Please fully configure your national team first under Settings → National team (name, country code, age limit).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="246"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="247"/>
         <source>Pool: players with nationality &apos;%1&apos;%2. The assistant builds the strongest possible squad from the whole eligible pool and compares it with your current squad.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="249"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="250"/>
         <source> up to age %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="262"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="263"/>
         <source>Uploaded squad: %1 players.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="263"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="264"/>
         <source>No squad file loaded yet.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="266"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="267"/>
         <source>Saved national squad: %1 players.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="330"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="331"/>
         <source>Choose national-squad export</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="331"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="332"/>
         <source>FM exports (*.html *.htm *.csv);;All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="339"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="349"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="400"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="416"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="424"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="428"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="437"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="447"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="537"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="551"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="342"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="352"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="403"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="419"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="427"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="431"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="440"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="450"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="540"/>
         <location filename="../src/app/pages/NationalCallupPage.cpp" line="554"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="557"/>
         <source>Call-up</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="340"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="343"/>
         <source>Squad file could not be read: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="350"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="353"/>
         <source>The file contains neither a &apos;%1&apos; nor a &apos;%2&apos; column.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="401"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="404"/>
         <source>No player from the file could be matched to the database. Does the export include a UID column?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="408"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="411"/>
         <source>%1 players from the file taken as the current squad.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="412"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="415"/>
         <source>%1 not matched: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="424"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="427"/>
         <source>No tactic selected.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="429"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="432"/>
         <source>Please upload a squad file first or switch to the saved squad.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="438"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="441"/>
         <source>The number of goalkeepers must be smaller than the squad size.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="448"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="451"/>
         <source>No eligible, available player in the pool. Check nationality/age limit and the injured markings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="469"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="472"/>
         <source>(only %1 goalkeepers available in the pool)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="472"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="475"/>
         <source>&lt;b&gt;Recommended squad:&lt;/b&gt; %1 players (%2 goalkeepers%3) — tactic %4.&lt;br&gt;&lt;b&gt;%5&lt;/b&gt; to call up, &lt;b&gt;%6&lt;/b&gt; to drop.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="483"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="486"/>
         <source>Starting XI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="485"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="488"/>
         <source>B-Team</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="486"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="489"/>
         <source>Squad depth</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="492"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="495"/>
         <source>%1  ·  %2  ·  DWRS %3%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="500"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="503"/>
         <source>None — the current squad is already optimal.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="511"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="514"/>
         <source>Retired</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="513"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="516"/>
         <source>stale</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="515"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="518"/>
         <source>injured/blocked</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="517"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="520"/>
         <source>unavailable/ineligible</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="519"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="522"/>
         <source>surplus</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="521"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="524"/>
         <source>%1  ·  %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="526"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="529"/>
         <source>None — no current player needs to make way.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="538"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="541"/>
         <source>Save the recommended squad (%1 players) as the national squad? The previous national squad will be replaced.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="555"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="558"/>
         <source>%1 players saved in the national squad.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5250,7 +5255,7 @@ Details: %1</source>
     </message>
     <message>
         <location filename="../src/app/pages/PlayerComparisonPage.cpp" line="447"/>
-        <location filename="../src/app/pages/PlayerComparisonPage.cpp" line="477"/>
+        <location filename="../src/app/pages/PlayerComparisonPage.cpp" line="485"/>
         <source>Personality</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5298,404 +5303,404 @@ Details: %1</source>
 <context>
     <name>fm::PlayerProfilePage</name>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="102"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="103"/>
         <source>Player Profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="114"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="115"/>
         <source>My club</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="115"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="116"/>
         <source>Second team</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="116"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="117"/>
         <source>Scouted</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="117"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="118"/>
         <source>National squad</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="118"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="119"/>
         <source>All players</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="127"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="128"/>
         <source>Search players</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="140"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="141"/>
         <source>Squad</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="141"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="142"/>
         <source>Pick a player from the list, sorted by team part</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="201"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="408"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="202"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="409"/>
         <source>Market Value</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="201"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="408"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="202"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="409"/>
         <source>Wage</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="201"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="408"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="202"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="409"/>
         <source>Avg. Rating</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="231"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="232"/>
         <source>Update this player from an export file (HTML or CSV)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="242"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="243"/>
         <source>Upload an FM export that contains ONLY this player. The data is written directly onto this profile — even if the UID in the file differs (e.g. a missing &apos;r-&apos; prefix). Assigned roles, primary role and transfer/loan settings are preserved.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="253"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="254"/>
         <source>No file selected…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="254"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="255"/>
         <source>Browse…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="260"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1077"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1084"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1096"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1102"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="261"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1086"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1093"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1105"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1111"/>
         <source>Update Player</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="268"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="269"/>
         <source>Select FM export (HTML or CSV)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="269"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="270"/>
         <source>FM exports (*.html *.htm *.csv);;All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="287"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="288"/>
         <source>Roles (best first)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="309"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1060"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="310"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1067"/>
         <source>in possession</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="310"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1058"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="311"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1065"/>
         <source>out of possession</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="314"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="315"/>
         <source>All Roles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="315"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="316"/>
         <source>In possession only (IP)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="316"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="317"/>
         <source>Out of possession only (OOP)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="317"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="318"/>
         <source>Which roles are shown as tiles.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="334"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="335"/>
         <source>🌱 Talent Projection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="341"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="342"/>
         <source>🎯 Training Recommendation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="344"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="345"/>
         <source>Role:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="377"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="378"/>
         <source>Attribute Overview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="390"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="391"/>
         <source>DWRS Development</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="395"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="396"/>
         <source>Stored changes before the current value</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="403"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="404"/>
         <source>History by in-game date</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="408"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="409"/>
         <source>In-game date</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="409"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="410"/>
         <source>Changed attributes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="416"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="417"/>
         <source>No history yet. Each time an FM27 save is read in, the analyzer keeps one state per in-game month: for your squad, the second team, the shortlist, the national squad and players from your scouting, or for all players if you choose (Settings → History and data freshness).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="427"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="428"/>
         <source>This player has no rated roles yet. Assign roles to him under Roles &amp; Tactics → Assign Roles.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="520"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="521"/>
         <source>Goalkeepers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="520"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="521"/>
         <source>Defence</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="520"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="521"/>
         <source>Midfield</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="521"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="522"/>
         <source>Attack</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="569"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="570"/>
         <source>No players in this selection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="628"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="629"/>
         <source>No player selected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="646"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="647"/>
         <source>%1 years</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="676"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="677"/>
         <source>Primary role %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="695"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="696"/>
         <source>Retired (missed full exports: %1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="698"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="699"/>
         <source>Data outdated (missed full exports: %1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="701"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="702"/>
         <source>missed full exports: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="703"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="704"/>
         <source>Data current</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="709"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="710"/>
         <source>Yes, this file is definitely an update for %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="763"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="764"/>
         <source>The rating is based on the available attributes (%1 % of the role weight). Missing: %2.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="786"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="787"/>
         <source>&lt;b style=&apos;font-size:14pt;&apos;&gt;Talent score (U%1): %2&lt;/b&gt;&lt;br/&gt;Best role DWRS &lt;b&gt;%3%&lt;/b&gt; + development headroom (%1−%4 years) + mentality (Det %5 / Wor %6) + personality (%7).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="803"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="804"/>
         <source>Analysis as %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="807"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="814"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="808"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="815"/>
         <source>Strengths</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="814"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="815"/>
         <source>No outstanding strengths.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="816"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="823"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="817"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="824"/>
         <source>Weaknesses</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="823"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="824"/>
         <source>No notable weaknesses.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="842"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="843"/>
         <source>Key Attributes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="843"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="844"/>
         <source>Preferred Attributes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="844"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="851"/>
         <source>No attribute definitions for this role.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="873"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="880"/>
         <source>No historical DWRS data yet. Import more snapshots over time to see the development.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="883"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="890"/>
         <source>%1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="884"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="891"/>
         <source>Profile switches (marked in the chart, no development across a switch): %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="926"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="934"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="933"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="941"/>
         <source>%1 since %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="930"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="937"/>
         <source>previously %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="938"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="945"/>
         <source>In-game state %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="963"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="970"/>
         <source>Season %1 (end)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="986"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="993"/>
         <source>first state</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1053"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1060"/>
         <source>Outline = role in “%1”:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1099"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1108"/>
         <source>✅ %1 was updated from the file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1101"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1110"/>
         <source> (Name in the file: &apos;%1&apos;.)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1117"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1126"/>
         <source>No trainable role from &lt;i&gt;positions ∩ favorite tactic&lt;/i&gt;. Set a favorite tactic in the settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1126"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1135"/>
         <source>There is currently no useful training method for this role (attributes already high or locked by age).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1132"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1141"/>
         <source>Training methods in this order:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1138"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1147"/>
         <source>mental, trainable lifelong</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1140"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1149"/>
         <source>limited by age</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1142"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1151"/>
         <source>still fully trainable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1150"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1159"/>
         <source>⚠ Average rating below 7.0 — currently develops only slowly.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5789,85 +5794,85 @@ Details: %1</source>
 <context>
     <name>fm::RatingProfileEditor</name>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="33"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="34"/>
         <source>Rating profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="38"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="39"/>
         <source>New</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="39"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="40"/>
         <source>Import</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="40"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="41"/>
         <source>Export</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="41"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="42"/>
         <source>Delete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="43"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="363"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="375"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="44"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="374"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="386"/>
         <source>Profile name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="45"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="49"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="46"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="50"/>
         <source>Use for this save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="50"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="51"/>
         <source>The profile has unsaved changes. Save first and then use it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="63"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="66"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="64"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="67"/>
         <source>Key attribute factor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="65"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="67"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="66"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="68"/>
         <source>Preferable attribute factor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="69"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="77"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="70"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="78"/>
         <source>Use</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="73"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="75"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="74"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="76"/>
         <source>Role emphasis</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="81"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="83"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="82"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="84"/>
         <source>Goalkeeper role emphasis</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="85"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="86"/>
         <source>What is role emphasis?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="88"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="89"/>
         <source>The base curves of a profile are the same for every role. The factors for key and preferable attributes only strengthen attributes that already have a weight. In the FM27 profile, for example, Finishing, Passing or Tackling have hardly any base weight, so a player&apos;s roles would otherwise barely differ.
 
 The role share gives every key and preferable attribute of the role an extra, evenly rising weight (key 1.5 times). The percentage is the share of this role part in the finished rating; the scale stays 0 to 100.
@@ -5878,427 +5883,432 @@ On the test save the FM27 profile with 33 % predicts the average rating better t
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="121"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="161"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="122"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="163"/>
         <source>Unsaved draft. Existing ratings remain unchanged.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="131"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="132"/>
         <source>Search attributes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="133"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="134"/>
         <source>Attributes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="134"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="135"/>
         <source>Attribute category</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="135"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="136"/>
         <source>All attributes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="135"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="136"/>
         <source>Technical</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="135"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="136"/>
         <source>Mental</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="135"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="136"/>
         <source>Physical</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="135"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="136"/>
         <source>Goalkeeping</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="142"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="144"/>
         <source>Save profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="143"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="363"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="145"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="374"/>
         <source>Save as new profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="144"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="146"/>
         <source>Restore original</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="145"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="183"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="147"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="185"/>
         <source>Discard draft</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="183"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="185"/>
         <source>Discard unsaved profile changes?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="191"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="297"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="193"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="301"/>
         <source> · Customized</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="204"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="206"/>
         <source>Edit and exchange profiles. Saving does not change the save; “Use for this save” recalculates with the saved profile.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="210"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="212"/>
         <source>One vs One</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="211"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="213"/>
         <source>Acceleration</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="212"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="214"/>
         <source>Aerial Reach</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="213"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="215"/>
         <source>Aggression</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="214"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="216"/>
         <source>Agility</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="215"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="217"/>
         <source>Anticipation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="216"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="218"/>
         <source>Balance</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="217"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="219"/>
         <source>Bravery</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="218"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="220"/>
         <source>Command of Area</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="219"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="221"/>
         <source>Concentration</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="220"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="222"/>
         <source>Composure</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="221"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="223"/>
         <source>Corners</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="222"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="224"/>
         <source>Crossing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="223"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="225"/>
         <source>Decisions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="224"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="226"/>
         <source>Determination</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="225"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="227"/>
         <source>Dribbling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="226"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="228"/>
         <source>Finishing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="227"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="229"/>
         <source>First Touch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="228"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="230"/>
         <source>Flair</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="229"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="231"/>
         <source>Handling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="230"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="232"/>
         <source>Heading</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="231"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="233"/>
         <source>Jumping Reach</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="232"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="234"/>
         <source>Kicking</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="233"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="235"/>
         <source>Leadership</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="234"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="236"/>
         <source>Long Shots</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="235"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="237"/>
         <source>Marking</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="236"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="238"/>
         <source>Off the Ball</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="237"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="239"/>
         <source>Pace</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="238"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="240"/>
         <source>Passing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="239"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="241"/>
         <source>Positioning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="240"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="242"/>
         <source>Reflexes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="241"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="243"/>
         <source>Rushing Out (Tendency)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="242"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="244"/>
         <source>Stamina</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="243"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="245"/>
         <source>Strength</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="244"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="246"/>
         <source>Tackling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="245"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="247"/>
         <source>Teamwork</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="246"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="248"/>
         <source>Technique</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="247"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="249"/>
         <source>Throwing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="248"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="250"/>
         <source>Vision</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="249"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="251"/>
         <source>Work Rate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="250"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="252"/>
         <source>Communication</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="251"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="253"/>
         <source>Eccentricity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="252"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="254"/>
         <source>Natural Fitness</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="253"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="255"/>
         <source>Free Kick Taking</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="254"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="256"/>
         <source>Long Throws</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="255"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="257"/>
         <source>Penalty Taking</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="256"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="258"/>
         <source>Punching</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="272"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="276"/>
         <source>The Classic method calculates exactly as in 2.2.3 and has no role emphasis.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="293"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="297"/>
         <source>This profile does not match the save&apos;s Football Manager version.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="298"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="302"/>
         <source> · Active</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="299"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="303"/>
         <source> · %1 only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="314"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="321"/>
         <source>Investigated – fitted measurement curve</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="315"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="322"/>
         <source>Classified as noise – editable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="316"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="323"/>
         <source>Not investigated – editable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="317"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="324"/>
         <source>Previous DWRS rating basis</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="319"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="326"/>
         <source>Disabled – editable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="319"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="326"/>
         <source>Active</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="375"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="329"/>
+        <source>Hidden attribute – counts only for saves where reading hidden attributes is switched on (Settings → Import). Players without a value are rated without it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="386"/>
         <source>New profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="388"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="399"/>
         <source>Delete profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="388"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="399"/>
         <source>Delete this profile?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="404"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="415"/>
         <source>Import profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="404"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="427"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="415"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="438"/>
         <source>JSON profiles (*.json)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="414"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="425"/>
         <source>Import as new profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="414"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="425"/>
         <source>A profile with this ID or name already exists. Enter a new name:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="427"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="438"/>
         <source>Export profile draft</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="437"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="448"/>
         <source>Name or ID already exists. Please use a different name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="439"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="450"/>
         <source>The profile library has changed. Please reopen settings before saving.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="440"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="451"/>
         <source>The profile could not be saved or loaded. Check the name, file format, curve validity and write permissions.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7154,411 +7164,411 @@ On the test save the FM27 profile with 33 % predicts the average rating better t
 <context>
     <name>fm::SettingsPage</name>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="214"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="215"/>
         <source>Explanation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="321"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2355"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2379"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="322"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2422"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2453"/>
         <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="335"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="336"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="337"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="338"/>
         <source>Save</source>
         <comment>save game</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="335"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="406"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="412"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="336"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="407"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="413"/>
         <source>Club</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="336"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="464"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="469"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="337"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="465"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="470"/>
         <source>National Team</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="337"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="511"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="338"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="512"/>
         <source>Squad Registration</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="338"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="339"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="341"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="340"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="342"/>
         <source>Data</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="338"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="553"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1806"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="339"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="554"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1851"/>
         <source>Import</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="339"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="721"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="340"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="736"/>
         <source>History and data freshness</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="341"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="770"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="342"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="785"/>
         <source>Portraits and crests</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="342"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="343"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="344"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="345"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="346"/>
         <source>Calculation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="342"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="860"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="343"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="875"/>
         <source>DWRS Rating</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="343"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1107"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="344"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1122"/>
         <source>Squad and analysis</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="344"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1003"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1007"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="345"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1018"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1022"/>
         <source>Personalities</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="345"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1188"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="346"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1233"/>
         <source>Training</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="346"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="347"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="348"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="349"/>
         <source>Program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="346"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1211"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="347"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1256"/>
         <source>Appearance</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="347"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1332"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="348"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1377"/>
         <source>DWRS colours</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="348"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1772"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="349"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1817"/>
         <source>Saves</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="366"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="367"/>
         <source>Discard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="367"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="368"/>
         <source>Resets all unsaved changes on this page.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="368"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="369"/>
         <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="407"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="408"/>
         <source>Your club in this save: name and logo for the window header, the second team and the favorite tactics.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="417"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="418"/>
         <source>As it should appear in the header</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="422"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="423"/>
         <source>My club</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="423"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="424"/>
         <source>Second team</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="424"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="425"/>
         <source>Full club name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="425"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="426"/>
         <source>Stadium</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="426"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="427"/>
         <source>Club country</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="427"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="428"/>
         <source>My club and second team come from the imported players. The second team (for example the reserves or U23) counts as part of your own squad, for loans and the youth XI, for instance. Club name and stadium appear in the window header. The club country is the three-letter nation code from the game; it drives the domestic filter in scouting.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="434"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1505"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1514"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1526"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="435"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1550"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1559"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1571"/>
         <source>Club logo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="435"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="436"/>
         <source>Shown in the window header and on the start screen. Applied immediately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="442"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="498"/>
-        <source>Choose image …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/pages/SettingsPage.cpp" line="443"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="499"/>
+        <source>Choose image …</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="444"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="500"/>
         <source>Remove</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="448"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="449"/>
         <source>Favourite Tactics</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="452"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="485"/>
-        <source>Primary tactic</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/pages/SettingsPage.cpp" line="453"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="486"/>
-        <source>Secondary tactic</source>
+        <source>Primary tactic</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/app/pages/SettingsPage.cpp" line="454"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="487"/>
+        <source>Secondary tactic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="455"/>
         <source>The favorite tactics are preselected on Overview, Lineup, Squad and Transfers. The primary one sets the roles on the Development page.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="465"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="466"/>
         <source>Entering a team name turns on national team management.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="472"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="473"/>
         <source>e.g. National team U21</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="479"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="480"/>
         <source>99 = no age limit (senior national team); e.g. 21 for U21.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="482"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="483"/>
         <source>Team name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="483"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="484"/>
         <source>Country code</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="484"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="485"/>
         <source>Age limit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="484"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="485"/>
         <source>99 = none</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="490"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="491"/>
         <source>Flag</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="491"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="492"/>
         <source>Shown in the window header while you manage the national team. Applied immediately.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="512"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="513"/>
         <source>Rules the registration assistant checks the squad list against. Wage budget and minimum wage are set directly on the Squad Registration page.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="518"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="519"/>
         <source>No registration rules are available for this Football Manager version.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="522"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="523"/>
         <source>Registration rules</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="527"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="528"/>
         <source>Champions League / Europa League / Conference League</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="531"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="532"/>
         <source>No rule requires it, but registering fewer than two goalkeepers is risky.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="532"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="533"/>
         <source>League</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="533"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="534"/>
         <source>European cups</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="534"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="535"/>
         <source>Minimum goalkeepers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="536"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="537"/>
         <source>Enables the home-grown / club-grown / U21 markings (edit player, right-click → Registration) and the registration assistant as soon as a competition requires a squad list. &apos;Default&apos; and leagues with 99 places (Bundesliga, Ligue 1, Austria) have no restriction: every player may play there. Checked are squad size and players trained in the country and at the club; the analyzer does not check limits for foreign or non-EU players. &apos;Default&apos; applies to every league whose rules are not stored yet. How to request more leagues is described in the README.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="554"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="555"/>
         <source>Where player data comes from and how it is read.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="558"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2179"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="559"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2233"/>
         <source>Football Manager Version</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="564"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="565"/>
         <source>%1 (not yet supported)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="571"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="572"/>
         <source>Version of this save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="572"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="573"/>
         <source>Determines how the player attributes are read from the export, which roles and tactics apply and how the attributes are weighted. The version is chosen when a save is created and is fixed as soon as it contains players. Football Manager 2024 and 2027 are supported.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="577"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="578"/>
         <source>HTML/CSV export</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="580"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="693"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="793"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="581"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="708"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="808"/>
         <source>Browse …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="581"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="582"/>
         <source>Open</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="582"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="583"/>
         <source>Open folder in the file manager</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="583"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="584"/>
         <source>Default folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="584"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="585"/>
         <source>Start folder of the file dialog when uploading HTML and CSV exports. Empty = automatic: the game folder of the Football Manager version under &apos;Sports Interactive&apos; in the current user&apos;s Documents folder (if it exists).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="589"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="590"/>
         <source>Automatic (from the column headers)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="593"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="594"/>
         <source>Game language</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="594"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="595"/>
         <source>The language Football Manager runs in. The game writes column headers and values such as positions or foot strength in this language. It can differ from the language of the analyzer. Automatic recognises the language by the column headers; if the headers don&apos;t tell, English is assumed. Saves (.fm) don&apos;t depend on the language.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="610"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="611"/>
         <source>Choose default folder for HTML/CSV import</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="628"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="629"/>
         <source>The folder %1 could not be created.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="645"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="646"/>
         <source>No file could be copied to %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/pages/SettingsPage.cpp" line="650"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="651"/>
         <source>%n files copied to %1:
 %2</source>
         <translation type="unfinished">
@@ -7566,1026 +7576,1081 @@ On the test save the FM27 profile with 33 % predicts the average rating better t
         </translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="655"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="656"/>
         <source>Football Manager 27</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="656"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="657"/>
         <source>Game files for Football Manager 27.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="659"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="660"/>
         <source>Install views</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="660"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="661"/>
         <source>Install sample tactics</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="661"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="662"/>
         <source>Game files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="663"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="664"/>
         <source>Views: copies the bundled views (squad, player database, shortlist) into the &apos;views&apos; folder of Football Manager 27. In the game you load them from the list&apos;s views menu. Existing files with the same name are replaced, other views stay untouched.
 
 Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 and Counter Surge · 3-4-2-1) as game files into the &apos;tactics&apos; folder of Football Manager 27. In the game you load them in the tactics view via loading a tactic. They are already built into the analyzer; you create your own tactics in the tactic editor or import them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="675"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="676"/>
         <source>FM27 views</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="679"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="680"/>
         <source>FM27 tactics</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="682"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="683"/>
         <source>Attribute masking as in the game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="683"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="684"/>
         <source>Reading a save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="684"/>
-        <source>Applies when you read an FM27 save (.fm). When on, your squad, very well-known players and well-scouted players are exact; everyone else comes with ranges the analyzer makes itself. When off, all values are exact. Hidden values such as potential are never read.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="689"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="704"/>
         <source>Follow save live</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="690"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="705"/>
         <source>Follow live</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="692"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="707"/>
         <source>Choose an FM27 save (.fm)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="694"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="709"/>
         <source>Save file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="695"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="710"/>
         <source>While the Analyzer is open, it reads this save again automatically as soon as the game has saved it, autosaves included. It always takes the newest file of the career, including the versions “(v02)”, “(v03)”. If you save under a new name in the game, choose the new file here.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="706"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="721"/>
         <source>Choose FM27 save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="707"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="722"/>
         <source>FM27 saves (*.fm);;All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="722"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="737"/>
         <source>What the analyzer keeps over time and when players count as outdated.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="727"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="742"/>
         <source>Player history</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="729"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="744"/>
         <source>Keep history for all players</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="730"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="745"/>
         <source>Scope</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="731"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="746"/>
         <source>When an FM27 save is read in, the analyzer keeps one state per in-game month of the attributes, average rating, value and wage, but only when something changed. Unticked, this applies to your squad, the second team, the shortlist, the national squad and players from your scouting. Ticked, to every player read in; the database grows considerably. The current season and the two before it stay monthly; older seasons are condensed to their end-of-season state.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="742"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="757"/>
         <source>Season start</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="743"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="758"/>
         <source>From this day on the history counts a new season, for example for the season shown on the overview and when condensing old seasons. 1 July fits most European leagues; for leagues that play in the calendar year, use 1 January.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="748"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="763"/>
         <source>Data freshness</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="754"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="769"/>
         <source>Outdated after missed full exports (Y)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="755"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="770"/>
         <source>Retired from age (X)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="756"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="771"/>
         <source>An import with at least a quarter as many players as the last full export counts as a full export itself. Smaller exports (squad, shortlist, scouting) only refresh their own players. Anyone missing from the last Y full exports counts as stale and is hidden from matrices, suggestions and pools, except players of your club and the shortlist. If they are also at least X years old, they are shown as Retired.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="771"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="786"/>
         <source>Optional: player faces and club logos from installed graphics packs. Without this setting nothing changes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="778"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="793"/>
         <source>Graphics folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="779"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="794"/>
         <source>Use portraits and crests from the graphics folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="787"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="802"/>
         <source>Only useful if you have installed graphics packs (player faces, club logos) for Football Manager. The analyzer reads the mappings from the packs&apos; config.xml files and shows portraits by player ID and crests by club ID. Nothing in the graphics folder is changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="794"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="809"/>
         <source>Rescan</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="795"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="810"/>
         <source>Reads the folder again, e.g. after installing a new graphics pack.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="797"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="812"/>
         <source>Folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="810"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="825"/>
         <source>Choose crest …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="811"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="826"/>
         <source>Club ID of my club</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="813"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="828"/>
         <source>Exports contain no club IDs. Enter your club&apos;s ID or pick its crest in the logo pack (the number in the file name, e.g. 1234_club.png, is the ID). A club logo you chose yourself (Club page) takes precedence.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="826"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="841"/>
         <source>Choose graphics folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="834"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="849"/>
         <source>Choose your club&apos;s crest</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="835"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="850"/>
         <source>Images (*.png *.jpg *.jpeg);;All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="842"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="857"/>
         <source>Club ID</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="843"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="858"/>
         <source>The file name contains no club ID. Please enter the ID by hand or choose the image as club logo on the Club page.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="861"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="876"/>
         <source>A rating profile defines how attributes enter the DWRS rating. Each save uses exactly one profile.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="866"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="881"/>
         <source>This save&apos;s profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="874"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="889"/>
         <source>Switching the profile recalculates all ratings of the save in the background. The history shows the switch as a marker; no development is calculated across it. Older ratings stay stored unchanged.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="879"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="894"/>
         <source>Rating profiles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="880"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="895"/>
         <source>Edit drafts, save and exchange profiles.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="890"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="905"/>
         <source>The built-in profiles could not be loaded.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="899"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="914"/>
         <source>Rating profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="929"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="944"/>
         <source>Outfield players</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="938"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="953"/>
         <source>Goalkeepers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="954"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="969"/>
         <source>Role Multipliers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="960"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="975"/>
         <source>Key attributes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="961"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="976"/>
         <source>Preferred attributes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="963"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="978"/>
         <source>Playing time weights</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="964"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="979"/>
         <source>Weight per agreed playing time.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="988"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1003"/>
         <source>Recalculation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="989"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1004"/>
         <source>Recalculate all ratings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="992"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1007"/>
         <source>Recalculates the ratings of all players in the active save with this save&apos;s profile. Unsaved changes on this page are not taken into account.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1004"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1019"/>
         <source>Classification for talent score, analysis and filters, for this save&apos;s FM version.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1010"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1025"/>
         <source>Personality</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1016"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1031"/>
         <source>Restore standard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1086"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1101"/>
         <source>Good</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1087"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1102"/>
         <source>Neutral</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1088"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1103"/>
         <source>Bad</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1100"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1101"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1115"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1116"/>
         <source>Classification</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1108"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1123"/>
         <source>Thresholds for lineup, youth, loans and the gap analysis.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1113"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1128"/>
         <source>Lineup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1124"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1139"/>
         <source>Natural position bonus</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1125"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1140"/>
         <source>In-possession share (FM27+)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1126"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1141"/>
         <source>From FM27 every tactic has one line-up in possession and one out of possession. A player&apos;s value is this share of the role in possession plus the rest of the role out of possession. Default 50 %.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1133"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1148"/>
         <source>DWRS allowance for shorter paths</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1134"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1149"/>
         <source>Maximum loss for the whole eleven compared with the original assignment. Also applies to the weighted selection score. 0 allows ties only. Within the allowance, manual side preferences come first, then short paths. The selected players stay the same.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1142"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1186"/>
         <source>Factor for a foreign position (FM27 and later)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1143"/>
-        <source>If a player lacks the position for a place, he can still stand in there so that no place stays empty. His value on that place is multiplied by this factor. 0 turns this off. Goalkeepers stay in goal. Default 0.80.</source>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="685"/>
+        <source>Applies when you read an FM27 save (.fm). When on, your squad, very well-known players and well-scouted players are exact; everyone else comes with ranges the analyzer makes itself. When off, all values are exact. Ability and potential are never read.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1146"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="690"/>
+        <source>Also read hidden attributes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="691"/>
+        <source>Hidden attributes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="696"/>
+        <source>Off by default. The game keeps these values hidden: %1. When on, the next read of an FM27 save (.fm) imports them exactly for every player, and DWRS rating profiles can weight them (weight 0 until you change it). This shows more than the game does. When off, they are deleted from this save&apos;s data.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1169"/>
+        <source>Position familiarity: full value from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1170"/>
+        <source>Position familiarity: lowest value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1171"/>
+        <source>Factor at the lowest value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1172"/>
+        <source>Curve shape</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1175"/>
+        <source>Preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1176"/>
+        <source>An FM27 save holds every player&apos;s familiarity with every position (1–20, the coloured dots in the game). From the full value on, a player counts fully on a place; below it his value there drops along the curve; below the lowest value he does not play there. Curve shape 1 is a straight line, higher values keep the factor close to 1 for longer. Defaults: full from 8, lowest 5, factor 0.70, shape 2.0. Goalkeepers stay in goal.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1187"/>
+        <source>For data without familiarity values (exports): if a player lacks the position for a place, he can still stand in there so that no place stays empty. His value on that place is multiplied by this factor. 0 turns this off. Goalkeepers stay in goal. Default 0.80.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1191"/>
         <source>Max. roles per depth player</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1148"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1193"/>
         <source>Youth and loans</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1160"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1205"/>
         <source>Youth: outfield players up to age</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1161"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1206"/>
         <source>Youth: goalkeepers up to age</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1162"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1207"/>
         <source>Min. talent score for loan</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1163"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1208"/>
         <source>Minimum age for loan</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1164"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1209"/>
         <source>Youth XI loan only above age</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1166"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1211"/>
         <source>Gap Analysis</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1177"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1222"/>
         <source>Displacement threshold</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1178"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1223"/>
         <source>Dropoff threshold</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1179"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1224"/>
         <source>Wrong side penalty</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1189"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1234"/>
         <source>Which attributes train up to which age and how strongly. Drives the training recommendation.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1194"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1239"/>
         <source>Training profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1198"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1243"/>
         <source>A band groups attributes that develop alike. Up to “fully trainable until” training works fully, then its effect drops linearly until “locked from”; “always” means never locked. The weight strengthens or weakens a band in the recommendation. Bands marked “Mentoring only” only appear as a mentoring note. Attributes without a band are not recommended. The profile belongs to this save.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1212"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1257"/>
         <source>Colors and club header of this save.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1216"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1261"/>
         <source>Colour Scheme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1224"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1269"/>
         <source>Night (dark)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1225"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1270"/>
         <source>Day (light)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1226"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1271"/>
         <source>Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1227"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1272"/>
         <source>Template</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1228"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1273"/>
         <source>Save as own template …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1230"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1275"/>
         <source>Saves the colors below (day and night) as your own template. Own templates are available in every save and are kept across updates.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1232"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1277"/>
         <source>Delete template</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1242"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1287"/>
         <source>A preset sets a calm anthracite base and uses only the club colours as accents (header, buttons, interaction). Colours below can then be freely adjusted — that switches to &apos;Custom&apos;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1255"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1300"/>
         <source>Club header</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1258"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1303"/>
         <source>Club colors with crest</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1259"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1304"/>
         <source>Single color (&quot;Header&quot; color)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1260"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1305"/>
         <source>Style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1261"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1306"/>
         <source>Also show the crest as a subtle silhouette</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1263"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1308"/>
         <source>The club header uses the &quot;Primary&quot; color as its surface and &quot;Interaction&quot; as a narrow stripe. If the colors are too light or too bright, the Analyzer darkens the surface just enough to keep name and stadium readable.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1273"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1318"/>
         <source>Colors</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1274"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1319"/>
         <source>Click a color to open the color picker.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1276"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1321"/>
         <source>Background</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1277"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1322"/>
         <source>Panel / Cards</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1278"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1323"/>
         <source>Sidebar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1279"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1324"/>
         <source>Header</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1280"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1325"/>
         <source>Primary / Buttons</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1281"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1326"/>
         <source>Interaction (tabs, sliders)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1282"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1327"/>
         <source>Text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1288"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2150"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1333"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2204"/>
         <source>Night</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1289"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2150"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1334"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2204"/>
         <source>Day</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1306"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1351"/>
         <source>Choose colour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1333"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1378"/>
         <source>How ratings are coloured in tables, on the pitch and on the dashboard.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1337"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1382"/>
         <source>Colour scheme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1340"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1385"/>
         <source>Scheme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1341"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1386"/>
         <source>Save as own scheme …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1342"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1387"/>
         <source>Own colour schemes are available in every save and survive updates.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1344"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1421"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1389"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1466"/>
         <source>Delete scheme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1351"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1396"/>
         <source>&quot;Original&quot; is the rainbow of earlier versions. &quot;Rarity&quot; colours in tiers like items in role-playing games (Poor, Common, Uncommon, Rare, Epic, Legendary). &quot;Colour-blind friendly&quot; stays distinguishable with red-green colour blindness. Changing a colour or border below turns it into &quot;Custom&quot;; &quot;Save as own scheme&quot; keeps it. The Analyzer picks light or dark text automatically so it stays readable on every colour.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1358"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1403"/>
         <source>Bands and colours</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1359"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1404"/>
         <source>From which value a colour applies, separately for outfield players and goalkeepers.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1364"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1409"/>
         <source>A soft transition mixes the colours of neighbouring bands within this distance of the border, so that 71.5 and 72.5 no longer look completely different. Bands without fill are never mixed. Goalkeepers have their own borders because their rating uses a different basis.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1387"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1432"/>
         <source>%1 (own)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1390"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1408"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1435"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1453"/>
         <source>Own colour scheme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1390"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1685"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1435"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1730"/>
         <source>Name:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1409"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1454"/>
         <source>The colour scheme could not be saved: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1422"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1467"/>
         <source>Delete the colour scheme &quot;%1&quot;?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1447"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1492"/>
         <source>Custom</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1463"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1508"/>
         <source>Will be read when you save.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1467"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1512"/>
         <source>Folder not found or without graphics packs (config.xml): %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1471"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1516"/>
         <source>Reading graphics packs…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1475"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1520"/>
         <source>%1 portraits and %2 club crests found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1478"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1523"/>
         <source>No portraits or crests found. Are the packs with their config.xml in this folder?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1491"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1536"/>
         <source>There is no crest for this club ID in the folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1498"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1543"/>
         <source>Choose club logo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1499"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1551"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1544"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1596"/>
         <source>Images (*.png *.jpg *.jpeg *.bmp);;All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1506"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1558"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1551"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1603"/>
         <source>The file could not be loaded as an image.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1515"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1560"/>
         <source>The logo could not be saved.
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1527"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1572"/>
         <source>The logo could not be removed.
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1541"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1586"/>
         <source>(no logo)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1550"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1595"/>
         <source>Choose national flag</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1557"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1565"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1577"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1602"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1610"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1622"/>
         <source>National flag</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1566"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1611"/>
         <source>The flag could not be saved.
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1578"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1623"/>
         <source>The flag could not be removed.
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1592"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1637"/>
         <source>(no flag)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1610"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1665"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1708"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1655"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1710"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1753"/>
         <source>Custom</source>
         <comment>league</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1613"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1658"/>
         <source>%1 (own)</source>
         <comment>league</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1641"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1686"/>
         <source>Custom (not saved)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1658"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1703"/>
         <source>Save own color template</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1686"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1731"/>
         <source>League:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1687"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1732"/>
         <source>A league files the template with the clubs of that league. &quot;Custom&quot; collects templates without a league. The same name in the same league replaces the template.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1712"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1735"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1757"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1780"/>
         <source>Color template</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1713"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1758"/>
         <source>The template could not be saved.
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1728"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1773"/>
         <source>Delete color template</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1729"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1774"/>
         <source>Delete your template &quot;%1&quot;? Saves that use it keep their colors.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1736"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1781"/>
         <source>The template could not be deleted.
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1773"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1818"/>
         <source>Switch, create or take over saves. These actions apply immediately.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1778"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1823"/>
         <source>Active save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1780"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1825"/>
         <source>Switch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1789"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1812"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1834"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1857"/>
         <source>Database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1792"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1837"/>
         <source>New save …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1793"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1838"/>
         <source>Import legacy database …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1807"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1852"/>
         <source>Activate imported database &apos;%1&apos; now?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1817"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1862"/>
         <source>Startup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1819"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1864"/>
         <source>Always open the last used save at startup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1825"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1870"/>
         <source>Unticked, the start screen with your saves appears at startup. Ticked, you can still bring it up by holding Shift while the app starts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1829"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1874"/>
         <source>Updates</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1830"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1875"/>
         <source>Check for new versions at startup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1831"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1876"/>
         <source>Include test versions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1833"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1878"/>
         <source>Test versions come before a release, for trying out new features. They can still contain errors.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1839"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1884"/>
         <source>Show what&apos;s new after an update</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1840"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1885"/>
         <source>Once, at the first start of a new version, in the language of the app. Works without the update check.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1847"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1892"/>
         <source>Check now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1860"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1905"/>
         <source>The check only asks GitHub for the latest version number and its release notes. No data about you, your saves or your players is sent. A new version is shown as a hint with its changes and a download button that opens the release page; nothing is installed automatically. Without the check the app makes no connection to the internet.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1866"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1911"/>
         <source>Data folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1871"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1916"/>
         <source>Can be changed in bootstrap.ini.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1882"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1927"/>
         <source>Version %1 · last checked %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1884"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1929"/>
         <source>Version %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1897"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1942"/>
         <source>Version %1 is available.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1904"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1949"/>
         <source>You are using the latest version (%1).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1908"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1953"/>
         <source>GitHub could not be reached. Please try again later.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1914"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1959"/>
         <source>Checking …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1923"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1968"/>
         <source>No profile active.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1923"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1968"/>
         <source>Active: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1948"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1993"/>
         <source>The save contains players. Please create a new save for a different version.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2022"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2068"/>
         <source>Default (no restriction)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2055"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2101"/>
         <source>Weights for %1 saves.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2137"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2191"/>
         <source>Applies to the save “%1”</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2149"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2203"/>
         <source>%1: text/background contrast only %2:1 (WCAG recommends at least 4.5:1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2155"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2209"/>
         <source>Text/background contrast OK</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2356"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2423"/>
         <source>The settings could not be saved. The save keeps its previous state.
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2379"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2453"/>
         <source>Settings saved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2468"/>
+        <source>below %1: does not play there</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2471"/>
+        <source>from %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9072,8 +9137,8 @@ Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 
     </message>
     <message>
         <location filename="../src/app/pages/SquadMatrixPage.cpp" line="449"/>
-        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1329"/>
-        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1336"/>
+        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1330"/>
+        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1337"/>
         <source>Export CSV</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9237,7 +9302,7 @@ Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 
     </message>
     <message>
         <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1041"/>
-        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1321"/>
+        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1322"/>
         <source>Shortlist</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9257,12 +9322,12 @@ Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1226"/>
+        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1227"/>
         <source>Remove threshold</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1331"/>
+        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1332"/>
         <source>CSV files (*.csv)</source>
         <translation type="unfinished"></translation>
     </message>

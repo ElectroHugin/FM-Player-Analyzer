@@ -40,6 +40,7 @@ bool readImportTable(const QString &filePath, const QString &fmVersionId, Import
         // A save game (FM27): read directly, filtered by what the user may see.
         Fm27SaveImport::Options options;
         options.attributeMasking = Fm27SaveImport::attributeMasking();
+        options.hiddenAttributes = Fm27SaveImport::hiddenAttributes();
         if (!Fm27SaveImport::buildTable(filePath, options, out, error, progress))
             return false;
         applyHeaderAliases(&out->headers, fmVersionId);

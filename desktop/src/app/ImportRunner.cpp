@@ -44,6 +44,7 @@ void runImportPipeline(AppContext &context, QWidget *parent, const QString &file
     request.gameLanguage = context.gameLanguage();
     // A save game (.fm) is filtered on the worker by the save's masking option.
     Fm27SaveImport::setAttributeMasking(context.config().attributeMasking());
+    Fm27SaveImport::setHiddenAttributes(context.config().hiddenAttributes());
     const Definitions *definitions = &context.definitions();
     const std::shared_ptr<const RatingSnapshot> snapshot = context.ratingSnapshot();
 

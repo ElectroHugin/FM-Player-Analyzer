@@ -1,4 +1,5 @@
 #include "PlayerProfilePage.h"
+#include "core/Fm27SaveImport.h"
 #include "core/Currency.h"
 #include "core/DwrsDisplay.h"
 #include "../widgets/RatingProfileEditor.h"
@@ -841,6 +842,12 @@ void PlayerProfilePage::showPlayer()
     };
     renderChips(weights.key, tr("Key Attributes"));
     renderChips(weights.preferable, tr("Preferred Attributes"));
+    // Hidden attributes: only present when this save reads them (opt-in).
+    QStringList hidden;
+    for (int index = kFirstHiddenAttr; index < kAttrCount; ++index)
+        if (player->hasAttr(index))
+            hidden << attrNames()[size_t(index)];
+    renderChips(hidden, GameTerms::text(QStringLiteral("attribute_group"), QStringLiteral("Hidden Attributes")));
     m_keyAttrsLabel->setText(chips.isEmpty() ? tr("No attribute definitions for this role.")
                                              : chips);
 
@@ -1070,6 +1077,8 @@ void PlayerProfilePage::runManualUpdate()
     if (!player || filePath.isEmpty())
         return;
 
+    Fm27SaveImport::setAttributeMasking(m_context.config().attributeMasking());
+    Fm27SaveImport::setHiddenAttributes(m_context.config().hiddenAttributes());
     ImportTable table;
     ImportError error;
     if (!readImportTable(filePath, m_context.fmVersionId(), &table, &error, {},

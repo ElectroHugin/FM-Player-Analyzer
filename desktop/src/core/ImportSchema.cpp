@@ -158,6 +158,15 @@ static const QHash<QString, QString> &fm27AttributeMapping()
         {QStringLiteral("Passing"), QStringLiteral("Passing")},
         {QStringLiteral("Tackling"), QStringLiteral("Tackling")},
         {QStringLiteral("Technique"), QStringLiteral("Technique")},
+        // Hidden: only the save writes these, and only when the user opted in.
+        {QStringLiteral("Consistency"), QStringLiteral("Consistency")},
+        {QStringLiteral("Important Matches"), QStringLiteral("Important Matches")},
+        {QStringLiteral("Pressure"), QStringLiteral("Pressure")},
+        {QStringLiteral("Professionalism"), QStringLiteral("Professionalism")},
+        {QStringLiteral("Temperament"), QStringLiteral("Temperament")},
+        {QStringLiteral("Injury Proneness"), QStringLiteral("Injury Proneness")},
+        {QStringLiteral("Dirtiness"), QStringLiteral("Dirtiness")},
+        {QStringLiteral("Versatility"), QStringLiteral("Versatility")},
     };
     return mapping;
 }

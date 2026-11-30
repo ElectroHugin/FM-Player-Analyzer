@@ -45,7 +45,7 @@ private slots:
         QCOMPARE(rows.size(), size_t(1)); QCOMPARE(rows[0].normalized, 55.0);
         QVERIFY(rows[0].profileRevision.isEmpty()); QVERIFY(rows[0].attributes.isEmpty());
         QCOMPARE(QDir(temp.path()).entryList({QStringLiteral("legacy.db.pre-2.3.0-*.db")}).size(), 1);
-        QSqlQuery q(migrated.handle()); QVERIFY(q.exec("PRAGMA user_version")); QVERIFY(q.next()); QCOMPARE(q.value(0).toInt(), 19);
+        QSqlQuery q(migrated.handle()); QVERIFY(q.exec("PRAGMA user_version")); QVERIFY(q.next()); QCOMPARE(q.value(0).toInt(), 20);
     }
     // 2.3.0 test builds stored the inputs once per rating (schema 18): they move
     // to one row per player and batch, shared by all roles.

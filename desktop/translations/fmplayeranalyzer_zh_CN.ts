@@ -80,192 +80,192 @@
         <translation>正在准备导入…</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="63"/>
+        <location filename="../src/app/ImportRunner.cpp" line="64"/>
         <source>Creating backup…</source>
         <translation>正在创建备份…</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="67"/>
+        <location filename="../src/app/ImportRunner.cpp" line="68"/>
         <source>Analyzing file…</source>
         <translation>正在分析文件…</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="71"/>
+        <location filename="../src/app/ImportRunner.cpp" line="72"/>
         <source>Importing players… (%1/%2)</source>
         <translation>正在导入球员…… (%1/%2)</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="75"/>
+        <location filename="../src/app/ImportRunner.cpp" line="76"/>
         <source>Assigning roles automatically…</source>
         <translation>正在自动分配角色……</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="80"/>
+        <location filename="../src/app/ImportRunner.cpp" line="81"/>
         <source>Saving DWRS ratings…</source>
         <translation>正在保存DWRS评分…</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="81"/>
+        <location filename="../src/app/ImportRunner.cpp" line="82"/>
         <source>Calculating DWRS ratings…</source>
         <translation>正在计算DWRS评分……</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="85"/>
+        <location filename="../src/app/ImportRunner.cpp" line="86"/>
         <source>Preparing results…</source>
         <translation>正在准备结果…</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="141"/>
+        <location filename="../src/app/ImportRunner.cpp" line="142"/>
         <source>%1 players imported (%2 of them new).</source>
         <translation>已导入%1名球员（其中%2名为新球员）。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="145"/>
+        <location filename="../src/app/ImportRunner.cpp" line="146"/>
         <source>Full export: players missing from it age by one export.</source>
         <translation>完整导出：未包含的球员，其数据陈旧程度增加一次导出。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="147"/>
+        <location filename="../src/app/ImportRunner.cpp" line="148"/>
         <source>Partial export: only the players it contains were refreshed, nobody ages.</source>
         <translation>部分导出：仅更新文件中包含的球员，其他球员的数据陈旧程度不变。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="150"/>
+        <location filename="../src/app/ImportRunner.cpp" line="151"/>
         <source>Now 22, manual U21 decision lifted (needs a registration slot): %1</source>
         <translation>现年22岁，手动U21决定已撤销（需要一个注册名额）：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="154"/>
+        <location filename="../src/app/ImportRunner.cpp" line="155"/>
         <source>Roles were assigned automatically to %1 players.</source>
         <translation>角色已自动分配给%1球员。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="157"/>
+        <location filename="../src/app/ImportRunner.cpp" line="158"/>
         <source>DWRS: %1 ratings calculated, %2 changed entries saved.</source>
         <translation>DWRS：已计算%1评分，已保存%2更改的条目。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="162"/>
+        <location filename="../src/app/ImportRunner.cpp" line="163"/>
         <source>Export read in the game language %1.</source>
         <translation>已按游戏语言 %1 读取导出文件。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="165"/>
+        <location filename="../src/app/ImportRunner.cpp" line="166"/>
         <source>In-game date %1: history recorded for %2 players.</source>
         <translation>游戏内日期%1：记录了%2名球员的历史。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="175"/>
+        <location filename="../src/app/ImportRunner.cpp" line="176"/>
         <source>Backup failed: %1</source>
         <translation>备份失败：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="177"/>
+        <location filename="../src/app/ImportRunner.cpp" line="178"/>
         <source>%1 malformed row(s) skipped (cell count did not match the header). Re-export the file from FM if needed.</source>
         <translation>已跳过%1格式错误的行（单元格计数与标题不匹配）。如果需要，请从FM重新导出文件。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="181"/>
+        <location filename="../src/app/ImportRunner.cpp" line="182"/>
         <source>%1 row(s) without UID skipped.</source>
         <translation>已跳过 %1 行（无 UID）。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="184"/>
+        <location filename="../src/app/ImportRunner.cpp" line="185"/>
         <source>Duplicate UIDs in the file — only the last row was used: %1</source>
         <translation>文件中的 UID 重复 — 仅使用了最后一行：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="192"/>
+        <location filename="../src/app/ImportRunner.cpp" line="193"/>
         <source>The column headers are in %1, but the game language of this save is set to %2. The export was read as %1. Set the game language to %1 or to Automatic in Settings → Import.</source>
         <translation>列标题为 %1，但此存档的游戏语言设置为 %2。导出文件已按 %1 读取。请在“设置 → 导入”中将游戏语言设为 %1 或“自动”。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="198"/>
+        <location filename="../src/app/ImportRunner.cpp" line="199"/>
         <source>Unknown columns (ignored): %1</source>
         <translation>未知列（已忽略）：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="201"/>
+        <location filename="../src/app/ImportRunner.cpp" line="202"/>
         <source>Missing columns (these values are not updated): %1. Add them to the export view in FM if needed.</source>
         <translation>缺少列（这些值未更新）：%1。如果需要，请将它们添加到FM中的导出视图。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="205"/>
+        <location filename="../src/app/ImportRunner.cpp" line="206"/>
         <source>ID/name conflict skipped: %1. A numeric UID matches a known newgen ID, but the names differ.</source>
         <translation>已跳过 ID/姓名冲突：%1。数字 UID 与已知的随机生成球员 ID 匹配，但姓名不同。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="210"/>
+        <location filename="../src/app/ImportRunner.cpp" line="211"/>
         <source>Name changed under a known UID: %1. FM may have reissued the ID to a new newgen — assigned roles and DWRS history may still belong to the old player.</source>
         <translation>已知 UID 对应的姓名已更改：%1。FM 可能已将该 ID 重新分配给新的随机生成球员——已分配的角色和 DWRS 历史记录可能仍属于原球员。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="216"/>
+        <location filename="../src/app/ImportRunner.cpp" line="217"/>
         <source>Automatic role assignment failed: %1</source>
         <translation>自动角色分配失败：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="219"/>
+        <location filename="../src/app/ImportRunner.cpp" line="220"/>
         <source>The rating profile uses columns that are missing from this view: %1. Ratings are based on the remaining attributes; add the columns to the export view in FM.</source>
         <translation>评分方案使用了此视图中缺少的列：%1。评分只基于剩余属性；请在 FM 的导出视图中添加这些列。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="224"/>
+        <location filename="../src/app/ImportRunner.cpp" line="225"/>
         <source>DWRS calculation failed: %1</source>
         <translation>DWRS计算失败：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="235"/>
+        <location filename="../src/app/ImportRunner.cpp" line="236"/>
         <source>File could not be opened: %1</source>
         <translation>无法打开文件：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="237"/>
+        <location filename="../src/app/ImportRunner.cpp" line="238"/>
         <source>This FM version cannot import %1 files.</source>
         <translation>此版本的 FM 无法导入 %1 文件。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="240"/>
+        <location filename="../src/app/ImportRunner.cpp" line="241"/>
         <source>No &lt;table&gt; element found in the file.</source>
         <translation>在文件中未找到&lt;table&gt;元素。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="242"/>
+        <location filename="../src/app/ImportRunner.cpp" line="243"/>
         <source>The first table row contains no column headers (&lt;th&gt;).</source>
         <translation>第一行表格不包含列标题 (&lt;th&gt;)。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="244"/>
+        <location filename="../src/app/ImportRunner.cpp" line="245"/>
         <source>No header row found in the file.</source>
         <translation>在文件中未找到标题行。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="246"/>
+        <location filename="../src/app/ImportRunner.cpp" line="247"/>
         <source>Too few columns (%1), at least 10 are expected.</source>
         <translation>列数太少 (%1)，应至少有 10 列。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="249"/>
+        <location filename="../src/app/ImportRunner.cpp" line="250"/>
         <source>Required column &apos;%1&apos; not found.</source>
         <translation>未找到必填列“%1”。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="251"/>
+        <location filename="../src/app/ImportRunner.cpp" line="252"/>
         <source>No importable rows found (every row was missing the UID).</source>
         <translation>未找到可导入的行（每行都缺少UID）。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="253"/>
+        <location filename="../src/app/ImportRunner.cpp" line="254"/>
         <source>The file must contain exactly ONE player, but %1 rows were found.</source>
         <translation>文件必须正好包含一个球员，但找到了%1行。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="257"/>
+        <location filename="../src/app/ImportRunner.cpp" line="258"/>
         <source>Target player %1 not found.</source>
         <translation>未找到目标球员%1。</translation>
     </message>
     <message>
-        <location filename="../src/app/ImportRunner.cpp" line="259"/>
+        <location filename="../src/app/ImportRunner.cpp" line="260"/>
         <source>The save could not be read. If the game is saving right now, wait a moment and try again. After an FM patch the analyzer may need an update.
 
 Details: %1</source>
@@ -1364,18 +1364,18 @@ Details: %1</source>
     <message>
         <location filename="../src/app/pages/BestXiPage.cpp" line="200"/>
         <location filename="../src/app/pages/BestXiPage.cpp" line="310"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1041"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1043"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1234"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1050"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1052"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1243"/>
         <source>Starting XI</source>
         <translation>首发阵容</translation>
     </message>
     <message>
         <location filename="../src/app/pages/BestXiPage.cpp" line="201"/>
         <location filename="../src/app/pages/BestXiPage.cpp" line="311"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1042"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1044"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1235"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1051"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1053"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1244"/>
         <source>B-Team</source>
         <translation>B队</translation>
     </message>
@@ -1388,16 +1388,16 @@ Details: %1</source>
     <message>
         <location filename="../src/app/pages/BestXiPage.cpp" line="225"/>
         <location filename="../src/app/pages/BestXiPage.cpp" line="291"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1041"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1042"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1050"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1051"/>
         <source>In possession</source>
         <translation>持球</translation>
     </message>
     <message>
         <location filename="../src/app/pages/BestXiPage.cpp" line="226"/>
         <location filename="../src/app/pages/BestXiPage.cpp" line="292"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1043"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1044"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1052"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1053"/>
         <source>Out of possession</source>
         <translation>无球</translation>
     </message>
@@ -1699,109 +1699,114 @@ DWRS change from the assignment: Starting XI %3 · B-Team %4. Allowance per team
 位置分配带来的 DWRS 变化：首发阵容 %3 · B 队 %4。每队允许的浮动范围：%5。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="972"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="979"/>
+        <source>Hatched role: the player is not fully familiar with this position, so his value there is lowered (Settings → Squad and analysis).</source>
+        <translation>斜线角色：该球员对此位置不够熟练，因此他在此处的数值会降低（设置 → 阵容与分析）。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="981"/>
         <source>Hatched role: the player does not have this position and stands in there (value × %1, Settings → Squad and analysis).</source>
         <translation>斜线角色：该球员不具备此位置，在此临时顶替（数值 × %1，设置 → 阵容与分析）。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="991"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1000"/>
         <source>Second Team XI (from main club surplus)</source>
         <translation>二队阵容（从主俱乐部富余球员中选出）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="992"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1001"/>
         <source>Second Team XI (%1)</source>
         <translation>二队阵容（%1）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1105"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1114"/>
         <source>↔ Change in-possession place (now %1)</source>
         <translation>↔ 更改持球位置（当前 %1）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1106"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1115"/>
         <source>↔ Change out-of-possession place (now %1)</source>
         <translation>↔ 更改无球位置（现在为%1）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1111"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1120"/>
         <source>No other place possible (position missing)</source>
         <translation>没有其他可能的位置（位置缺失）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1114"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1123"/>
         <source>Place · swap with · DWRS points of the XI</source>
         <translation>位置 · 交换对象 · 首发阵容 DWRS 总分</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1121"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1130"/>
         <source>%1 (free) · %2</source>
         <translation>%1（空缺）· %2</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1122"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1131"/>
         <source>%1 · %2 · %3</source>
         <translation>%1 · %2 · %3</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1134"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1143"/>
         <source>↺ Leave %1 to the analyzer again</source>
         <translation>↺ 将 %1 重新交由分析器安排</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1143"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1152"/>
         <source>↺ Restore the analyzer&apos;s suggestion (%1)</source>
         <translation>↺ 恢复分析器的建议 (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1173"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1182"/>
         <source>Planned in despite injury: %1.</source>
         <translation>尽管有伤病仍计划入选：%1。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1174"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1183"/>
         <source>Not planned in: %1.</source>
         <translation>未计划入选：%1。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1177"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1186"/>
         <source>Starting XI and B-team stay just as strong.</source>
         <translation>首发阵容与 B 队的实力均保持不变。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1180"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1189"/>
         <source>This is how the squad makes up for it — starting XI %1, B-team %2 DWRS points (sum over all positions):</source>
         <translation>球队将通过以下方式弥补——首发阵容%1、B队%2 DWRS积分（所有位置的总和）：</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1188"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1197"/>
         <source>Long-term injured (%1)</source>
         <translation>长期伤病（%1）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1243"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1252"/>
         <source>— unfilled —</source>
         <translation>— 未填 —</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1267"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1276"/>
         <source>%1 (injured)</source>
         <translation>%1（受伤）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1353"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1355"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1362"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1364"/>
         <source>yes</source>
         <translation>是</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1353"/>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1355"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1362"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1364"/>
         <source>no</source>
         <translation>否</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/BestXiPage.cpp" line="1369"/>
+        <location filename="../src/app/pages/BestXiPage.cpp" line="1378"/>
         <source>No further players suitable as depth options for this tactic.</source>
         <translation>没有其他球员适合作为此战术的替补人选。</translation>
     </message>
@@ -3691,273 +3696,273 @@ The original file is not modified.</source>
 <context>
     <name>fm::NationalCallupPage</name>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="64"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="65"/>
         <source>Call-up Assistant</source>
         <translation>征召助手</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="72"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="73"/>
         <source>1. Current squad</source>
         <translation>1.目前的阵容</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="74"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="75"/>
         <source>Use saved national squad</source>
         <translation>使用已保存的国家队名单</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="75"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="76"/>
         <source>Upload squad from FM export (HTML or CSV)</source>
         <translation>从FM导出上传阵容（HTML或CSV）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="81"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="82"/>
         <source>Choose squad file…</source>
         <translation>选择阵容文件…</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="98"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="99"/>
         <source>2. Parameters</source>
         <translation>2.参数</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="108"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="109"/>
         <source>Total squad size:</source>
         <translation>阵容总规模：</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="111"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="112"/>
         <source>of which goalkeepers:</source>
         <translation>其中守门员：</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="114"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="115"/>
         <source>Tactic:</source>
         <translation>战术：</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="119"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="120"/>
         <source>3. Injured / unavailable (for this run)</source>
         <translation>3. 受伤/不可用（仅本次）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="123"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="124"/>
         <source>Search pool by name…</source>
         <translation>按姓名搜索候选池…</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="144"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="323"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="145"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="324"/>
         <source>%1 players marked as unavailable.</source>
         <translation>%1 名球员标记为不可用。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="151"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="152"/>
         <source>Compute call-up</source>
         <translation>计算征召名单</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="167"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="168"/>
         <source>✅ Call up</source>
         <translation>✅ 征召</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="173"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="174"/>
         <source>❌ Drop</source>
         <translation>❌ 落选</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="184"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="185"/>
         <source>Apply recommended squad</source>
         <translation>采用推荐名单</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="207"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="208"/>
         <source>Copy name</source>
         <translation>复制名称</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="208"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="209"/>
         <source>Open profile</source>
         <translation>打开个人资料</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="239"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="240"/>
         <source>⚠️ Please fully configure your national team first under Settings → National team (name, country code, age limit).</source>
         <translation>⚠️ 请先在“设置 → 国家队”中完整配置国家队（名称、国家代码、年龄限制）。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="246"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="247"/>
         <source>Pool: players with nationality &apos;%1&apos;%2. The assistant builds the strongest possible squad from the whole eligible pool and compares it with your current squad.</source>
         <translation>候选池：国籍为“%1”的球员%2。助手从全部符合条件的球员中组建最强阵容，并与当前阵容比较。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="249"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="250"/>
         <source> up to age %1</source>
         <translation> 最大年龄%1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="262"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="263"/>
         <source>Uploaded squad: %1 players.</source>
         <translation>已上传名单：%1 名球员。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="263"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="264"/>
         <source>No squad file loaded yet.</source>
         <translation>尚未加载阵容文件。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="266"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="267"/>
         <source>Saved national squad: %1 players.</source>
         <translation>已保存的国家队名单：%1 名球员。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="330"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="331"/>
         <source>Choose national-squad export</source>
         <translation>选择国家队导出文件</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="331"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="332"/>
         <source>FM exports (*.html *.htm *.csv);;All files (*)</source>
         <translation>FM导出 (*.html *.htm *.csv);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="339"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="349"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="400"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="416"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="424"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="428"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="437"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="447"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="537"/>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="551"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="342"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="352"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="403"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="419"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="427"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="431"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="440"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="450"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="540"/>
         <location filename="../src/app/pages/NationalCallupPage.cpp" line="554"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="557"/>
         <source>Call-up</source>
         <translation>征召</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="340"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="343"/>
         <source>Squad file could not be read: %1</source>
         <translation>无法读取名单文件：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="350"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="353"/>
         <source>The file contains neither a &apos;%1&apos; nor a &apos;%2&apos; column.</source>
         <translation>该文件既不包含“%1”也不包含“%2”列。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="401"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="404"/>
         <source>No player from the file could be matched to the database. Does the export include a UID column?</source>
         <translation>文件中的任何球员都无法与数据库匹配。导出文件是否包含 UID 列？</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="408"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="411"/>
         <source>%1 players from the file taken as the current squad.</source>
         <translation>%1球员从文件中取为当前阵容。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="412"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="415"/>
         <source>%1 not matched: %2</source>
         <translation>%1不匹配：%2</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="424"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="427"/>
         <source>No tactic selected.</source>
         <translation>没有选择战术。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="429"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="432"/>
         <source>Please upload a squad file first or switch to the saved squad.</source>
         <translation>请先上传阵容文件或切换到保存的阵容。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="438"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="441"/>
         <source>The number of goalkeepers must be smaller than the squad size.</source>
         <translation>守门员的数量必须小于球队的规模。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="448"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="451"/>
         <source>No eligible, available player in the pool. Check nationality/age limit and the injured markings.</source>
         <translation>候选池中没有符合条件的可用球员。检查国籍/年龄限制和受伤标记。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="469"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="472"/>
         <source>(only %1 goalkeepers available in the pool)</source>
         <translation>（候选池内只有%1守门员）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="472"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="475"/>
         <source>&lt;b&gt;Recommended squad:&lt;/b&gt; %1 players (%2 goalkeepers%3) — tactic %4.&lt;br&gt;&lt;b&gt;%5&lt;/b&gt; to call up, &lt;b&gt;%6&lt;/b&gt; to drop.</source>
         <translation>&lt;b&gt;推荐阵容：&lt;/b&gt;%1 名球员（%2 名门将%3）— 战术 %4。&lt;br&gt;征召 &lt;b&gt;%5&lt;/b&gt; 人，移除 &lt;b&gt;%6&lt;/b&gt; 人。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="483"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="486"/>
         <source>Starting XI</source>
         <translation>首发阵容</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="485"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="488"/>
         <source>B-Team</source>
         <translation>B队</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="486"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="489"/>
         <source>Squad depth</source>
         <translation>阵容深度</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="492"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="495"/>
         <source>%1  ·  %2  ·  DWRS %3%</source>
         <translation>%1·%2·DWRS %3%</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="500"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="503"/>
         <source>None — the current squad is already optimal.</source>
         <translation>没有——目前的阵容已经是最佳的了。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="511"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="514"/>
         <source>Retired</source>
         <translation>退役</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="513"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="516"/>
         <source>stale</source>
         <translation>过期</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="515"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="518"/>
         <source>injured/blocked</source>
         <translation>受伤/无法出场</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="517"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="520"/>
         <source>unavailable/ineligible</source>
         <translation>不可用/无资格</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="519"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="522"/>
         <source>surplus</source>
         <translation>多余</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="521"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="524"/>
         <source>%1  ·  %2</source>
         <translation>%1·%2</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="526"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="529"/>
         <source>None — no current player needs to make way.</source>
         <translation>没有-目前的球员不需要让路。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="538"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="541"/>
         <source>Save the recommended squad (%1 players) as the national squad? The previous national squad will be replaced.</source>
         <translation>将推荐阵容（%1球员）保存为国家队？以前的国家队将被替换。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/NationalCallupPage.cpp" line="555"/>
+        <location filename="../src/app/pages/NationalCallupPage.cpp" line="558"/>
         <source>%1 players saved in the national squad.</source>
         <translation>%1 名球员已保存到国家队名单。</translation>
     </message>
@@ -5268,7 +5273,7 @@ Details: %1</source>
     </message>
     <message>
         <location filename="../src/app/pages/PlayerComparisonPage.cpp" line="447"/>
-        <location filename="../src/app/pages/PlayerComparisonPage.cpp" line="477"/>
+        <location filename="../src/app/pages/PlayerComparisonPage.cpp" line="485"/>
         <source>Personality</source>
         <translation>个性</translation>
     </message>
@@ -5316,404 +5321,404 @@ Details: %1</source>
 <context>
     <name>fm::PlayerProfilePage</name>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="102"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="103"/>
         <source>Player Profile</source>
         <translation>球员档案</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="114"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="115"/>
         <source>My club</source>
         <translation>我的俱乐部</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="115"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="116"/>
         <source>Second team</source>
         <translation>二队</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="116"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="117"/>
         <source>Scouted</source>
         <translation>已考察</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="117"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="118"/>
         <source>National squad</source>
         <translation>国家队</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="118"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="119"/>
         <source>All players</source>
         <translation>所有球员</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="127"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="128"/>
         <source>Search players</source>
         <translation>搜索球员</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="140"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="141"/>
         <source>Squad</source>
         <translation>阵容</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="141"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="142"/>
         <source>Pick a player from the list, sorted by team part</source>
         <translation>从列表中选择一名球员，按队内位置分组排序</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="201"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="408"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="202"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="409"/>
         <source>Market Value</source>
         <translation>身价</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="201"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="408"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="202"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="409"/>
         <source>Wage</source>
         <translation>工资</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="201"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="408"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="202"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="409"/>
         <source>Avg. Rating</source>
         <translation>平均评分</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="231"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="232"/>
         <source>Update this player from an export file (HTML or CSV)</source>
         <translation>从导出文件（HTML 或 CSV）更新此球员</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="242"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="243"/>
         <source>Upload an FM export that contains ONLY this player. The data is written directly onto this profile — even if the UID in the file differs (e.g. a missing &apos;r-&apos; prefix). Assigned roles, primary role and transfer/loan settings are preserved.</source>
         <translation>上传仅包含此球员的 FM 导出文件。数据会直接写入此档案——即使文件中的 UID 不同（例如缺少“r-”前缀）。已分配的角色、主要角色以及转会/租借设置都会保留。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="253"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="254"/>
         <source>No file selected…</source>
         <translation>未选择文件…</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="254"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="255"/>
         <source>Browse…</source>
         <translation>浏览…</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="260"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1077"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1084"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1096"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1102"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="261"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1086"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1093"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1105"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1111"/>
         <source>Update Player</source>
         <translation>更新球员</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="268"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="269"/>
         <source>Select FM export (HTML or CSV)</source>
         <translation>选择FM导出（HTML或CSV）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="269"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="270"/>
         <source>FM exports (*.html *.htm *.csv);;All files (*)</source>
         <translation>FM导出 (*.html *.htm *.csv);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="287"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="288"/>
         <source>Roles (best first)</source>
         <translation>角色（最佳在前）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="309"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1060"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="310"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1067"/>
         <source>in possession</source>
         <translation>持球</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="310"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1058"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="311"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1065"/>
         <source>out of possession</source>
         <translation>无球</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="314"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="315"/>
         <source>All Roles</source>
         <translation>所有角色</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="315"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="316"/>
         <source>In possession only (IP)</source>
         <translation>仅持球（IP）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="316"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="317"/>
         <source>Out of possession only (OOP)</source>
         <translation>仅无球（OOP）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="317"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="318"/>
         <source>Which roles are shown as tiles.</source>
         <translation>哪些角色以卡片显示。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="334"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="335"/>
         <source>🌱 Talent Projection</source>
         <translation>🌱 天赋预测</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="341"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="342"/>
         <source>🎯 Training Recommendation</source>
         <translation>🎯 训练建议</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="344"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="345"/>
         <source>Role:</source>
         <translation>角色：</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="377"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="378"/>
         <source>Attribute Overview</source>
         <translation>属性概述</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="390"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="391"/>
         <source>DWRS Development</source>
         <translation>DWRS 成长</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="395"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="396"/>
         <source>Stored changes before the current value</source>
         <translation>在当前值之前存储的更改</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="403"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="404"/>
         <source>History by in-game date</source>
         <translation>游戏内日期的历史记录</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="408"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="409"/>
         <source>In-game date</source>
         <translation>游戏内日期</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="409"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="410"/>
         <source>Changed attributes</source>
         <translation>变化的属性</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="416"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="417"/>
         <source>No history yet. Each time an FM27 save is read in, the analyzer keeps one state per in-game month: for your squad, the second team, the shortlist, the national squad and players from your scouting, or for all players if you choose (Settings → History and data freshness).</source>
         <translation>尚无历史记录。每次读取 FM27 存档时，分析器会按游戏内月份各保留一份数据快照，涵盖你的阵容、二队、候选名单、国家队名单及球探列表中的球员；也可选择记录所有球员（设置 → 历史和数据时效）。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="427"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="428"/>
         <source>This player has no rated roles yet. Assign roles to him under Roles &amp; Tactics → Assign Roles.</source>
         <translation>该球员尚无已评分的角色。请在“角色 &amp; 战术 → 分配角色”中为他分配角色。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="520"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="521"/>
         <source>Goalkeepers</source>
         <translation>门将</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="520"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="521"/>
         <source>Defence</source>
         <translation>防守</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="520"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="521"/>
         <source>Midfield</source>
         <translation>中场</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="521"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="522"/>
         <source>Attack</source>
         <translation>进攻</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="569"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="570"/>
         <source>No players in this selection</source>
         <translation>本次选拔没有球员</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="628"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="629"/>
         <source>No player selected</source>
         <translation>没有选择球员</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="646"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="647"/>
         <source>%1 years</source>
         <translation>%1 岁</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="676"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="677"/>
         <source>Primary role %1</source>
         <translation>主要角色%1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="695"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="696"/>
         <source>Retired (missed full exports: %1)</source>
         <translation>退役（未包含在完整导出中：%1）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="698"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="699"/>
         <source>Data outdated (missed full exports: %1)</source>
         <translation>数据已过时（未包含在完整导出中：%1）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="701"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="702"/>
         <source>missed full exports: %1</source>
         <translation>未包含在完整导出中：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="703"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="704"/>
         <source>Data current</source>
         <translation>数据为最新</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="709"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="710"/>
         <source>Yes, this file is definitely an update for %1.</source>
         <translation>是的，这个文件绝对是%1的更新。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="763"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="764"/>
         <source>The rating is based on the available attributes (%1 % of the role weight). Missing: %2.</source>
         <translation>评分基于已有属性（占角色权重的 %1 %）。缺失属性：%2。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="786"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="787"/>
         <source>&lt;b style=&apos;font-size:14pt;&apos;&gt;Talent score (U%1): %2&lt;/b&gt;&lt;br/&gt;Best role DWRS &lt;b&gt;%3%&lt;/b&gt; + development headroom (%1−%4 years) + mentality (Det %5 / Wor %6) + personality (%7).</source>
         <translation>&lt;b style=&apos;font-size:14pt;&apos;&gt;天赋评分（U%1）：%2&lt;/b&gt;&lt;br/&gt;最佳角色 DWRS &lt;b&gt;%3%&lt;/b&gt; + 成长空间（%1−%4 年）+ 心态（意志力 %5 / 工作投入 %6）+ 性格（%7）。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="803"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="804"/>
         <source>Analysis as %1</source>
         <translation>按 %1 角色分析</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="807"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="814"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="808"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="815"/>
         <source>Strengths</source>
         <translation>优势</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="814"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="815"/>
         <source>No outstanding strengths.</source>
         <translation>没有突出的优势。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="816"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="823"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="817"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="824"/>
         <source>Weaknesses</source>
         <translation>劣势</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="823"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="824"/>
         <source>No notable weaknesses.</source>
         <translation>没有明显的弱点。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="842"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="843"/>
         <source>Key Attributes</source>
         <translation>关键属性</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="843"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="844"/>
         <source>Preferred Attributes</source>
         <translation>首选属性</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="844"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="851"/>
         <source>No attribute definitions for this role.</source>
         <translation>此角色没有属性定义。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="873"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="880"/>
         <source>No historical DWRS data yet. Import more snapshots over time to see the development.</source>
         <translation>尚无 DWRS 历史数据。请陆续导入更多数据快照，以查看球员成长情况。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="883"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="890"/>
         <source>%1: %2</source>
         <translation>%1：%2</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="884"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="891"/>
         <source>Profile switches (marked in the chart, no development across a switch): %1</source>
         <translation>评分方案切换（图表中已标记，切换前后的差异不计入成长）：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="926"/>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="934"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="933"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="941"/>
         <source>%1 since %2</source>
         <translation>%1，自 %2 起</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="930"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="937"/>
         <source>previously %1</source>
         <translation>此前 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="938"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="945"/>
         <source>In-game state %1</source>
         <translation>游戏内状态 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="963"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="970"/>
         <source>Season %1 (end)</source>
         <translation>赛季 %1（结束）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="986"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="993"/>
         <source>first state</source>
         <translation>初始状态</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1053"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1060"/>
         <source>Outline = role in “%1”:</source>
         <translation>描边 = “%1”中的角色：</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1099"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1108"/>
         <source>✅ %1 was updated from the file.</source>
         <translation>✅ %1已从文件中更新。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1101"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1110"/>
         <source> (Name in the file: &apos;%1&apos;.)</source>
         <translation> （文件中的名称：&apos;%1&apos;。）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1117"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1126"/>
         <source>No trainable role from &lt;i&gt;positions ∩ favorite tactic&lt;/i&gt;. Set a favorite tactic in the settings.</source>
         <translation>&lt;i&gt;球员位置 ∩ 常用战术&lt;/i&gt;中没有可训练的角色。请在设置中指定常用战术。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1126"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1135"/>
         <source>There is currently no useful training method for this role (attributes already high or locked by age).</source>
         <translation>这个角色目前没有有用的训练方法（属性已经很高或被年龄锁定）。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1132"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1141"/>
         <source>Training methods in this order:</source>
         <translation>训练方法按此顺序：</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1138"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1147"/>
         <source>mental, trainable lifelong</source>
         <translation>精神属性，终身可训练</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1140"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1149"/>
         <source>limited by age</source>
         <translation>受年龄限制</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1142"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1151"/>
         <source>still fully trainable</source>
         <translation>仍可完全训练</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1150"/>
+        <location filename="../src/app/pages/PlayerProfilePage.cpp" line="1159"/>
         <source>⚠ Average rating below 7.0 — currently develops only slowly.</source>
         <translation>⚠ 平均评分低于7.0-目前发展缓慢。</translation>
     </message>
@@ -5807,85 +5812,85 @@ Details: %1</source>
 <context>
     <name>fm::RatingProfileEditor</name>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="33"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="34"/>
         <source>Rating profile</source>
         <translation>评分方案</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="38"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="39"/>
         <source>New</source>
         <translation>新</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="39"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="40"/>
         <source>Import</source>
         <translation>导入</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="40"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="41"/>
         <source>Export</source>
         <translation>导出</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="41"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="42"/>
         <source>Delete</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="43"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="363"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="375"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="44"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="374"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="386"/>
         <source>Profile name</source>
         <translation>方案名称</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="45"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="49"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="46"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="50"/>
         <source>Use for this save</source>
         <translation>用于此存档</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="50"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="51"/>
         <source>The profile has unsaved changes. Save first and then use it?</source>
         <translation>评分方案有未保存更改。先保存再使用吗？</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="63"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="66"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="64"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="67"/>
         <source>Key attribute factor</source>
         <translation>关键属性系数</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="65"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="67"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="66"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="68"/>
         <source>Preferable attribute factor</source>
         <translation>首选属性系数</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="69"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="77"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="70"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="78"/>
         <source>Use</source>
         <translation>使用</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="73"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="75"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="74"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="76"/>
         <source>Role emphasis</source>
         <translation>角色权重</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="81"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="83"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="82"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="84"/>
         <source>Goalkeeper role emphasis</source>
         <translation>门将角色权重</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="85"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="86"/>
         <source>What is role emphasis?</source>
         <translation>什么是角色权重？</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="88"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="89"/>
         <source>The base curves of a profile are the same for every role. The factors for key and preferable attributes only strengthen attributes that already have a weight. In the FM27 profile, for example, Finishing, Passing or Tackling have hardly any base weight, so a player&apos;s roles would otherwise barely differ.
 
 The role share gives every key and preferable attribute of the role an extra, evenly rising weight (key 1.5 times). The percentage is the share of this role part in the finished rating; the scale stays 0 to 100.
@@ -5902,427 +5907,432 @@ On the test save the FM27 profile with 33 % predicts the average rating better t
 在测试存档中，将 FM27 方案的角色权重设为 33 %，比不启用时能更好地预测平均评分（相关性为 0.207，而非 0.188），也能更清楚地区分角色。不勾选时，方案仅使用基础曲线。</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="121"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="161"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="122"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="163"/>
         <source>Unsaved draft. Existing ratings remain unchanged.</source>
         <translation>未保存草稿。现有评分保持不变。</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="131"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="132"/>
         <source>Search attributes</source>
         <translation>搜索属性</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="133"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="134"/>
         <source>Attributes</source>
         <translation>属性</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="134"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="135"/>
         <source>Attribute category</source>
         <translation>属性类别</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="135"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="136"/>
         <source>All attributes</source>
         <translation>所有属性</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="135"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="136"/>
         <source>Technical</source>
         <translation>技术</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="135"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="136"/>
         <source>Mental</source>
         <translation>精神</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="135"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="136"/>
         <source>Physical</source>
         <translation>身体</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="135"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="136"/>
         <source>Goalkeeping</source>
         <translation>守门</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="142"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="144"/>
         <source>Save profile</source>
         <translation>保存评分方案</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="143"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="363"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="145"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="374"/>
         <source>Save as new profile</source>
         <translation>另存为新评分方案</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="144"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="146"/>
         <source>Restore original</source>
         <translation>恢复原样</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="145"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="183"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="147"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="185"/>
         <source>Discard draft</source>
         <translation>放弃草稿</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="183"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="185"/>
         <source>Discard unsaved profile changes?</source>
         <translation>丢弃未保存的评分方案更改？</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="191"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="297"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="193"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="301"/>
         <source> · Customized</source>
         <translation> · 已自定义</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="204"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="206"/>
         <source>Edit and exchange profiles. Saving does not change the save; “Use for this save” recalculates with the saved profile.</source>
         <translation>编辑和交换评分方案。保存不会更改存档；“用于此存档”会使用已保存的方案重新计算。</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="210"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="212"/>
         <source>One vs One</source>
         <translation>一对一</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="211"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="213"/>
         <source>Acceleration</source>
         <translation>爆发力</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="212"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="214"/>
         <source>Aerial Reach</source>
         <translation>制空范围</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="213"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="215"/>
         <source>Aggression</source>
         <translation>侵略性</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="214"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="216"/>
         <source>Agility</source>
         <translation>灵活</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="215"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="217"/>
         <source>Anticipation</source>
         <translation>预判</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="216"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="218"/>
         <source>Balance</source>
         <translation>平衡</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="217"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="219"/>
         <source>Bravery</source>
         <translation>勇敢</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="218"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="220"/>
         <source>Command of Area</source>
         <translation>拦截传中</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="219"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="221"/>
         <source>Concentration</source>
         <translation>集中</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="220"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="222"/>
         <source>Composure</source>
         <translation>镇定</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="221"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="223"/>
         <source>Corners</source>
         <translation>角球</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="222"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="224"/>
         <source>Crossing</source>
         <translation>传中</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="223"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="225"/>
         <source>Decisions</source>
         <translation>决断</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="224"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="226"/>
         <source>Determination</source>
         <translation>意志力</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="225"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="227"/>
         <source>Dribbling</source>
         <translation>盘带</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="226"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="228"/>
         <source>Finishing</source>
         <translation>射门</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="227"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="229"/>
         <source>First Touch</source>
         <translation>停球</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="228"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="230"/>
         <source>Flair</source>
         <translation>才华</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="229"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="231"/>
         <source>Handling</source>
         <translation>手控球</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="230"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="232"/>
         <source>Heading</source>
         <translation>头球</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="231"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="233"/>
         <source>Jumping Reach</source>
         <translation>弹跳</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="232"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="234"/>
         <source>Kicking</source>
         <translation>大脚开球</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="233"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="235"/>
         <source>Leadership</source>
         <translation>领导力</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="234"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="236"/>
         <source>Long Shots</source>
         <translation>远射</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="235"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="237"/>
         <source>Marking</source>
         <translation>盯人</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="236"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="238"/>
         <source>Off the Ball</source>
         <translation>无球跑动</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="237"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="239"/>
         <source>Pace</source>
         <translation>速度</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="238"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="240"/>
         <source>Passing</source>
         <translation>传球</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="239"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="241"/>
         <source>Positioning</source>
         <translation>选位</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="240"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="242"/>
         <source>Reflexes</source>
         <translation>反应</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="241"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="243"/>
         <source>Rushing Out (Tendency)</source>
         <translation>出击(倾向)</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="242"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="244"/>
         <source>Stamina</source>
         <translation>耐力</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="243"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="245"/>
         <source>Strength</source>
         <translation>强壮</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="244"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="246"/>
         <source>Tackling</source>
         <translation>抢断</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="245"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="247"/>
         <source>Teamwork</source>
         <translation>团队合作</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="246"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="248"/>
         <source>Technique</source>
         <translation>技术</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="247"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="249"/>
         <source>Throwing</source>
         <translation>手抛球</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="248"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="250"/>
         <source>Vision</source>
         <translation>视野</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="249"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="251"/>
         <source>Work Rate</source>
         <translation>工作投入</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="250"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="252"/>
         <source>Communication</source>
         <translation>指挥防守</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="251"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="253"/>
         <source>Eccentricity</source>
         <translation>意外性</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="252"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="254"/>
         <source>Natural Fitness</source>
         <translation>体质</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="253"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="255"/>
         <source>Free Kick Taking</source>
         <translation>任意球</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="254"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="256"/>
         <source>Long Throws</source>
         <translation>界外球</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="255"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="257"/>
         <source>Penalty Taking</source>
         <translation>罚点球</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="256"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="258"/>
         <source>Punching</source>
         <translation>击球</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="272"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="276"/>
         <source>The Classic method calculates exactly as in 2.2.3 and has no role emphasis.</source>
         <translation>Classic 方法沿用 2.2.3 版的计算方式，不包含角色权重。</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="293"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="297"/>
         <source>This profile does not match the save&apos;s Football Manager version.</source>
         <translation>此评分方案与存档的 Football Manager 版本不匹配。</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="298"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="302"/>
         <source> · Active</source>
         <translation> · 已启用</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="299"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="303"/>
         <source> · %1 only</source>
         <translation> ·仅限%1</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="314"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="321"/>
         <source>Investigated – fitted measurement curve</source>
         <translation>已研究 – 拟合测量曲线</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="315"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="322"/>
         <source>Classified as noise – editable</source>
         <translation>归为噪声 – 可编辑</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="316"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="323"/>
         <source>Not investigated – editable</source>
         <translation>未研究 – 可编辑</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="317"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="324"/>
         <source>Previous DWRS rating basis</source>
         <translation>以前的DWRS评分基础</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="319"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="326"/>
         <source>Disabled – editable</source>
         <translation>已禁用 – 可编辑</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="319"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="326"/>
         <source>Active</source>
         <translation>启用</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="375"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="329"/>
+        <source>Hidden attribute – counts only for saves where reading hidden attributes is switched on (Settings → Import). Players without a value are rated without it.</source>
+        <translation>隐藏属性——仅在启用了读取隐藏属性的存档中计入（设置 → 导入）。没有该数值的球员在评分时不考虑此项。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="386"/>
         <source>New profile</source>
         <translation>新方案</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="388"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="399"/>
         <source>Delete profile</source>
         <translation>删除评分方案</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="388"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="399"/>
         <source>Delete this profile?</source>
         <translation>删除此评分方案？</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="404"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="415"/>
         <source>Import profile</source>
         <translation>导入方案</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="404"/>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="427"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="415"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="438"/>
         <source>JSON profiles (*.json)</source>
         <translation>JSON评分方案 (*.json)</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="414"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="425"/>
         <source>Import as new profile</source>
         <translation>导入为新评分方案</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="414"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="425"/>
         <source>A profile with this ID or name already exists. Enter a new name:</source>
         <translation>具有此ID或名称的评分方案已存在。输入新名称：</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="427"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="438"/>
         <source>Export profile draft</source>
         <translation>导出方案草稿</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="437"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="448"/>
         <source>Name or ID already exists. Please use a different name.</source>
         <translation>名称或 ID 已存在。请使用其他名称。</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="439"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="450"/>
         <source>The profile library has changed. Please reopen settings before saving.</source>
         <translation>评分方案库已更改。请在保存前重新打开设置。</translation>
     </message>
     <message>
-        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="440"/>
+        <location filename="../src/app/widgets/RatingProfileEditor.cpp" line="451"/>
         <source>The profile could not be saved or loaded. Check the name, file format, curve validity and write permissions.</source>
         <translation>无法保存或加载评分方案。检查名称、文件格式、曲线有效性和写入权限。</translation>
     </message>
@@ -7178,411 +7188,411 @@ On the test save the FM27 profile with 33 % predicts the average rating better t
 <context>
     <name>fm::SettingsPage</name>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="214"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="215"/>
         <source>Explanation</source>
         <translation>说明</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="321"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2355"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2379"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="322"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2422"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2453"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="335"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="336"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="337"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="338"/>
         <source>Save</source>
         <comment>save game</comment>
         <translation>存档</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="335"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="406"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="412"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="336"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="407"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="413"/>
         <source>Club</source>
         <translation>俱乐部</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="336"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="464"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="469"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="337"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="465"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="470"/>
         <source>National Team</source>
         <translation>国家队</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="337"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="511"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="338"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="512"/>
         <source>Squad Registration</source>
         <translation>阵容注册</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="338"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="339"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="341"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="340"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="342"/>
         <source>Data</source>
         <translation>数据</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="338"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="553"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1806"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="339"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="554"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1851"/>
         <source>Import</source>
         <translation>导入</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="339"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="721"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="340"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="736"/>
         <source>History and data freshness</source>
         <translation>历史与数据时效</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="341"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="770"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="342"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="785"/>
         <source>Portraits and crests</source>
         <translation>头像与队徽</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="342"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="343"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="344"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="345"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="346"/>
         <source>Calculation</source>
         <translation>计算</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="342"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="860"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="343"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="875"/>
         <source>DWRS Rating</source>
         <translation>DWRS评分</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="343"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1107"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="344"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1122"/>
         <source>Squad and analysis</source>
         <translation>阵容与分析</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="344"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1003"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1007"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="345"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1018"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1022"/>
         <source>Personalities</source>
         <translation>性格</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="345"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1188"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="346"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1233"/>
         <source>Training</source>
         <translation>训练</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="346"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="347"/>
         <location filename="../src/app/pages/SettingsPage.cpp" line="348"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="349"/>
         <source>Program</source>
         <translation>程序</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="346"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1211"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="347"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1256"/>
         <source>Appearance</source>
         <translation>外观</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="347"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1332"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="348"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1377"/>
         <source>DWRS colours</source>
         <translation>DWRS颜色</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="348"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1772"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="349"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1817"/>
         <source>Saves</source>
         <translation>存档</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="366"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="367"/>
         <source>Discard</source>
         <translation>丢弃</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="367"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="368"/>
         <source>Resets all unsaved changes on this page.</source>
         <translation>重置此页面上所有未保存的更改。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="368"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="369"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="407"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="408"/>
         <source>Your club in this save: name and logo for the window header, the second team and the favorite tactics.</source>
         <translation>此存档中的俱乐部设置：窗口顶部显示的名称和队徽、二队，以及常用战术。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="417"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="418"/>
         <source>As it should appear in the header</source>
         <translation>在标题栏中显示的名称</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="422"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="423"/>
         <source>My club</source>
         <translation>我的俱乐部</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="423"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="424"/>
         <source>Second team</source>
         <translation>二队</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="424"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="425"/>
         <source>Full club name</source>
         <translation>俱乐部全名</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="425"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="426"/>
         <source>Stadium</source>
         <translation>球场</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="426"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="427"/>
         <source>Club country</source>
         <translation>俱乐部国家/地区</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="427"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="428"/>
         <source>My club and second team come from the imported players. The second team (for example the reserves or U23) counts as part of your own squad, for loans and the youth XI, for instance. Club name and stadium appear in the window header. The club country is the three-letter nation code from the game; it drives the domestic filter in scouting.</source>
         <translation>我的俱乐部和二队来自导入的球员。二队（例如预备队或 U23）会视为你自身阵容的一部分，例如用于租借和青年阵容。俱乐部名称和球场会显示在窗口标题中。俱乐部国家/地区是游戏中的三字母国家代码，用于球探中的本国筛选。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="434"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1505"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1514"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1526"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="435"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1550"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1559"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1571"/>
         <source>Club logo</source>
         <translation>俱乐部标志</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="435"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="436"/>
         <source>Shown in the window header and on the start screen. Applied immediately.</source>
         <translation>显示在窗口标题和开始界面中，立即生效。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="442"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="498"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="443"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="499"/>
         <source>Choose image …</source>
         <translation>选择图像…</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="443"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="499"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="444"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="500"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="448"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="449"/>
         <source>Favourite Tactics</source>
         <translation>常用战术</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="452"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="485"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="453"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="486"/>
         <source>Primary tactic</source>
         <translation>主战术</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="453"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="486"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="454"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="487"/>
         <source>Secondary tactic</source>
         <translation>副战术</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="454"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="455"/>
         <source>The favorite tactics are preselected on Overview, Lineup, Squad and Transfers. The primary one sets the roles on the Development page.</source>
         <translation>“概览”“首发阵容”“阵容”和“转会”页面会预选常用战术；主战术决定“成长”页面采用的角色。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="465"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="466"/>
         <source>Entering a team name turns on national team management.</source>
         <translation>输入球队名称会开启国家队管理。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="472"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="473"/>
         <source>e.g. National team U21</source>
         <translation>例如国家队U21</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="479"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="480"/>
         <source>99 = no age limit (senior national team); e.g. 21 for U21.</source>
         <translation>99 表示无年龄限制（成年国家队）；例如 U21 为 21。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="482"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="483"/>
         <source>Team name</source>
         <translation>球队名称</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="483"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="484"/>
         <source>Country code</source>
         <translation>国家代码</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="484"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="485"/>
         <source>Age limit</source>
         <translation>年龄限制</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="484"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="485"/>
         <source>99 = none</source>
         <translation>99=无</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="490"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="491"/>
         <source>Flag</source>
         <translation>旗帜</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="491"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="492"/>
         <source>Shown in the window header while you manage the national team. Applied immediately.</source>
         <translation>管理国家队时显示在窗口标题栏中，立即生效。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="512"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="513"/>
         <source>Rules the registration assistant checks the squad list against. Wage budget and minimum wage are set directly on the Squad Registration page.</source>
         <translation>注册助手据此检查注册名单。工资预算和最低工资可直接在“阵容注册”页面设置。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="518"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="519"/>
         <source>No registration rules are available for this Football Manager version.</source>
         <translation>此Football Manager版本没有注册规则。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="522"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="523"/>
         <source>Registration rules</source>
         <translation>注册规则</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="527"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="528"/>
         <source>Champions League / Europa League / Conference League</source>
         <translation>欧洲冠军联赛 / 欧联杯 / 欧协联</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="531"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="532"/>
         <source>No rule requires it, but registering fewer than two goalkeepers is risky.</source>
         <translation>没有规则强制要求，但只注册少于两名门将会有风险。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="532"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="533"/>
         <source>League</source>
         <translation>联赛</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="533"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="534"/>
         <source>European cups</source>
         <translation>欧洲俱乐部赛事</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="534"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="535"/>
         <source>Minimum goalkeepers</source>
         <translation>最少门将数</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="536"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="537"/>
         <source>Enables the home-grown / club-grown / U21 markings (edit player, right-click → Registration) and the registration assistant as soon as a competition requires a squad list. &apos;Default&apos; and leagues with 99 places (Bundesliga, Ligue 1, Austria) have no restriction: every player may play there. Checked are squad size and players trained in the country and at the club; the analyzer does not check limits for foreign or non-EU players. &apos;Default&apos; applies to every league whose rules are not stored yet. How to request more leagues is described in the README.</source>
         <translation>当赛事要求提交注册名单时，启用本国青训/本俱乐部青训/U21 标记（编辑球员或右键点击 → 注册）及注册助手。“默认”和拥有 99 个名额的联赛（德甲、法甲、奥地利）不设此类限制，所有球员均可参赛。检查内容包括阵容人数、本国青训和本俱乐部青训球员；分析器不检查外援或非欧盟球员上限。“默认”适用于尚未配置规则的联赛。如何申请添加其他联赛，请参阅 README。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="554"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="555"/>
         <source>Where player data comes from and how it is read.</source>
         <translation>球员数据来自哪里以及如何读取。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="558"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2179"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="559"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2233"/>
         <source>Football Manager Version</source>
         <translation>Football Manager 版本</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="564"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="565"/>
         <source>%1 (not yet supported)</source>
         <translation>%1（尚不支持）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="571"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="572"/>
         <source>Version of this save</source>
         <translation>此存档的版本</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="572"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="573"/>
         <source>Determines how the player attributes are read from the export, which roles and tactics apply and how the attributes are weighted. The version is chosen when a save is created and is fixed as soon as it contains players. Football Manager 2024 and 2027 are supported.</source>
         <translation>决定如何读取导出文件中的球员属性、采用哪些角色和战术，以及如何为属性加权。创建存档时选择版本；一旦存档中包含球员，版本就会固定。支持 Football Manager 2024 和 2027。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="577"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="578"/>
         <source>HTML/CSV export</source>
         <translation>HTML/CSV导出</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="580"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="693"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="793"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="581"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="708"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="808"/>
         <source>Browse …</source>
         <translation>浏览…</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="581"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="582"/>
         <source>Open</source>
         <translation>打开</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="582"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="583"/>
         <source>Open folder in the file manager</source>
         <translation>在文件管理器中打开文件夹</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="583"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="584"/>
         <source>Default folder</source>
         <translation>默认文件夹</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="584"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="585"/>
         <source>Start folder of the file dialog when uploading HTML and CSV exports. Empty = automatic: the game folder of the Football Manager version under &apos;Sports Interactive&apos; in the current user&apos;s Documents folder (if it exists).</source>
         <translation>上传HTML和CSV导出时启动文件对话框的文件夹。空=自动：当前用户文档文件夹中“Sports Interactive”下Football Manager版本的游戏文件夹（如果存在）。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="589"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="590"/>
         <source>Automatic (from the column headers)</source>
         <translation>自动（根据列标题）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="593"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="594"/>
         <source>Game language</source>
         <translation>游戏语言</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="594"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="595"/>
         <source>The language Football Manager runs in. The game writes column headers and values such as positions or foot strength in this language. It can differ from the language of the analyzer. Automatic recognises the language by the column headers; if the headers don&apos;t tell, English is assumed. Saves (.fm) don&apos;t depend on the language.</source>
         <translation>Football Manager 运行时使用的语言。游戏会用这种语言写出列标题以及位置、惯用脚能力等数值。它可以与本分析器的界面语言不同。“自动”会根据列标题识别语言；无法识别时按英语处理。存档（.fm）与语言无关。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="610"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="611"/>
         <source>Choose default folder for HTML/CSV import</source>
         <translation>为HTML/CSV导入选择默认文件夹</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="628"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="629"/>
         <source>The folder %1 could not be created.</source>
         <translation>无法创建文件夹%1。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="645"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="646"/>
         <source>No file could be copied to %1.</source>
         <translation>无法将任何文件复制到%1。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/pages/SettingsPage.cpp" line="650"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="651"/>
         <source>%n files copied to %1:
 %2</source>
         <translation>
@@ -7591,32 +7601,32 @@ On the test save the FM27 profile with 33 % predicts the average rating better t
         </translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="655"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="656"/>
         <source>Football Manager 27</source>
         <translation>Football Manager 27</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="656"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="657"/>
         <source>Game files for Football Manager 27.</source>
         <translation>Football Manager 27 的游戏文件。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="659"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="660"/>
         <source>Install views</source>
         <translation>安装视图</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="660"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="661"/>
         <source>Install sample tactics</source>
         <translation>安装示例战术</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="661"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="662"/>
         <source>Game files</source>
         <translation>游戏文件</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="663"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="664"/>
         <source>Views: copies the bundled views (squad, player database, shortlist) into the &apos;views&apos; folder of Football Manager 27. In the game you load them from the list&apos;s views menu. Existing files with the same name are replaced, other views stay untouched.
 
 Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 and Counter Surge · 3-4-2-1) as game files into the &apos;tactics&apos; folder of Football Manager 27. In the game you load them in the tactics view via loading a tactic. They are already built into the analyzer; you create your own tactics in the tactic editor or import them.</source>
@@ -7625,795 +7635,840 @@ Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 
 示例战术：将两套随附示例战术（Control Press · 4-2-3-1 和 Counter Surge · 3-4-2-1）作为游戏文件复制到 Football Manager 27 的 &apos;tactics&apos; 文件夹。在游戏的战术页面加载即可。这两套战术已内置于分析器中；你可以在战术编辑器中创建或导入自己的战术。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="675"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="676"/>
         <source>FM27 views</source>
         <translation>FM27 视图</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="679"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="680"/>
         <source>FM27 tactics</source>
         <translation>FM27战术</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="682"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="683"/>
         <source>Attribute masking as in the game</source>
         <translation>与游戏相同的属性遮蔽</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="683"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="684"/>
         <source>Reading a save</source>
         <translation>读取存档</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="684"/>
-        <source>Applies when you read an FM27 save (.fm). When on, your squad, very well-known players and well-scouted players are exact; everyone else comes with ranges the analyzer makes itself. When off, all values are exact. Hidden values such as potential are never read.</source>
-        <translation>读取 FM27 存档（.fm）时适用。启用后，你的阵容、知名度很高的球员及已充分考察的球员显示精确属性值；其他球员显示由分析器生成的数值范围。关闭后，所有属性值均为精确值。分析器从不读取潜力等隐藏数值。</translation>
-    </message>
-    <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="689"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="704"/>
         <source>Follow save live</source>
         <translation>实时跟踪存档</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="690"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="705"/>
         <source>Follow live</source>
         <translation>实时跟踪</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="692"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="707"/>
         <source>Choose an FM27 save (.fm)</source>
         <translation>选择FM27存档（.fm）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="694"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="709"/>
         <source>Save file</source>
         <translation>存档文件</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="695"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="710"/>
         <source>While the Analyzer is open, it reads this save again automatically as soon as the game has saved it, autosaves included. It always takes the newest file of the career, including the versions “(v02)”, “(v03)”. If you save under a new name in the game, choose the new file here.</source>
         <translation>分析器打开期间，每次游戏保存后（包括自动保存）都会自动重新读取此存档。它始终读取该生涯的最新文件，包括“(v02)”“(v03)”版本。若在游戏中以新名称保存，请在此选择新文件。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="706"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="721"/>
         <source>Choose FM27 save</source>
         <translation>选择FM27存档</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="707"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="722"/>
         <source>FM27 saves (*.fm);;All files (*)</source>
         <translation>FM27存档 (*.fm);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="722"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="737"/>
         <source>What the analyzer keeps over time and when players count as outdated.</source>
         <translation>分析器随时间保留哪些数据，以及何时将球员数据视为过时。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="727"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="742"/>
         <source>Player history</source>
         <translation>球员历史</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="729"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="744"/>
         <source>Keep history for all players</source>
         <translation>为所有球员保留历史</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="730"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="745"/>
         <source>Scope</source>
         <translation>范围</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="731"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="746"/>
         <source>When an FM27 save is read in, the analyzer keeps one state per in-game month of the attributes, average rating, value and wage, but only when something changed. Unticked, this applies to your squad, the second team, the shortlist, the national squad and players from your scouting. Ticked, to every player read in; the database grows considerably. The current season and the two before it stay monthly; older seasons are condensed to their end-of-season state.</source>
         <translation>读取 FM27 存档时，分析器按游戏内月份保存属性、平均评分、身价和工资的数据快照，但仅在数据发生变化时记录。未勾选时，记录范围为你的阵容、二队、候选名单、国家队名单和球探列表中的球员；勾选后则记录所有读入的球员，数据库会明显增大。当前赛季和之前两个赛季保留每月记录，更早赛季则合并为赛季末快照。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="742"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="757"/>
         <source>Season start</source>
         <translation>赛季开始</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="743"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="758"/>
         <source>From this day on the history counts a new season, for example for the season shown on the overview and when condensing old seasons. 1 July fits most European leagues; for leagues that play in the calendar year, use 1 January.</source>
         <translation>从这一天开始，历史计算一个新的赛季，例如概述中显示的赛季和浓缩旧赛季时。7月1日适合大多数欧洲联赛；对于在自然年比赛的联赛，使用1月1日。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="748"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="763"/>
         <source>Data freshness</source>
         <translation>数据时效</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="754"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="769"/>
         <source>Outdated after missed full exports (Y)</source>
         <translation>缺席完整导出次数达到后标记为过时（Y）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="755"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="770"/>
         <source>Retired from age (X)</source>
         <translation>退役判定年龄下限（X）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="756"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="771"/>
         <source>An import with at least a quarter as many players as the last full export counts as a full export itself. Smaller exports (squad, shortlist, scouting) only refresh their own players. Anyone missing from the last Y full exports counts as stale and is hidden from matrices, suggestions and pools, except players of your club and the shortlist. If they are also at least X years old, they are shown as Retired.</source>
         <translation>导入文件的球员数若达到上次完整导出的四分之一，即视为完整导出。较小的导出（阵容、候选名单、球探）只更新其中的球员。连续最近 Y 次完整导出都未包含的球员，其数据会被视为过时，并从矩阵、建议和候选池中隐藏，但你俱乐部及候选名单中的球员除外。若其年龄还达到 X 岁，则显示为已退役。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="771"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="786"/>
         <source>Optional: player faces and club logos from installed graphics packs. Without this setting nothing changes.</source>
         <translation>可选：已安装图形包中的球员面孔和俱乐部徽标。如果没有此设置，什么都不会改变。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="778"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="793"/>
         <source>Graphics folder</source>
         <translation>graphics 文件夹</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="779"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="794"/>
         <source>Use portraits and crests from the graphics folder</source>
         <translation>使用 graphics 文件夹中的头像和队徽</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="787"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="802"/>
         <source>Only useful if you have installed graphics packs (player faces, club logos) for Football Manager. The analyzer reads the mappings from the packs&apos; config.xml files and shows portraits by player ID and crests by club ID. Nothing in the graphics folder is changed.</source>
         <translation>仅当您为Football Manager安装了图形包（球员面孔、俱乐部徽标）时才有用。分析器从包的config.xml文件中读取映射，并按球员ID显示头像，按俱乐部ID显示队徽。graphics 文件夹中没有任何更改。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="794"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="809"/>
         <source>Rescan</source>
         <translation>重新扫描</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="795"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="810"/>
         <source>Reads the folder again, e.g. after installing a new graphics pack.</source>
         <translation>再次读取文件夹，例如安装新的图形包后。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="797"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="812"/>
         <source>Folder</source>
         <translation>文件夹</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="810"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="825"/>
         <source>Choose crest …</source>
         <translation>选择队徽…</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="811"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="826"/>
         <source>Club ID of my club</source>
         <translation>我俱乐部的俱乐部ID</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="813"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="828"/>
         <source>Exports contain no club IDs. Enter your club&apos;s ID or pick its crest in the logo pack (the number in the file name, e.g. 1234_club.png, is the ID). A club logo you chose yourself (Club page) takes precedence.</source>
         <translation>导出文件不含俱乐部 ID。请输入你俱乐部的 ID，或在队徽包中选择其队徽（文件名中的数字即为 ID，例如 1234_club.png）。在“俱乐部”页面手动选择的队徽优先。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="826"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="841"/>
         <source>Choose graphics folder</source>
         <translation>选择 graphics 文件夹</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="834"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="849"/>
         <source>Choose your club&apos;s crest</source>
         <translation>选择俱乐部队徽</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="835"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="850"/>
         <source>Images (*.png *.jpg *.jpeg);;All files (*)</source>
         <translation>图像 (*.png *.jpg *.jpeg);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="842"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="857"/>
         <source>Club ID</source>
         <translation>俱乐部 ID</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="843"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="858"/>
         <source>The file name contains no club ID. Please enter the ID by hand or choose the image as club logo on the Club page.</source>
         <translation>文件名不包含俱乐部ID。请手动输入ID或在俱乐部页面上选择图像作为俱乐部徽标。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="861"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="876"/>
         <source>A rating profile defines how attributes enter the DWRS rating. Each save uses exactly one profile.</source>
         <translation>评分方案定义属性如何计入 DWRS 评分。每个存档只使用一个评分方案。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="866"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="881"/>
         <source>This save&apos;s profile</source>
         <translation>此存档的评分方案</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="874"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="889"/>
         <source>Switching the profile recalculates all ratings of the save in the background. The history shows the switch as a marker; no development is calculated across it. Older ratings stay stored unchanged.</source>
         <translation>切换评分方案会在后台重新计算此存档的所有评分。历史记录会以标记显示这次切换，跨切换不计入成长。旧评分保持不变。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="879"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="894"/>
         <source>Rating profiles</source>
         <translation>评分方案</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="880"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="895"/>
         <source>Edit drafts, save and exchange profiles.</source>
         <translation>编辑草稿、保存和交换评分方案。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="890"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="905"/>
         <source>The built-in profiles could not be loaded.</source>
         <translation>无法加载内置评分方案。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="899"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="914"/>
         <source>Rating profile</source>
         <translation>评分方案</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="929"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="944"/>
         <source>Outfield players</source>
         <translation>外场球员</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="938"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="953"/>
         <source>Goalkeepers</source>
         <translation>门将</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="954"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="969"/>
         <source>Role Multipliers</source>
         <translation>角色乘数</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="960"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="975"/>
         <source>Key attributes</source>
         <translation>关键属性</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="961"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="976"/>
         <source>Preferred attributes</source>
         <translation>首选属性</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="963"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="978"/>
         <source>Playing time weights</source>
         <translation>出场时间权重</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="964"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="979"/>
         <source>Weight per agreed playing time.</source>
         <translation>每种约定出场时间的权重。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="988"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1003"/>
         <source>Recalculation</source>
         <translation>重新计算</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="989"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1004"/>
         <source>Recalculate all ratings</source>
         <translation>重新计算所有评分</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="992"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1007"/>
         <source>Recalculates the ratings of all players in the active save with this save&apos;s profile. Unsaved changes on this page are not taken into account.</source>
         <translation>使用此存档的评分方案重新计算当前存档中所有球员的评分。此页面上未保存的更改不会计入。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1004"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1019"/>
         <source>Classification for talent score, analysis and filters, for this save&apos;s FM version.</source>
         <translation>天赋评分、分析和过滤器的分类，为这个存档的FM 版本。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1010"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1025"/>
         <source>Personality</source>
         <translation>个性</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1016"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1031"/>
         <source>Restore standard</source>
         <translation>恢复标准</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1086"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1101"/>
         <source>Good</source>
         <translation>良好</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1087"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1102"/>
         <source>Neutral</source>
         <translation>中立</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1088"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1103"/>
         <source>Bad</source>
         <translation>糟糕</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1100"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1101"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1115"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1116"/>
         <source>Classification</source>
         <translation>分类</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1108"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1123"/>
         <source>Thresholds for lineup, youth, loans and the gap analysis.</source>
         <translation>阵容、青年、租借和差距分析的门槛。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1113"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1128"/>
         <source>Lineup</source>
         <translation>首发阵容</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1124"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1139"/>
         <source>Natural position bonus</source>
         <translation>自然位置加成</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1125"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1140"/>
         <source>In-possession share (FM27+)</source>
         <translation>持球权重（FM27+）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1126"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1141"/>
         <source>From FM27 every tactic has one line-up in possession and one out of possession. A player&apos;s value is this share of the role in possession plus the rest of the role out of possession. Default 50 %.</source>
         <translation>从 FM27 起，每套战术都有持球和无球两套阵容。球员的综合评分按此比例计入持球角色评分，其余比例计入无球角色评分。默认值为 50 %。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1133"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1148"/>
         <source>DWRS allowance for shorter paths</source>
         <translation>缩短换位距离的 DWRS 容差</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1134"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1149"/>
         <source>Maximum loss for the whole eleven compared with the original assignment. Also applies to the weighted selection score. 0 allows ties only. Within the allowance, manual side preferences come first, then short paths. The selected players stay the same.</source>
         <translation>相较原始分配方案，整套首发阵容允许损失的最高评分，也适用于加权选人评分。设为 0 时只允许评分相同的方案。在容差范围内，先满足手动设置的左右侧偏好，再尽量缩短换位距离。入选球员保持不变。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1142"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1186"/>
         <source>Factor for a foreign position (FM27 and later)</source>
         <translation>非本职位置系数（FM27 起）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1143"/>
-        <source>If a player lacks the position for a place, he can still stand in there so that no place stays empty. His value on that place is multiplied by this factor. 0 turns this off. Goalkeepers stay in goal. Default 0.80.</source>
-        <translation>如果球员不具备某个站位的位置，他仍可在那里临时顶替，以免站位空缺。他在该站位的数值会乘以此系数。设为 0 即关闭。门将始终留在球门。默认 0.80。</translation>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="685"/>
+        <source>Applies when you read an FM27 save (.fm). When on, your squad, very well-known players and well-scouted players are exact; everyone else comes with ranges the analyzer makes itself. When off, all values are exact. Ability and potential are never read.</source>
+        <translation>读取 FM27 存档（.fm）时适用。启用后，你的阵容、知名度很高的球员及已充分考察的球员显示精确属性值；其他球员显示由分析器生成的数值范围。关闭后，所有属性值均为精确值。分析器从不读取当前能力和潜力。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1146"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="690"/>
+        <source>Also read hidden attributes</source>
+        <translation>同时读取隐藏属性</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="691"/>
+        <source>Hidden attributes</source>
+        <translation>隐藏属性</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="696"/>
+        <source>Off by default. The game keeps these values hidden: %1. When on, the next read of an FM27 save (.fm) imports them exactly for every player, and DWRS rating profiles can weight them (weight 0 until you change it). This shows more than the game does. When off, they are deleted from this save&apos;s data.</source>
+        <translation>默认关闭。游戏会隐藏这些数值：%1。启用后，下次读取 FM27 存档（.fm）时会为每名球员导入精确数值，DWRS 评分方案也可以为其设置权重（在你修改之前权重为 0）。这会显示比游戏中更多的信息。关闭后，这些数值会从本存档的数据中删除。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1169"/>
+        <source>Position familiarity: full value from</source>
+        <translation>位置熟练度：从此值起完全计入</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1170"/>
+        <source>Position familiarity: lowest value</source>
+        <translation>位置熟练度：最低值</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1171"/>
+        <source>Factor at the lowest value</source>
+        <translation>最低值时的系数</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1172"/>
+        <source>Curve shape</source>
+        <translation>曲线形状</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1175"/>
+        <source>Preview</source>
+        <translation>预览</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1176"/>
+        <source>An FM27 save holds every player&apos;s familiarity with every position (1–20, the coloured dots in the game). From the full value on, a player counts fully on a place; below it his value there drops along the curve; below the lowest value he does not play there. Curve shape 1 is a straight line, higher values keep the factor close to 1 for longer. Defaults: full from 8, lowest 5, factor 0.70, shape 2.0. Goalkeepers stay in goal.</source>
+        <translation>FM27 存档记录了每名球员对每个位置的熟练度（1–20，即游戏中的彩色圆点）。达到完全计入值后，球员在该站位完全计入；低于此值时，他在该处的数值沿曲线下降；低于最低值时，他不会在该处出场。曲线形状 1 为直线，数值越高，系数越久保持接近 1。默认：从 8 起完全计入，最低值 5，系数 0.70，形状 2.0。门将始终留在球门。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1187"/>
+        <source>For data without familiarity values (exports): if a player lacks the position for a place, he can still stand in there so that no place stays empty. His value on that place is multiplied by this factor. 0 turns this off. Goalkeepers stay in goal. Default 0.80.</source>
+        <translation>适用于没有熟练度数值的数据（导出文件）：如果球员不具备某个站位的位置，他仍可在那里临时顶替，以免站位空缺。他在该站位的数值会乘以此系数。设为 0 即关闭。门将始终留在球门。默认 0.80。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1191"/>
         <source>Max. roles per depth player</source>
         <translation>每名替补球员的最多角色数</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1148"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1193"/>
         <source>Youth and loans</source>
         <translation>青年与租借</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1160"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1205"/>
         <source>Youth: outfield players up to age</source>
         <translation>青年：外场球员年龄上限</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1161"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1206"/>
         <source>Youth: goalkeepers up to age</source>
         <translation>青年：门将年龄上限</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1162"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1207"/>
         <source>Min. talent score for loan</source>
         <translation>外租的最低天赋评分</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1163"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1208"/>
         <source>Minimum age for loan</source>
         <translation>外租的最低年龄</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1164"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1209"/>
         <source>Youth XI loan only above age</source>
         <translation>青年队球员仅在超过此年龄时外租</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1166"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1211"/>
         <source>Gap Analysis</source>
         <translation>差距分析</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1177"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1222"/>
         <source>Displacement threshold</source>
         <translation>替换阈值</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1178"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1223"/>
         <source>Dropoff threshold</source>
         <translation>落差阈值</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1179"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1224"/>
         <source>Wrong side penalty</source>
         <translation>非惯用边惩罚</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1189"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1234"/>
         <source>Which attributes train up to which age and how strongly. Drives the training recommendation.</source>
         <translation>哪些属性训练到哪个年龄以及强度如何。推动训练推荐。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1194"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1239"/>
         <source>Training profile</source>
         <translation>训练方案</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1198"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1243"/>
         <source>A band groups attributes that develop alike. Up to “fully trainable until” training works fully, then its effect drops linearly until “locked from”; “always” means never locked. The weight strengthens or weakens a band in the recommendation. Bands marked “Mentoring only” only appear as a mentoring note. Attributes without a band are not recommended. The profile belongs to this save.</source>
         <translation>区间将成长规律相近的属性归为一组。在“完全可训练至”所设年龄之前，训练效果完整；之后线性下降，直到“锁定起始年龄”。“始终”表示不会锁定。权重用于提高或降低该区间在训练建议中的优先级。标记为“仅指导”的区间只会显示指导提示。不属于任何区间的属性不会被推荐。训练方案属于当前存档。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1212"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1257"/>
         <source>Colors and club header of this save.</source>
         <translation>此存档的颜色与俱乐部标题栏。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1216"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1261"/>
         <source>Colour Scheme</source>
         <translation>配色方案</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1224"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1269"/>
         <source>Night (dark)</source>
         <translation>夜间（深色）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1225"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1270"/>
         <source>Day (light)</source>
         <translation>白天（浅色）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1226"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1271"/>
         <source>Mode</source>
         <translation>模式</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1227"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1272"/>
         <source>Template</source>
         <translation>模板</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1228"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1273"/>
         <source>Save as own template …</source>
         <translation>另存为自定义模板…</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1230"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1275"/>
         <source>Saves the colors below (day and night) as your own template. Own templates are available in every save and are kept across updates.</source>
         <translation>将下面的颜色（白天和夜间）保存为自定义模板。自定义模板可在所有存档中选用，并在更新后保留。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1232"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1277"/>
         <source>Delete template</source>
         <translation>删除模板</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1242"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1287"/>
         <source>A preset sets a calm anthracite base and uses only the club colours as accents (header, buttons, interaction). Colours below can then be freely adjusted — that switches to &apos;Custom&apos;.</source>
         <translation>预设采用沉稳的炭灰色底色，并用俱乐部颜色点缀标题栏、按钮和交互元素。之后可自由调整下方颜色，调整后会切换为“自定义”。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1255"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1300"/>
         <source>Club header</source>
         <translation>俱乐部标题栏</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1258"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1303"/>
         <source>Club colors with crest</source>
         <translation>带队徽的俱乐部颜色</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1259"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1304"/>
         <source>Single color (&quot;Header&quot; color)</source>
         <translation>单色（“标题”颜色）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1260"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1305"/>
         <source>Style</source>
         <translation>风格</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1261"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1306"/>
         <source>Also show the crest as a subtle silhouette</source>
         <translation>同时以淡色剪影显示队徽</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1263"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1308"/>
         <source>The club header uses the &quot;Primary&quot; color as its surface and &quot;Interaction&quot; as a narrow stripe. If the colors are too light or too bright, the Analyzer darkens the surface just enough to keep name and stadium readable.</source>
         <translation>俱乐部标题栏使用“主色”作为底色，“交互色”作为细条纹。如果颜色太浅或太亮，分析器会略微压暗底色，确保名称和球场仍然清晰可读。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1273"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1318"/>
         <source>Colors</source>
         <translation>颜色</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1274"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1319"/>
         <source>Click a color to open the color picker.</source>
         <translation>单击一种颜色以打开颜色选择器。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1276"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1321"/>
         <source>Background</source>
         <translation>背景</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1277"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1322"/>
         <source>Panel / Cards</source>
         <translation>面板/卡片</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1278"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1323"/>
         <source>Sidebar</source>
         <translation>边栏</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1279"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1324"/>
         <source>Header</source>
         <translation>表头</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1280"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1325"/>
         <source>Primary / Buttons</source>
         <translation>主要/按钮</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1281"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1326"/>
         <source>Interaction (tabs, sliders)</source>
         <translation>交互（选项卡、滑块）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1282"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1327"/>
         <source>Text</source>
         <translation>文字</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1288"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2150"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1333"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2204"/>
         <source>Night</source>
         <translation>夜间</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1289"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2150"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1334"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2204"/>
         <source>Day</source>
         <translation>白天</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1306"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1351"/>
         <source>Choose colour</source>
         <translation>选择颜色</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1333"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1378"/>
         <source>How ratings are coloured in tables, on the pitch and on the dashboard.</source>
         <translation>评分在表格、球场和仪表板上是如何着色的。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1337"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1382"/>
         <source>Colour scheme</source>
         <translation>配色方案</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1340"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1385"/>
         <source>Scheme</source>
         <translation>方案</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1341"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1386"/>
         <source>Save as own scheme …</source>
         <translation>另存为自定义方案…</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1342"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1387"/>
         <source>Own colour schemes are available in every save and survive updates.</source>
         <translation>自定义配色方案可在所有存档中选用，并在更新后保留。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1344"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1421"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1389"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1466"/>
         <source>Delete scheme</source>
         <translation>删除方案</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1351"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1396"/>
         <source>&quot;Original&quot; is the rainbow of earlier versions. &quot;Rarity&quot; colours in tiers like items in role-playing games (Poor, Common, Uncommon, Rare, Epic, Legendary). &quot;Colour-blind friendly&quot; stays distinguishable with red-green colour blindness. Changing a colour or border below turns it into &quot;Custom&quot;; &quot;Save as own scheme&quot; keeps it. The Analyzer picks light or dark text automatically so it stays readable on every colour.</source>
         <translation>“原版”采用早期版本的彩虹配色。“稀有度”像角色扮演游戏中的物品一样分级着色（较差、普通、良好、稀有、史诗、传奇）。“色盲友好”让红绿色觉障碍用户也能区分颜色。修改下方颜色或分界值后会切换为“自定义”；使用“另存为自定义方案”可保留设置。分析器会自动选择浅色或深色文字，确保在各种底色上清晰可读。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1358"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1403"/>
         <source>Bands and colours</source>
         <translation>区间和颜色</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1359"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1404"/>
         <source>From which value a colour applies, separately for outfield players and goalkeepers.</source>
         <translation>设置各颜色的起始分值，外场球员和门将分别设置。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1364"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1409"/>
         <source>A soft transition mixes the colours of neighbouring bands within this distance of the border, so that 71.5 and 72.5 no longer look completely different. Bands without fill are never mixed. Goalkeepers have their own borders because their rating uses a different basis.</source>
         <translation>一个柔和的过渡混合了边界距离内相邻区间的颜色，这样71.5和72.5看起来就不再完全不同了。没有填充的区间永远不会混合。守门员有自己的边界，因为他们的评分使用不同的基础。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1387"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1432"/>
         <source>%1 (own)</source>
         <translation>%1（自定义）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1390"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1408"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1435"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1453"/>
         <source>Own colour scheme</source>
         <translation>自定义配色方案</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1390"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1685"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1435"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1730"/>
         <source>Name:</source>
         <translation>名称：</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1409"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1454"/>
         <source>The colour scheme could not be saved: %1</source>
         <translation>无法保存配色方案：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1422"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1467"/>
         <source>Delete the colour scheme &quot;%1&quot;?</source>
         <translation>删除配色方案“%1”？</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1447"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1492"/>
         <source>Custom</source>
         <translation>自定义</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1463"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1508"/>
         <source>Will be read when you save.</source>
         <translation>保存时会读取。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1467"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1512"/>
         <source>Folder not found or without graphics packs (config.xml): %1</source>
         <translation>未找到文件夹或其中没有图形包（config.xml）：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1471"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1516"/>
         <source>Reading graphics packs…</source>
         <translation>正在读取图形包…</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1475"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1520"/>
         <source>%1 portraits and %2 club crests found.</source>
         <translation>找到 %1 个头像和 %2 个俱乐部队徽。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1478"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1523"/>
         <source>No portraits or crests found. Are the packs with their config.xml in this folder?</source>
         <translation>未找到头像或队徽。包含 config.xml 的图形包是否在此文件夹中？</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1491"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1536"/>
         <source>There is no crest for this club ID in the folder.</source>
         <translation>文件夹中没有此俱乐部 ID 的队徽。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1498"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1543"/>
         <source>Choose club logo</source>
         <translation>选择俱乐部标志</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1499"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1551"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1544"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1596"/>
         <source>Images (*.png *.jpg *.jpeg *.bmp);;All files (*)</source>
         <translation>图像 (*.png *.jpg *.jpeg *.bmp);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1506"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1558"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1551"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1603"/>
         <source>The file could not be loaded as an image.</source>
         <translation>该文件无法作为图像加载。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1515"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1560"/>
         <source>The logo could not be saved.
 %1</source>
         <translation>无法保存徽标。
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1527"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1572"/>
         <source>The logo could not be removed.
 %1</source>
         <translation>徽标无法删除。
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1541"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1586"/>
         <source>(no logo)</source>
         <translation>（无标志）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1550"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1595"/>
         <source>Choose national flag</source>
         <translation>选择国旗</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1557"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1565"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1577"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1602"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1610"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1622"/>
         <source>National flag</source>
         <translation>国旗</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1566"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1611"/>
         <source>The flag could not be saved.
 %1</source>
         <translation>无法保存旗帜。
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1578"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1623"/>
         <source>The flag could not be removed.
 %1</source>
         <translation>无法删除旗帜。
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1592"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1637"/>
         <source>(no flag)</source>
         <translation>（无旗帜）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1610"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1665"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1708"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1655"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1710"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1753"/>
         <source>Custom</source>
         <comment>league</comment>
         <translation>自定义</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1613"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1658"/>
         <source>%1 (own)</source>
         <comment>league</comment>
         <translation>%1（自定义）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1641"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1686"/>
         <source>Custom (not saved)</source>
         <translation>自定义（未保存）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1658"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1703"/>
         <source>Save own color template</source>
         <translation>保存自定义颜色模板</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1686"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1731"/>
         <source>League:</source>
         <translation>联赛：</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1687"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1732"/>
         <source>A league files the template with the clubs of that league. &quot;Custom&quot; collects templates without a league. The same name in the same league replaces the template.</source>
         <translation>选择联赛后，模板会归入该联赛的俱乐部分组。“自定义”收纳未指定联赛的模板。同一联赛下使用相同名称会覆盖原模板。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1712"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1735"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1757"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1780"/>
         <source>Color template</source>
         <translation>颜色模板</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1713"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1758"/>
         <source>The template could not be saved.
 
 %1</source>
@@ -8422,17 +8477,17 @@ Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1728"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1773"/>
         <source>Delete color template</source>
         <translation>删除颜色模板</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1729"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1774"/>
         <source>Delete your template &quot;%1&quot;? Saves that use it keep their colors.</source>
         <translation>删除您的模板“%1”？使用它的存档保留其颜色。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1736"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1781"/>
         <source>The template could not be deleted.
 
 %1</source>
@@ -8441,178 +8496,178 @@ Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1773"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1818"/>
         <source>Switch, create or take over saves. These actions apply immediately.</source>
         <translation>切换、创建或接管存档。这些操作立即应用。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1778"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1823"/>
         <source>Active save</source>
         <translation>当前存档</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1780"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1825"/>
         <source>Switch</source>
         <translation>切换</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1789"/>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1812"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1834"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1857"/>
         <source>Database</source>
         <translation>数据库</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1792"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1837"/>
         <source>New save …</source>
         <translation>新的存档…</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1793"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1838"/>
         <source>Import legacy database …</source>
         <translation>导入遗留数据库…</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1807"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1852"/>
         <source>Activate imported database &apos;%1&apos; now?</source>
         <translation>现在激活导入的数据库“%1”？</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1817"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1862"/>
         <source>Startup</source>
         <translation>启动</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1819"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1864"/>
         <source>Always open the last used save at startup</source>
         <translation>始终在启动时打开上次使用的存档</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1825"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1870"/>
         <source>Unticked, the start screen with your saves appears at startup. Ticked, you can still bring it up by holding Shift while the app starts.</source>
         <translation>取消勾选，您的存档的开始屏幕会在启动时出现。勾选后，您仍然可以在应用程序启动时按住Shift将其调出。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1829"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1874"/>
         <source>Updates</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1830"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1875"/>
         <source>Check for new versions at startup</source>
         <translation>启动时检查新版本</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1831"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1876"/>
         <source>Include test versions</source>
         <translation>包括测试版</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1833"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1878"/>
         <source>Test versions come before a release, for trying out new features. They can still contain errors.</source>
         <translation>测试版在正式发布前推出，用于试用新功能，可能仍有错误。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1839"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1884"/>
         <source>Show what&apos;s new after an update</source>
         <translation>更新后显示更新内容</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1840"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1885"/>
         <source>Once, at the first start of a new version, in the language of the app. Works without the update check.</source>
         <translation>在新版本首次启动时以应用语言显示一次。无需开启更新检查。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1847"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1892"/>
         <source>Check now</source>
         <translation>立即检查</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1860"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1905"/>
         <source>The check only asks GitHub for the latest version number and its release notes. No data about you, your saves or your players is sent. A new version is shown as a hint with its changes and a download button that opens the release page; nothing is installed automatically. Without the check the app makes no connection to the internet.</source>
         <translation>检查时仅向 GitHub 查询最新版本号及其更新说明。不会发送任何关于你、你的存档或球员的数据。新版本会以提示形式显示，附带更新内容和一个打开发布页面的下载按钮；不会自动安装任何内容。不开启检查时，本应用不会连接互联网。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1866"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1911"/>
         <source>Data folder</source>
         <translation>数据文件夹</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1871"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1916"/>
         <source>Can be changed in bootstrap.ini.</source>
         <translation>可在 bootstrap.ini 中更改。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1882"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1927"/>
         <source>Version %1 · last checked %2</source>
         <translation>版本 %1 · 上次检查 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1884"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1929"/>
         <source>Version %1</source>
         <translation>版本 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1897"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1942"/>
         <source>Version %1 is available.</source>
         <translation>版本 %1 已发布。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1904"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1949"/>
         <source>You are using the latest version (%1).</source>
         <translation>你使用的是最新版本（%1）。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1908"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1953"/>
         <source>GitHub could not be reached. Please try again later.</source>
         <translation>无法连接 GitHub，请稍后再试。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1914"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1959"/>
         <source>Checking …</source>
         <translation>正在检查…</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1923"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1968"/>
         <source>No profile active.</source>
         <translation>没有启用评分方案。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1923"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1968"/>
         <source>Active: %1</source>
         <translation>启用：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="1948"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="1993"/>
         <source>The save contains players. Please create a new save for a different version.</source>
         <translation>存档包含球员。请为不同的版本创建一个新的存档。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2022"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2068"/>
         <source>Default (no restriction)</source>
         <translation>默认（无限制）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2055"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2101"/>
         <source>Weights for %1 saves.</source>
         <translation>%1存档的权重。</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2137"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2191"/>
         <source>Applies to the save “%1”</source>
         <translation>适用于存档“%1”</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2149"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2203"/>
         <source>%1: text/background contrast only %2:1 (WCAG recommends at least 4.5:1)</source>
         <translation>%1：仅文本/背景对比度%2： 1（网页内容无障碍指南建议至少4.5:1）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2155"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2209"/>
         <source>Text/background contrast OK</source>
         <translation>文字/背景对比度合格</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2356"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2423"/>
         <source>The settings could not be saved. The save keeps its previous state.
 
 %1</source>
@@ -8621,9 +8676,19 @@ Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SettingsPage.cpp" line="2379"/>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2453"/>
         <source>Settings saved.</source>
         <translation>已保存设置。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2468"/>
+        <source>below %1: does not play there</source>
+        <translation>低于 %1：不在此处出场</translation>
+    </message>
+    <message>
+        <location filename="../src/app/pages/SettingsPage.cpp" line="2471"/>
+        <source>from %1: %2</source>
+        <translation>从 %1 起：%2</translation>
     </message>
 </context>
 <context>
@@ -9109,8 +9174,8 @@ Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 
     </message>
     <message>
         <location filename="../src/app/pages/SquadMatrixPage.cpp" line="449"/>
-        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1329"/>
-        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1336"/>
+        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1330"/>
+        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1337"/>
         <source>Export CSV</source>
         <translation>导出CSV</translation>
     </message>
@@ -9274,7 +9339,7 @@ Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 
     </message>
     <message>
         <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1041"/>
-        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1321"/>
+        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1322"/>
         <source>Shortlist</source>
         <translation>候选名单</translation>
     </message>
@@ -9294,12 +9359,12 @@ Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 
         <translation>球探考察的球员（%1）</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1226"/>
+        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1227"/>
         <source>Remove threshold</source>
         <translation>去除阈值</translation>
     </message>
     <message>
-        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1331"/>
+        <location filename="../src/app/pages/SquadMatrixPage.cpp" line="1332"/>
         <source>CSV files (*.csv)</source>
         <translation>CSV文件 (*.csv)</translation>
     </message>
