@@ -23,6 +23,9 @@ struct ImportTable {
     // Save-only metadata. Presence means the save supplied the information,
     // including an empty list; CSV/HTML leave existing save information intact.
     QHash<QString, QStringList> naturalPositionsByUid;
+    // Familiarity with every game position (PositionFamiliarity::pack), same
+    // presence rule as naturalPositionsByUid.
+    QHash<QString, QString> positionRatingsByUid;
     // Club name as written into the rows -> the club's database Unique ID
     // (FM27 save). The game may rename clubs between saves (e.g. after a data
     // update); the import follows the own and the second team by this id.

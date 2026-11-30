@@ -62,10 +62,26 @@ enum class Attr : uint8_t {
     LongThrows,
     PenaltyTaking,
     Punching,
-    Count // = 47
+    // Hidden in the game; read from the FM27 save only when the user opts in
+    // (schema v20). Never trained, never weighted by default.
+    Consistency,
+    ImportantMatches,
+    Pressure,
+    Professionalism,
+    Temperament,
+    InjuryProneness,
+    Dirtiness,
+    Versatility,
+    Count // = 55
 };
 
 inline constexpr int kAttrCount = static_cast<int>(Attr::Count);
+// The visible attributes come first; from here on they are hidden ones.
+inline constexpr int kFirstHiddenAttr = static_cast<int>(Attr::Consistency);
+inline constexpr bool isHiddenAttribute(int attrIndex)
+{
+    return attrIndex >= kFirstHiddenAttr && attrIndex < kAttrCount;
+}
 
 // Full display/DB name for each attribute, indexed by Attr.
 const std::array<QString, kAttrCount> &attrNames();

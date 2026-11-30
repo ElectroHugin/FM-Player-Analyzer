@@ -112,10 +112,9 @@ std::optional<RatingProfile> harvestgreenRatingProfile(const QList<Definitions> 
         measured.insert(name);
         if (record.value("original").isNull() && record.value("reason") == QJsonValue("Not investigated")) continue;
         ++measuredCount;
-        if (attrIndexByName(name) < 0) {
-            if (name != "Pressure" && name != "Consistency" && name != "Important Matches") return fail(QStringLiteral("unknown-measured-attribute"));
-            continue;
-        }
+        if (attrIndexByName(name) < 0) return fail(QStringLiteral("unknown-measured-attribute"));
+        // Hidden attributes are opt-in: their measurements stay out (weight 0).
+        if (isHiddenAttribute(attrIndexByName(name))) continue;
         const auto points = record.value("original").toArray();
         if (points.size() != 4) return fail(QStringLiteral("invalid-measurement"));
         std::array<double, 4> values{};

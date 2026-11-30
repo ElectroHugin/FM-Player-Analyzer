@@ -25,7 +25,7 @@ namespace fm {
 
 namespace {
 
-constexpr int kSchemaVersion = 19;
+constexpr int kSchemaVersion = 20;
 
 QString joinRolesForDb(const QStringList &roles)
 {
@@ -289,6 +289,7 @@ bool Database::initSchema()
     }
     if (ok && version < 18) ok = migrateToV18();
     if (ok && version < 19) ok = migrateToV19();
+    if (ok && version < 20) ok = migrateToV20();
     if (!ok || !exec(QStringLiteral("PRAGMA user_version = %1").arg(kSchemaVersion))) {
         rollbackTransaction();
         return false;
@@ -418,6 +419,7 @@ bool Database::createInitialSchema()
         "  natural_positions TEXT,\n"
         "  save_natural_positions TEXT,\n"
         "  natural_positions_manual INTEGER NOT NULL DEFAULT 0,\n"
+        "  position_ratings TEXT,\n"
         "  last_seen_update INTEGER NOT NULL DEFAULT 0,\n"
         "  transfer_status INTEGER NOT NULL DEFAULT 0,\n"
         "  loan_status INTEGER NOT NULL DEFAULT 0,\n"
@@ -908,6 +910,44 @@ bool Database::migrateV9ToV10()
     return true;
 }
 
+bool Database::clearHiddenAttributes()
+{
+    QStringList assignments;
+    for (int index = kFirstHiddenAttr; index < kAttrCount; ++index) {
+        const QString base = attrColumnName(attrNames()[size_t(index)]);
+        assignments << QStringLiteral("%1_lo = NULL, %1_hi = NULL").arg(base);
+    }
+    return exec(QStringLiteral("UPDATE players SET %1").arg(assignments.join(QStringLiteral(", "))));
+}
+
+bool Database::migrateToV20()
+{
+    // Position familiarity per game position and the opt-in hidden
+    // attributes (both from the FM27 save).
+    QSet<QString> existing;
+    QSqlQuery info(m_db);
+    if (!info.exec(QStringLiteral("PRAGMA table_info(players)"))) {
+        m_error = info.lastError().text();
+        return false;
+    }
+    while (info.next()) existing.insert(info.value(1).toString());
+    info.finish();
+    if (!existing.contains(QStringLiteral("position_ratings"))
+        && !exec(QStringLiteral("ALTER TABLE players ADD COLUMN position_ratings TEXT")))
+        return false;
+    for (int index = 0; index < kAttrCount; ++index) {
+        if (!isHiddenAttribute(index))
+            continue;
+        for (const auto &suffix : {QStringLiteral("_lo"), QStringLiteral("_hi")}) {
+            const auto column = attrColumnName(attrNames()[index]) + suffix;
+            if (!existing.contains(column)
+                && !exec(QStringLiteral("ALTER TABLE players ADD COLUMN %1 INTEGER").arg(column)))
+                return false;
+        }
+    }
+    return true;
+}
+
 bool Database::migrateToV17()
 {
     QSet<QString> existing;
@@ -1010,7 +1050,7 @@ std::vector<Player> Database::loadPlayersImpl(const QList<int> *ids)
     struct Columns {
         int id, uid, name, age, club, nat, nat2, pos, pers, media, apt, wage, tvRaw, tv, avr,
             heightRaw, height, lf, rf, pf, side, prim, natPos, saveNatPos, manualNatPos,
-            lastSeen, ts, ls, newClub;
+            posRatings, lastSeen, ts, ls, newClub;
         std::array<int, kAttrCount> lo, hi;
     };
     std::optional<Columns> columns;
@@ -1042,6 +1082,7 @@ std::vector<Player> Database::loadPlayersImpl(const QList<int> *ids)
         c.natPos = col("natural_positions");
         c.saveNatPos = col("save_natural_positions");
         c.manualNatPos = col("natural_positions_manual");
+        c.posRatings = col("position_ratings");
         c.lastSeen = col("last_seen_update");
         c.ts = col("transfer_status");
         c.ls = col("loan_status");
@@ -1087,6 +1128,7 @@ std::vector<Player> Database::loadPlayersImpl(const QList<int> *ids)
             p.naturalPositions = splitRolesFromDb(query.value(c.natPos).toString());
             p.saveNaturalPositions = splitRolesFromDb(query.value(c.saveNatPos).toString());
             p.naturalPositionsManual = query.value(c.manualNatPos).toBool();
+            p.positionRatings = PositionFamiliarity::unpack(query.value(c.posRatings).toString());
             p.lastSeenUpdate = query.value(c.lastSeen).toInt();
             p.transferStatus = query.value(c.ts).toInt() != 0;
             p.loanStatus = query.value(c.ls).toInt() != 0;
@@ -1126,7 +1168,8 @@ bool Database::upsertPlayers(std::vector<Player> &players, RoleWrite roles)
         QStringLiteral("left_foot"), QStringLiteral("right_foot"), QStringLiteral("preferred_foot"),
         QStringLiteral("preferred_side"), QStringLiteral("primary_role"),
         QStringLiteral("natural_positions"), QStringLiteral("save_natural_positions"),
-        QStringLiteral("natural_positions_manual"), QStringLiteral("last_seen_update"),
+        QStringLiteral("natural_positions_manual"), QStringLiteral("position_ratings"),
+        QStringLiteral("last_seen_update"),
         QStringLiteral("transfer_status"), QStringLiteral("loan_status"),
         QStringLiteral("new_club"),
     };
@@ -1193,6 +1236,7 @@ bool Database::upsertPlayers(std::vector<Player> &players, RoleWrite roles)
         query.bindValue(i++, joinRolesForDb(p.naturalPositions));
         query.bindValue(i++, joinRolesForDb(p.saveNaturalPositions));
         query.bindValue(i++, p.naturalPositionsManual ? 1 : 0);
+        query.bindValue(i++, PositionFamiliarity::pack(p.positionRatings));
         query.bindValue(i++, p.lastSeenUpdate);
         query.bindValue(i++, p.transferStatus ? 1 : 0);
         query.bindValue(i++, p.loanStatus ? 1 : 0);
@@ -1292,11 +1336,12 @@ bool Database::mergePlayerInto(int badPlayerId, int goodPlayerId)
     good.mergeNaturalPositionsFrom(players[players[0].id == badPlayerId ? 0 : 1]);
     QSqlQuery positionQuery(m_db);
     positionQuery.prepare(QStringLiteral("UPDATE players SET natural_positions = ?, "
-                                        "save_natural_positions = ?, natural_positions_manual = ? "
-                                        "WHERE id = ?"));
+                                        "save_natural_positions = ?, natural_positions_manual = ?, "
+                                        "position_ratings = ? WHERE id = ?"));
     positionQuery.addBindValue(joinRolesForDb(good.naturalPositions));
     positionQuery.addBindValue(joinRolesForDb(good.saveNaturalPositions));
     positionQuery.addBindValue(good.naturalPositionsManual ? 1 : 0);
+    positionQuery.addBindValue(PositionFamiliarity::pack(good.positionRatings));
     positionQuery.addBindValue(goodPlayerId);
     if (!positionQuery.exec()) {
         m_error = positionQuery.lastError().text();

@@ -218,9 +218,16 @@ CurveScore RatingSnapshot::evaluatePlan(const Player &player, const RolePlan &pl
     CurveScore result;
     if (plan.denominator == 0) return result;
     double known = 0;
+    // A missing hidden attribute (not opted in, or not in the data) is left
+    // out entirely: it neither lowers the rating nor the coverage.
+    double required = plan.denominator;
     for (const auto &attribute : plan.attributes) {
         const int low = player.attrLo[attribute.index];
         const int high = player.attrHi[attribute.index];
+        if (low == 0 && high == 0 && isHiddenAttribute(attribute.index)) {
+            required -= attribute.weight;
+            continue;
+        }
         if (low == 0 && high == 0 && !plan.classic) continue; // missing: left out of both sides
         if ((low < 1 && !(plan.classic && low == 0 && high == 0)) || high > 20 || low > high) {
             result.status = CurveScore::Status::InvalidInput;
@@ -245,8 +252,8 @@ CurveScore RatingSnapshot::evaluatePlan(const Player &player, const RolePlan &pl
         result.status = CurveScore::Status::InvalidInput;
         return result;
     }
-    result.coverage = plan.classic ? 1.0 : std::clamp(known / plan.denominator, 0.0, 1.0);
-    if (!plan.classic && (known <= 0 || known < kMinimumCoverage * plan.denominator - 1e-9)) {
+    result.coverage = plan.classic ? 1.0 : required > 0 ? std::clamp(known / required, 0.0, 1.0) : 0.0;
+    if (!plan.classic && (known <= 0 || known < kMinimumCoverage * required - 1e-9)) {
         result.absolute = 0;
         result.status = CurveScore::Status::MissingAttribute;
         return result;
@@ -292,12 +299,17 @@ QHash<int, double> RatingSnapshot::trainingGains(const Player &player, const QSt
     if (found == m_roles.constEnd()) return result;
     const auto score = evaluatePlan(player, *found);
     if (!score.normalized) return result;
-    const double known = found->classic ? found->denominator : found->denominator * score.coverage;
+    double known = found->denominator;
+    if (!found->classic) {
+        known = 0;
+        for (const auto &attribute : found->attributes)
+            if (player.attrLo[attribute.index] != 0) known += attribute.weight;
+    }
     if (known <= 0) return result;
     for (const auto &attribute : found->attributes) {
         const int low = player.attrLo[attribute.index];
         const int high = player.attrHi[attribute.index];
-        if (low == 0) continue;
+        if (low == 0 || isHiddenAttribute(attribute.index)) continue; // hidden ones are not trained
         double gain = 0;
         if (found->classic) {
             const auto at = [&](double x) {
@@ -320,7 +332,8 @@ QList<int> RatingSnapshot::missingAttributes(const Player &player, const QString
     const auto found = m_roles.constFind(role);
     if (found == m_roles.constEnd() || found->classic) return result;
     for (const auto &attribute : found->attributes)
-        if (player.attrLo[attribute.index] == 0 && player.attrHi[attribute.index] == 0)
+        if (player.attrLo[attribute.index] == 0 && player.attrHi[attribute.index] == 0
+            && !isHiddenAttribute(attribute.index))
             result.append(attribute.index);
     return result;
 }

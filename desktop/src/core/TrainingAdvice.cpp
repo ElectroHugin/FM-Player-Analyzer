@@ -178,9 +178,9 @@ bool TrainingProfile::fromJson(const QJsonObject &json, TrainingProfile *out, QS
     const QJsonValue bandsValue = json.value(QStringLiteral("bands"));
     if (!bandsValue.isArray() || bandsValue.toArray().isEmpty())
         return fail(QStringLiteral("no bands"));
-    QSet<QString> known;
-    for (const QString &name : attrNames())
-        known.insert(name);
+    QSet<QString> known; // hidden attributes cannot be trained
+    for (int index = 0; index < kFirstHiddenAttr; ++index)
+        known.insert(attrNames()[size_t(index)]);
     QSet<QString> used;
     TrainingProfile profile;
     for (const QJsonValue &value : bandsValue.toArray()) {
@@ -215,7 +215,8 @@ TrainingProfile standardProfile(const AgeWindows &windows)
     TrainingBand mental{QStringLiteral("Mental"), kLifelongAge, kLifelongAge};
     TrainingBand character{QStringLiteral("Character"), kLifelongAge, kLifelongAge};
     character.mentoringOnly = true;
-    for (const QString &name : attrNames()) {
+    for (int index = 0; index < kFirstHiddenAttr; ++index) { // hidden ones are not trained
+        const QString &name = attrNames()[size_t(index)];
         switch (groupOf(name)) {
         case Group::Explosive: explosive.attributes << name; break;
         case Group::Strength: strength.attributes << name; break;

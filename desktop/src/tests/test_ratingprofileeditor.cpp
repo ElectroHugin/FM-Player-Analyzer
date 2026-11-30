@@ -1,4 +1,5 @@
 #include <QtTest>
+#include "core/Attributes.h"
 #include <QTemporaryDir>
 #include <QPushButton>
 #include <QListWidget>
@@ -38,7 +39,7 @@ private slots:
         QVERIFY(library.save(path).isEmpty());
         RatingProfileEditor editor(path, "fm27");
         auto *attributes = editor.findChild<QListWidget *>(QStringLiteral("ratingAttributes"));
-        QVERIFY(attributes); QCOMPARE(attributes->count(), 47);
+        QVERIFY(attributes); QCOMPARE(attributes->count(), kAttrCount);
         for (int i = 0; i < attributes->count(); ++i)
             if (attributes->item(i)->data(Qt::UserRole).toString() == QStringLiteral("Pace")) attributes->setCurrentRow(i);
         auto *curve = editor.findChild<RatingCurveEditor *>(); QVERIFY(curve);
@@ -66,7 +67,7 @@ private slots:
         QVERIFY(library.save(path).isEmpty());
         RatingProfileEditor editor(path, "fm27");
         auto *attributes = editor.findChild<QListWidget *>(QStringLiteral("ratingAttributes"));
-        QVERIFY(attributes); QCOMPARE(attributes->count(), 47);
+        QVERIFY(attributes); QCOMPARE(attributes->count(), kAttrCount);
         for (int i = 0; i < attributes->count(); ++i)
             if (attributes->item(i)->data(Qt::UserRole).toString() == QStringLiteral("Pace")) attributes->setCurrentRow(i);
         clickAction(editor, 2); QVERIFY(editor.hasDraftChanges());
@@ -99,7 +100,7 @@ private slots:
         RatingProfileLibrary library; QVERIFY(library.insert(profile()).isEmpty()); QVERIFY(library.save(path).isEmpty());
         RatingProfileEditor editor(path, "fm27");
         auto *attributes = editor.findChild<QListWidget *>(QStringLiteral("ratingAttributes"));
-        QVERIFY(attributes); QCOMPARE(attributes->count(), 47);
+        QVERIFY(attributes); QCOMPARE(attributes->count(), kAttrCount);
         for (int i = 0; i < attributes->count(); ++i)
             if (attributes->item(i)->data(Qt::UserRole).toString() == QStringLiteral("Pace")) attributes->setCurrentRow(i); AppConfig config(directory.filePath("settings.ini")); ThemeManager theme(config);
         theme.setMode(mode); theme.apply();

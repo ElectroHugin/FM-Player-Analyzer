@@ -85,9 +85,11 @@ private slots:
             QCOMPARE(a.mentoring.size(), b.mentoring.size());
             QVERIFY(a.valid && !a.focus.empty());
         }
-        // Every attribute sits in exactly one band.
-        for (const QString &attr : attrNames())
-            QVERIFY2(standard.bandOf(attr) >= 0, qPrintable(attr));
+        // Every trainable attribute sits in exactly one band; hidden ones in none.
+        for (int index = 0; index < kAttrCount; ++index) {
+            const QString &attr = attrNames()[size_t(index)];
+            QVERIFY2((standard.bandOf(attr) >= 0) != isHiddenAttribute(index), qPrintable(attr));
+        }
     }
 
     void profileJsonRoundTripAndValidation()

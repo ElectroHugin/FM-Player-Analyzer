@@ -411,6 +411,48 @@ private slots:
         QVERIFY(qAbs(r.valueOfUid.value(QStringLiteral("olise")) - (0.5 * 90 + 0.5 * 80 * 0.8)) < 1e-9);
     }
 
+    void familiarityValuesScaleAStandIn()
+    {
+        // With the save's familiarity values the curve sets the factor
+        // (defaults: full from 8, 0.70 at 5, shape 2): M (R) 7 gives 0.967,
+        // and below 5 the slot is closed.
+        Definitions defs;
+        defs.setRoot(root(slotMap({{"AMR", "IF"}, {"DR", "FB"}}),
+                          slotMap({{"DR", "PFB"}, {"MR", "WM"}})));
+        const auto withFamiliarity = [](Player p, int mr) {
+            p.positionRatings.fill(1);
+            p.positionRatings[size_t(PositionFamiliarity::indexOf(QStringLiteral("AM (R)")))] = 20;
+            p.positionRatings[size_t(PositionFamiliarity::indexOf(QStringLiteral("M (R)")))] = uint8_t(mr);
+            return p;
+        };
+        RoleRatings ratings;
+        ratings[QStringLiteral("IF")] = {{QStringLiteral("olise"), 90}};
+        ratings[QStringLiteral("WM")] = {{QStringLiteral("olise"), 80}};
+        ratings[QStringLiteral("PFB")] = {{QStringLiteral("boey"), 72}};
+        ratings[QStringLiteral("FB")] = {{QStringLiteral("boey"), 70}};
+        const Player boey = makePlayer(QStringLiteral("boey"), QStringLiteral("D (R)"));
+
+        const PositionFamiliarity::Curve curve;
+        QVERIFY(qAbs(curve.factor(7) - (0.7 + 0.3 * (1.0 - 1.0 / 9.0))) < 1e-9);
+        auto r = solve(defs, {withFamiliarity(makePlayer(QStringLiteral("olise"), QStringLiteral("AM (R)")), 7), boey},
+                       ratings, 0.5);
+        QCOMPARE(r.slotsOfUid.value(QStringLiteral("olise")),
+                 qMakePair(QStringLiteral("AMR"), QStringLiteral("MR")));
+        QVERIFY(r.startingOop.value(QStringLiteral("MR")).offPosition);
+        QVERIFY(qAbs(r.startingOop.value(QStringLiteral("MR")).positionFactor - curve.factor(7)) < 1e-9);
+        QVERIFY(qAbs(r.valueOfUid.value(QStringLiteral("olise")) - (0.5 * 90 + 0.5 * 80 * curve.factor(7))) < 1e-9);
+
+        // From the full value on there is no reduction, stand-in or not.
+        r = solve(defs, {withFamiliarity(makePlayer(QStringLiteral("olise"), QStringLiteral("AM (R)")), 8), boey},
+                  ratings, 0.5);
+        QVERIFY(qAbs(r.valueOfUid.value(QStringLiteral("olise")) - 85.0) < 1e-9);
+
+        // Below the lowest value he cannot play MR, so he has no slot out of possession.
+        r = solve(defs, {withFamiliarity(makePlayer(QStringLiteral("olise"), QStringLiteral("AM (R)")), 4), boey},
+                  ratings, 0.5);
+        QVERIFY(!r.slotsOfUid.contains(QStringLiteral("olise")));
+    }
+
     void goalkeepersNeverStandIn()
     {
         Definitions defs;

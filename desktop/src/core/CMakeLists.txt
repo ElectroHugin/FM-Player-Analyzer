@@ -38,6 +38,8 @@ add_library(fmcore STATIC
     Fm27SaveImport.cpp
     Fm27SaveFamily.h
     Fm27SaveFamily.cpp
+    PositionFamiliarity.h
+    PositionFamiliarity.cpp
     Freshness.h
     Freshness.cpp
     GapAnalysis.h

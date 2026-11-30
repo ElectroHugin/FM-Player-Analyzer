@@ -1210,7 +1210,8 @@ void SquadMatrixPage::addAttributeRow(int attrIndex, int minimum)
     AttributeRow row;
     row.widget = rowWidget;
     row.attribute = new QComboBox(rowWidget);
-    QList<int> order(kAttrCount);
+    // Hidden attributes only while this save reads them (opt-in).
+    QList<int> order(m_context.config().hiddenAttributes() ? kAttrCount : kFirstHiddenAttr);
     std::iota(order.begin(), order.end(), 0);
     std::sort(order.begin(), order.end(), [](int a, int b) {
         return GameTerms::attribute(attrNames()[a]).localeAwareCompare(GameTerms::attribute(attrNames()[b])) < 0;

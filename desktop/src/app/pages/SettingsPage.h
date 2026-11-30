@@ -96,6 +96,12 @@ private:
     QSpinBox *m_ipShareSpin = nullptr; // FM26+: share of the in-possession role
     QDoubleSpinBox *m_bridgeToleranceSpin = nullptr;
     QDoubleSpinBox *m_offPositionSpin = nullptr;
+    QSpinBox *m_familiarityFullSpin = nullptr;
+    QSpinBox *m_familiarityLowestSpin = nullptr;
+    QDoubleSpinBox *m_familiarityFactorSpin = nullptr;
+    QDoubleSpinBox *m_familiarityShapeSpin = nullptr;
+    QLabel *m_familiarityPreview = nullptr;
+    void updateFamiliarityPreview();
     QSpinBox *m_maxDepthRolesSpin = nullptr;
     QSpinBox *m_minLoanTalentSpin = nullptr;
     QSpinBox *m_minLoanAgeSpin = nullptr;
@@ -148,6 +154,7 @@ private:
     void checkForUpdatesNow();
     void showLastUpdateCheck();
     QCheckBox *m_attributeMaskingCheck = nullptr; // per save: FM27 save-game import
+    QCheckBox *m_hiddenAttributesCheck = nullptr; // per save: opt-in, off by default
     QCheckBox *m_historyAllCheck = nullptr; // per save: snapshots of every player
     QDateEdit *m_seasonStartEdit = nullptr; // per save: first day of a season (day + month)
     QCheckBox *m_liveSaveCheck = nullptr;          // per save: follow an FM27 save

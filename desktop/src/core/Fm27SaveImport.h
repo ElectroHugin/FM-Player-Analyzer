@@ -21,12 +21,17 @@
 // too few: nobody with a club is left out.
 // Only the career's side of the game is read: a men's career leaves out
 // women's clubs and the other way round (the user's scouting tells which).
-// Hidden values (ability, potential, consistency,
-// injury proneness, important matches, dirtiness, versatility) are never put
-// into the table, whatever the setting.
+// Ability and potential are never put into the table. The other hidden values
+// (consistency, important matches, pressure, professionalism, temperament,
+// injury proneness, dirtiness, versatility) only when the user opts in
+// (Options::hiddenAttributes, off by default): then exactly, for every
+// imported player.
 //
 // With masking off the user plays with real data, like the game's own option:
-// every player with a club, exact values; hidden values stay out.
+// every player with a club, exact values; hidden values only on opt-in.
+//
+// Every row also carries the player's familiarity with each position
+// (ImportTable::positionRatingsByUid), which the game shows as well.
 
 #include "ImportTable.h"
 
@@ -52,6 +57,7 @@ inline constexpr int kPartialKnowledge = 56;
 
 struct Options {
     bool attributeMasking = true;
+    bool hiddenAttributes = false; // opt-in, see above
 };
 
 // How the user knows a player (the reason he is imported, or not).
@@ -71,6 +77,10 @@ void buildTable(const fm27save::SaveData &save, const Options &options, ImportTa
 // import; read on the worker thread).
 void setAttributeMasking(bool enabled);
 bool attributeMasking();
+// The app-wide opt-in for hidden attributes (set like the masking switch). Off:
+// no import of any kind keeps hidden values.
+void setHiddenAttributes(bool enabled);
+bool hiddenAttributes();
 
 // --- Exposed for tests ---------------------------------------------------------
 

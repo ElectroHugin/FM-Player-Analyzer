@@ -15,7 +15,9 @@
 - A new version shows as a hint with its changes and a download button that opens the release page. Nothing is installed automatically; a version can be skipped.
 - Settings → Saves → Updates: switch the check on or off, include test versions, or check now.
 - After an update the app shows what's new once, in the interface language. "Don't show again" switches this off (also under Settings → Saves → Updates); Help → What's new shows it at any time. The update hint shows the changes of the new version in the interface language too.
-- FM27 Best XI: a player can stand in on a slot outside his positions in one of the two line-ups, so slots no longer stay empty just because nobody has both positions. His value there is lowered (factor 0.80, Settings → Squad and analysis); the role is shown hatched.
+- FM27 Best XI: a player can stand in on a slot outside his positions in one of the two line-ups, so slots no longer stay empty just because nobody has both positions. The role is shown hatched when his value there is lowered.
+- FM27 Best XI uses every player's familiarity with every position from the save (1–20, the coloured dots in the game). From 8 on he counts fully on a place, as FM27 match engine tests show no penalty from there; from 7 down to 5 his value drops a little, below 5 he does not play there. Adjustable under Settings → Squad and analysis. Exports without these values keep the factor 0.80.
+- Hidden attributes (Consistency, Important Matches, Pressure, Professionalism, Temperament, Injury Proneness, Dirtiness, Versatility) can be read from an FM27 save on request: Settings → Import, off by default. DWRS rating profiles can then weight them; their weight stays 0 until you change it. Players without these values are rated as before.
 - Players are also rated for roles they have not been assigned when the line-up needs them.
 - Combined view: a place that is free with and without the ball shows as one box, and free places no longer draw connecting lines.
 

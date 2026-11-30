@@ -194,7 +194,7 @@ void TrainingProfileEditor::fillAttributes(const TrainingProfile &profile)
 {
     m_attributes->setRowCount(0);
     QList<int> order;
-    for (int i = 0; i < int(attrNames().size()); ++i)
+    for (int i = 0; i < kFirstHiddenAttr; ++i) // hidden attributes cannot be trained
         order << i;
     std::sort(order.begin(), order.end(), [](int a, int b) {
         return RatingProfileEditor::attributeLabel(a).localeAwareCompare(

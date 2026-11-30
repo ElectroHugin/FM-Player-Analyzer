@@ -46,10 +46,19 @@ attribute.Technique;attribute;Technique;Technik;Technique;Tecnica;技术;Тех�
 attribute.Throwing;attribute;Throwing;Abwurf;Relances à la main;Rimesse;手抛球;Ввод мяча;Saques de mano;export;group: Goalkeeping
 attribute.Vision;attribute;Vision;Übersicht;Vision du jeu;Visione di gioco;视野;Видение поля;Visión;export;group: Mental
 attribute.Work Rate;attribute;Work Rate;Einsatzfreude;Volume de jeu;Impegno;工作投入;Работоспособность;Sacrificio;export;group: Mental
+attribute.Consistency;attribute;Consistency;Konstanz;Régularité;Continuità;稳定;Стабильность;Consistencia;game file;group: Hidden
+attribute.Dirtiness;attribute;Dirtiness;Unsportlichkeit;Violence;Fallosità;肮脏动作;Грязная игра;Juego sucio;game file;group: Hidden
+attribute.Important Matches;attribute;Important Matches;Wichtige Spiele;Matchs Importants;Partite importanti;大赛发挥;Ключевые матчи;Partidos importantes;game file;group: Hidden
+attribute.Injury Proneness;attribute;Injury Proneness;Verletzungsanfälligkeit;Tendance à se blesser;Propensione agli infortuni;受伤倾向;Склонность к травмам;Tendencia a lesionarse;game file;group: Hidden
+attribute.Pressure;attribute;Pressure;Druck;Pression;Pressione;抗压能力;Давление;Presión;game file;group: Hidden
+attribute.Professionalism;attribute;Professionalism;Professionalität;Professionnalisme;Professionalità;职业精神;Профессионализм;Profesionalidad;game file;group: Hidden
+attribute.Temperament;attribute;Temperament;Temperament;Tempérament;Temperamento;情绪控制;Темперамент;Temperamento;game file;group: Hidden
+attribute.Versatility;attribute;Versatility;Vielseitigkeit;Polyvalence;Versatilità;多面性;Универсальность;Polivalencia;game file;group: Hidden
 attribute_group.Goalkeeping;attribute_group;Goalkeeping;Torhüter;Gardien;Portiere;守门;Вратарские;Portería;term list;
 attribute_group.Mental;attribute_group;Mental;Mentales;Mental;Psicologia;精神;Психологические;Mental;term list;
 attribute_group.Physical;attribute_group;Physical;Athletik;Physique;Fisico;身体;Физические;Físico;term list;
 attribute_group.Technical;attribute_group;Technical;Technik;Technique;Tecnica;技术;Технические;Técnica;term list;
+attribute_group.Hidden Attributes;attribute_group;Hidden Attributes;Verborgene Attribute;Attributs cachés;Attributi nascosti;隐藏属性;Скрытые характеристики;Atributos ocultos;game file;
 column.2nd Nat;column;2nd Nat;2. Nation;2ème nat;2a naz;第二国籍/地区籍;2-е Гржд;2ª Nac;export;
 column.Ability;column;Ability;Fähigkeit;Niveau;Abilità;能力;Способности;Calidad;export;
 column.Age;column;Age;Alter;Âge;Età;年龄;Возраст;Edad;export;

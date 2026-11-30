@@ -34,9 +34,13 @@ struct XiCell {
     QString name = QStringLiteral("-");
     double rating = 0.0; // whole percent (legacy truncates to int for display)
     QString apt;
-    // FM27 two-phase line-ups: the player lacks the position of this slot
-    // and plays it as a stand-in (rated with the off-position factor).
+    // FM27 two-phase line-ups: the player plays this slot as a stand-in at a
+    // lower value (familiarity below the curve's full value, or without
+    // familiarity values a position he does not have).
     bool offPosition = false;
+    // Factor on his value here: familiarity curve (save data) or the
+    // off-position factor (exports); 1 = full.
+    double positionFactor = 1.0;
     bool isFilled() const { return !playerUid.isEmpty(); }
 };
 
@@ -170,9 +174,12 @@ public:
     // slot so that — strictly in this order — the most players are placed and
     // the summed value is maximal; value = ipShare * score(ip role) +
     // (1 - ipShare) * score(oop role), score = DWRS x playing-time weight x
-    // natural-position bonus. A slot without the player's position is
-    // allowed as a stand-in: the score is multiplied by the off-position
-    // factor (AppConfig::offPositionFactor) and the rating comes from the
+    // natural-position bonus x position factor. The position factor comes
+    // from the player's familiarity with the slot's positions
+    // (AppConfig::familiarityCurve) when the save supplied it; below the
+    // curve's lowest value the slot is closed. Without familiarity values a
+    // slot outside the player's positions is a stand-in with the off-position
+    // factor (AppConfig::offPositionFactor). The rating comes from the
     // rating snapshot when the role is not assigned. Goalkeeper slots stay
     // strict both ways. Exact (minimum-cost flow). The B-team is then chosen the same way from
     // the remaining players. For each selected team, refine its assignment
@@ -256,6 +263,7 @@ private:
     int m_goalkeeperCap = 25;
     double m_naturalPosMultiplier = 1.0;
     double m_offPositionFactor = 0.0;
+    PositionFamiliarity::Curve m_familiarity;
     QHash<QString, double> m_aptWeights; // display name -> weight
     std::shared_ptr<const RatingSnapshot> m_ratingSnapshot;
 };

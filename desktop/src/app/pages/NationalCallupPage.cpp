@@ -1,4 +1,5 @@
 #include "NationalCallupPage.h"
+#include "core/Fm27SaveImport.h"
 #include "core/DwrsDisplay.h"
 
 #include "../AppContext.h"
@@ -332,6 +333,8 @@ void NationalCallupPage::uploadSquad()
     if (path.isEmpty())
         return;
 
+    Fm27SaveImport::setAttributeMasking(m_context.config().attributeMasking());
+    Fm27SaveImport::setHiddenAttributes(m_context.config().hiddenAttributes());
     ImportTable table;
     ImportError error;
     if (!readImportTable(path, m_context.fmVersionId(), &table, &error, {},

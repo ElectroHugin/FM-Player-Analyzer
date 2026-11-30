@@ -961,17 +961,26 @@ void BestXiPage::rebuild()
                 .arg(QLocale().toString(std::abs(squad.bTeamBridgeLoss) < 1e-9 ? 0.0 : -squad.bTeamBridgeLoss, 'f', 3))
                 .arg(QLocale().toString(m_context.config().bridgeTolerance(), 'f', 2)));
         bool standIn = false;
+        bool familiarity = false; // a stand-in's factor comes from his familiarity values
+        const double offFactor = m_context.config().offPositionFactor();
         for (const auto *team : {&squad.startingIp, &squad.startingOop, &squad.bTeamIp,
                                  &squad.bTeamOop}) {
-            for (const XiCell &cell : *team)
-                standIn |= cell.isFilled() && cell.offPosition;
+            for (const XiCell &cell : *team) {
+                if (!cell.isFilled() || !cell.offPosition)
+                    continue;
+                standIn = true;
+                familiarity |= std::abs(cell.positionFactor - offFactor) > 1e-9;
+            }
         }
         if (standIn)
             m_phaseNote->setText(
                 m_phaseNote->text() + QLatin1Char('\n')
-                + tr("Hatched role: the player does not have this position and stands in there "
-                     "(value × %1, Settings → Squad and analysis).")
-                      .arg(QLocale().toString(m_context.config().offPositionFactor(), 'f', 2)));
+                + (familiarity
+                       ? tr("Hatched role: the player is not fully familiar with this position, "
+                            "so his value there is lowered (Settings → Squad and analysis).")
+                       : tr("Hatched role: the player does not have this position and stands in there "
+                            "(value × %1, Settings → Squad and analysis).")
+                             .arg(QLocale().toString(offFactor, 'f', 2))));
     } else {
         m_singleXiPitch->setTeam(first.startingXi, positions, layout, roleNames);
         m_singleBPitch->setTeam(first.bTeam, positions, layout, roleNames);

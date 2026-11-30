@@ -1,5 +1,7 @@
 #pragma once
 
+#include "PositionFamiliarity.h"
+
 #include <QDateTime>
 #include <QHash>
 #include <QReadWriteLock>
@@ -162,7 +164,8 @@ public:
     double bridgeTolerance() const;
     bool setBridgeTolerance(double value);
     // FM27: multiplier for a player on a slot outside his positions
-    // (stand-in in one line-up), 0 = never, default 0.8.
+    // (stand-in in one line-up) when his familiarity values are unknown
+    // (exports), 0 = never, default 0.8.
     double offPositionFactor() const;
     bool setOffPositionFactor(double value);
 
@@ -211,6 +214,17 @@ public:
     // player; hidden values (ability, consistency, ...) are never imported.
     bool attributeMasking() const;
     bool setAttributeMasking(bool enabled);
+
+    // [Import] hidden_attributes — FM27 save games: also read the hidden
+    // attributes (consistency, important matches, pressure, ...). Strictly
+    // opt-in per save: off by default.
+    bool hiddenAttributes() const;
+    bool setHiddenAttributes(bool enabled);
+
+    // [Phases] familiarity_* — how a player's familiarity with a position
+    // (1-20, FM27 save) scales his value there, see PositionFamiliarity.
+    PositionFamiliarity::Curve familiarityCurve() const;
+    bool setFamiliarityCurve(const PositionFamiliarity::Curve &curve);
 
     // [Import] live_save_* — follow an FM27 save while the app is open: the
     // newest file of the chosen career (autosaves and "(v02)" versions too) is

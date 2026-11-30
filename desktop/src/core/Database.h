@@ -159,6 +159,9 @@ public:
     QString setting(const QString &key, const QString &defaultValue = QString());
     bool setSetting(const QString &key, const QString &value);
     bool removeSetting(const QString &key);
+    // Forgets every player's hidden attributes (the user switched reading
+    // them off).
+    bool clearHiddenAttributes();
 
     // --- National squad / shortlist (sets of player ids) ---
     QList<int> nationalSquadIds();
@@ -212,6 +215,7 @@ private:
     bool migrateToV17();                  // remaining visible attribute ranges
     bool migrateToV18();                  // rating provenance (dwrs_provenance, basis_key)
     bool migrateToV19();                  // rating inputs once per player and batch
+    bool migrateToV20();                  // position familiarity, opt-in hidden attributes
     void compactIfMostlyFree();           // VACUUM when over half the file is free pages
     bool m_vacuumAfterMigration = false;
     bool migrateToV16();                  // imported natural positions + manual override

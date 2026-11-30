@@ -5,6 +5,7 @@
 #include "Attributes.h"
 #include "Constants.h"
 #include "Database.h"
+#include "Fm27SaveImport.h"
 #include "Freshness.h"
 #include "LegacyMigrator.h"
 #include "Registration.h"
@@ -248,6 +249,7 @@ bool HtmlImporter::extractTable(const QString &html, ImportTable *out, ImportErr
     out->headers.clear();
     out->rows.clear();
     out->naturalPositionsByUid.clear();
+    out->positionRatingsByUid.clear();
     out->malformedRows = 0;
 
     qsizetype pos = tableStart;
@@ -379,6 +381,16 @@ void HtmlImporter::applyColumn(Player &player, const QString &fullColumnName, co
 // clubs, "Bayern München" became "FC Bayern"). Own club, second team and the
 // remembered club ids are stored by name, so follow them by the club's game
 // id: rename where the id now carries another name, learn missing ids.
+// Hidden attributes stay only while the user has opted in (save profile
+// setting, see Fm27SaveImport::hiddenAttributes): off, every import clears them.
+static void keepHiddenOnlyOnOptIn(Player &player)
+{
+    if (Fm27SaveImport::hiddenAttributes())
+        return;
+    for (int index = kFirstHiddenAttr; index < kAttrCount; ++index)
+        player.attrLo[size_t(index)] = player.attrHi[size_t(index)] = 0;
+}
+
 static bool followClubRenames(Database &db, const QHash<QString, quint32> &clubIdByName)
 {
     if (clubIdByName.isEmpty())
@@ -778,10 +790,13 @@ ImportResult HtmlImporter::importTable(const ImportTable &table, Database &db,
         const QString sourceUid = cells.at(uidCol).trimmed();
         if (table.naturalPositionsByUid.contains(sourceUid))
             player.saveNaturalPositions = table.naturalPositionsByUid.value(sourceUid);
+        if (table.positionRatingsByUid.contains(sourceUid))
+            player.positionRatings = PositionFamiliarity::unpack(table.positionRatingsByUid.value(sourceUid));
         player.lastSeenUpdate = newCounter; // present in this upload → fresh
         const int ageBefore = player.age;
         for (const auto &[column, fullName] : columnTargets)
             applyColumn(player, fullName, cells.at(column).trimmed());
+        keepHiddenOnlyOnOptIn(player);
         if (player.name.isEmpty())
             player.name = cells.at(nameCol).trimmed();
         if (player.id > 0) {
@@ -962,6 +977,9 @@ QString HtmlImporter::forceUpdateSinglePlayer(const ImportTable &table, Database
     }
     if (table.naturalPositionsByUid.contains(sourceUid))
         player.saveNaturalPositions = table.naturalPositionsByUid.value(sourceUid);
+    if (table.positionRatingsByUid.contains(sourceUid))
+        player.positionRatings = PositionFamiliarity::unpack(table.positionRatingsByUid.value(sourceUid));
+    keepHiddenOnlyOnOptIn(player);
     player.uid = targetUid; // everything is keyed to the confirmed target
     // Targeted refresh: mark the player fresh as of the latest recorded upload
     // (does not advance the global counter).
