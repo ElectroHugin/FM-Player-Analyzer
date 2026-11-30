@@ -4,7 +4,7 @@ namespace fm {
 
 QString appVersion()
 {
-    return QStringLiteral("2.3.2-test.2");
+    return QStringLiteral("2.3.2-test.3");
 }
 
 QString appName()
