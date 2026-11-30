@@ -20,6 +20,8 @@
 - Hidden attributes (Consistency, Important Matches, Pressure, Professionalism, Temperament, Injury Proneness, Dirtiness, Versatility) can be read from an FM27 save on request: Settings → Import, off by default. DWRS rating profiles can then weight them; their weight stays 0 until you change it. Players without these values are rated as before.
 - Players are also rated for roles they have not been assigned when the line-up needs them.
 - Combined view: a place that is free with and without the ball shows as one box, and free places no longer draw connecting lines.
+- FM27 rating profile "DWRS FM27 · harvestgreen22" uses harvestgreen22's new measurements: attribute levels 1 to 20 (previously up to 18), matches against all 19 Premier League sides with their real tactics. Pace and Acceleration still count most; Work Rate counts less, Natural Fitness and Crossing no longer count, Decisions now does.
+- Saves using this profile switch to the new data and recalculate once. Edited profiles keep your changes; "Restore original" gives the new data.
 
 ## 2.3.1 – 2026-11-20
 

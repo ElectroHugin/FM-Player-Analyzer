@@ -45,10 +45,13 @@ CurveScore evaluateCurves(const std::vector<CurveObservation> &observations);
 // mathematical operation. Empty or non-finite input is rejected.
 std::optional<std::vector<double>> isotonicFit(const std::vector<double> &values);
 
-// The approved Harvestgreen preparation rule uses four knots 1,6,12,18 and
-// disables the whole curve if its fitted total is <= the supplied cutoff.
-// Inputs and cutoff use percentage points; this is not a confidence interval.
-std::optional<RatingCurve> harvestgreenCurve(const std::array<double, 4> &points,
-                                            double cutoff);
+// The approved Harvestgreen preparation rule: fit the measurements at the given
+// attribute levels (strictly increasing, first level 1, last level <= 20) with
+// equal-weight isotonic regression, interpolate linearly between levels and
+// hold the curve constant above the last level. The whole curve is disabled if
+// its fitted total is <= the supplied cutoff. Inputs and cutoff use percentage
+// points; this is not a confidence interval.
+std::optional<RatingCurve> isotonicCurve(const std::vector<int> &levels,
+                                         const std::vector<double> &points, double cutoff);
 
 } // namespace fm

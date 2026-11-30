@@ -409,6 +409,11 @@ void MainWindow::offerRecalcIfOutdated()
 {
     if (askRatingProfileDecision())
         return;
+    // The built-in profile of this save got new data: recalculate right away.
+    if (m_context.takeBuiltinRatingUpdate() && m_context.store().size() > 0) {
+        startDwrsRecalc();
+        return;
+    }
     Database &db = m_context.database();
     // Databases without the setting predate it: their ratings are scheme 1.
     if (db.setting(QStringLiteral("dwrs_scheme"), QStringLiteral("1")).toInt()

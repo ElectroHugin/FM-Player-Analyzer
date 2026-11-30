@@ -8,6 +8,7 @@
 #include "AppContext.h"
 #include "core/DwrsEngine.h"
 #include "core/ImportPipeline.h"
+#include "core/RatingSelectionStore.h"
 
 using namespace fm;
 
@@ -108,6 +109,48 @@ private slots:
         QVERIFY(reopened.openDatabase(QStringLiteral("keep27"), &error));
         QVERIFY(!reopened.ratingDecisionPending());
         QVERIFY(reopened.ratingSnapshot()->isClassic());
+    }
+
+    void savesOnBuiltinFollowNewBuiltinData()
+    {
+        existingSave(QStringLiteral("older27"), QStringLiteral("fm27"));
+        QString current;
+        {
+            AppContext context;
+            startApp(context);
+            QString error;
+            QVERIFY(context.openDatabase(QStringLiteral("older27"), &error));
+            QVERIFY(context.activateRatingProfile(QStringLiteral("dwrs-fm27-harvestgreen22")).isEmpty());
+            QVERIFY(!context.takeBuiltinRatingUpdate());
+            // Pretend this save was set up with older built-in data.
+            RatingSelectionStore store(context.database());
+            auto selection = store.load(&error);
+            QVERIFY(selection);
+            current = selection->profile.revision();
+            auto older = selection->profile;
+            older.sourceVersion = QStringLiteral("harvestgreen22 2026-11-03");
+            older.attributes[QStringLiteral("Natural Fitness")] = RatingCurve::linear(15.4);
+            QVERIFY(store.activate(older, context.definitions(), selection->generation, QString(), &error));
+        }
+        {
+            AppContext reopened;
+            startApp(reopened);
+            QString error;
+            QVERIFY(reopened.openDatabase(QStringLiteral("older27"), &error));
+            QVERIFY(reopened.takeBuiltinRatingUpdate());
+            QVERIFY(!reopened.takeBuiltinRatingUpdate()); // only once
+            RatingSelectionStore store(reopened.database());
+            const auto selection = store.load(&error);
+            QVERIFY(selection);
+            QCOMPARE(selection->profile.revision(), current);
+            QCOMPARE(reopened.ratingProfileSwitches().size(), selection->switches.size());
+        }
+        // Up to date now: nothing happens on the next start.
+        AppContext again;
+        startApp(again);
+        QString error;
+        QVERIFY(again.openDatabase(QStringLiteral("older27"), &error));
+        QVERIFY(!again.takeBuiltinRatingUpdate());
     }
 
     void customWeightsBecomePersonalProfile()

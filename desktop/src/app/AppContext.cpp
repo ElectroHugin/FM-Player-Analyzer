@@ -1,4 +1,5 @@
 #include "AppContext.h"
+#include <utility>
 
 #include "core/BuiltinRatingProfiles.h"
 #include "core/ClassicRatingSnapshot.h"
@@ -543,8 +544,37 @@ void AppContext::initializeRatingSelection(Database &db)
         if (!selection)
             qWarning("Rating selection could not be created: %s", qPrintable(error));
     }
+    m_builtinRatingUpdated = false;
+    // A save on an unchanged built-in profile follows newer built-in data
+    // (for example new measurements). Edited library profiles are left alone;
+    // the history marks the switch as with any other profile change.
+    if (selection && selection->migrationDecision != QStringLiteral("pending")
+        && selection->profile.origin.startsWith(QStringLiteral("builtin-"))
+        && m_ratingLibrary.profiles().contains(selection->profile.id)
+        && !m_ratingLibrary.customized(selection->profile.id)) {
+        const RatingProfile current = m_ratingLibrary.profiles().value(selection->profile.id);
+        if (current.sourceVersion != selection->profile.sourceVersion
+            && current.revision() != selection->profile.revision()
+            && current.compatibleGames.contains(game)) {
+            const QDate gameDate = db.lastGameDate();
+            auto updated = store.activate(current, *m_definitions, selection->generation,
+                                          gameDate.isValid() ? gameDate.toString(Qt::ISODate) : QString(),
+                                          &error);
+            if (updated) {
+                selection = updated;
+                m_builtinRatingUpdated = hasPlayers;
+            } else {
+                qWarning("Built-in rating profile update not applied: %s", qPrintable(error));
+            }
+        }
+    }
     m_ratingSelection = selection;
     recompileRatingSnapshot();
+}
+
+bool AppContext::takeBuiltinRatingUpdate()
+{
+    return std::exchange(m_builtinRatingUpdated, false);
 }
 
 void AppContext::recompileRatingSnapshot()

@@ -78,6 +78,9 @@ public:
     // An existing FM27 save has not yet chosen between its previous ratings
     // and the new FM27 profile (asked once).
     bool ratingDecisionPending() const;
+    // True once after opening a save whose built-in rating profile was
+    // replaced by newer built-in data; its ratings need a recalculation.
+    bool takeBuiltinRatingUpdate();
     // Records "keep the previous profile" for that one-time question.
     QString keepPreviousRatingProfile();
     // Profile switches of the open save, oldest first: (in-game date or, if
@@ -388,6 +391,7 @@ private:
     // Loads or creates the open save's rating selection (after its definitions).
     void initializeRatingSelection(Database &db);
     std::optional<RatingSelection> m_ratingSelection;
+    bool m_builtinRatingUpdated = false;
 };
 
 } // namespace fm

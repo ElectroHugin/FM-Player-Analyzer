@@ -88,12 +88,18 @@ std::optional<RatingProfile> harvestgreenRatingProfile(const QList<Definitions> 
     const auto fail = [&](const QString &message) -> std::optional<RatingProfile> { if (error) *error = message; return {}; };
     if (measurements.value("status") != QJsonValue("RULE_APPROVED_2026-11-09")
         || measurements.value("cutoffPercentagePoints") != QJsonValue(4)
-        || !measurements.value("records").isArray()) return fail(QStringLiteral("unapproved-source-data"));
+        || !measurements.value("records").isArray() || !measurements.value("levels").isArray())
+        return fail(QStringLiteral("unapproved-source-data"));
+    std::vector<int> levels;
+    for (const auto &level : measurements.value("levels").toArray()) {
+        if (!level.isDouble()) return fail(QStringLiteral("invalid-measurement"));
+        levels.push_back(level.toInt());
+    }
     RatingProfile result = *classic;
     result.id = QStringLiteral("dwrs-fm27-harvestgreen22"); result.name = QStringLiteral("DWRS FM27 · harvestgreen22");
-    result.origin = QStringLiteral("builtin-harvestgreen"); result.sourceVersion = QStringLiteral("harvestgreen22 2026-11-03 · isotonic equal weights · cutoff 4 pp");
-    result.description = QStringLiteral("Visible FM27 measurements fitted monotonically with equal knot weights; totals <=4 pp disabled by modelling choice, not a statistical confidence threshold. Plateau 18–20. Unmeasured outfield attributes disabled. Goalkeeper weights do not come from harvestgreen22: they are our own analysis of FM27 save statistics (goals prevented per shot on target, checked on a second save), with a 20 % goalkeeper role share for the attributes that set a goalkeeper role apart. Role factors 1.5/1.2 are DWRS model choices. Scores are not win probabilities.");
-    result.sources = {QStringLiteral("harvestgreen22: FM27 attribute test (sortitoutsi)"), QStringLiteral("FM Player Analyzer issue #17 (GitHub)")};
+    result.origin = QStringLiteral("builtin-harvestgreen"); result.sourceVersion = QStringLiteral("harvestgreen22 2026-11-22 · home matches · isotonic equal weights · cutoff 4 pp");
+    result.description = QStringLiteral("Visible FM27 measurements at levels 1, 4, 8, 12, 16 and 20 (home win rate against 19 Premier League sides with their real AI tactics), fitted monotonically with equal knot weights; totals <=4 pp disabled by modelling choice, not a statistical confidence threshold. Unmeasured outfield attributes disabled. Goalkeeper weights do not come from harvestgreen22: they are our own analysis of FM27 save statistics (goals prevented per shot on target, checked on a second save), with a 20 % goalkeeper role share for the attributes that set a goalkeeper role apart. Role factors 1.5/1.2 are DWRS model choices. Scores are not win probabilities.");
+    result.sources = {QStringLiteral("harvestgreen22: FM27 new player attribute test 1-4-8-12-16-20 (FM-Arena, updated 2026-11-22)"), QStringLiteral("FM Player Analyzer issue #17 (GitHub)")};
     result.calculationVersion = QStringLiteral("curves-uniform-range-v1"); result.roles.clear();
     result.keyFactor = 1.5; result.preferableFactor = 1.2;
     // The measurements come from FM27 matches only, so the profile is FM27-only.
@@ -116,10 +122,10 @@ std::optional<RatingProfile> harvestgreenRatingProfile(const QList<Definitions> 
         // Hidden attributes are opt-in: their measurements stay out (weight 0).
         if (isHiddenAttribute(attrIndexByName(name))) continue;
         const auto points = record.value("original").toArray();
-        if (points.size() != 4) return fail(QStringLiteral("invalid-measurement"));
-        std::array<double, 4> values{};
-        for (int i = 0; i < 4; ++i) { if (!points[i].isDouble()) return fail(QStringLiteral("invalid-measurement")); values[i] = points[i].toDouble(); }
-        const auto curve = harvestgreenCurve(values, 4); if (!curve) return fail(QStringLiteral("invalid-measurement"));
+        if (points.size() != qsizetype(levels.size())) return fail(QStringLiteral("invalid-measurement"));
+        std::vector<double> values;
+        for (const auto &point : points) { if (!point.isDouble()) return fail(QStringLiteral("invalid-measurement")); values.push_back(point.toDouble()); }
+        const auto curve = isotonicCurve(levels, values, 4); if (!curve) return fail(QStringLiteral("invalid-measurement"));
         result.attributes[name] = *curve;
         result.attributeEvidence[name] = curve->weight > 0 ? QStringLiteral("measured") : QStringLiteral("noise-filtered");
     }

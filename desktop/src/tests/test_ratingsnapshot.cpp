@@ -16,7 +16,7 @@ private slots:
         profile.id = QStringLiteral("test");
         profile.name = QStringLiteral("Test");
         profile.compatibleGames = {QStringLiteral("fm24")};
-        profile.attributes.insert(QStringLiteral("Pace"), *harvestgreenCurve({-40, -26.8, 0, 19.4}, 4));
+        profile.attributes.insert(QStringLiteral("Pace"), *isotonicCurve({1, 6, 12, 18}, {-40, -26.8, 0, 19.4}, 4));
     }
     void compiledMatchesPureEvaluation() {
         QString error;

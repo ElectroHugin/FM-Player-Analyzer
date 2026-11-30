@@ -59,7 +59,7 @@ private slots:
     }
     void rendersEditor() {
         RatingCurveEditor editor;
-        editor.setCurve(*harvestgreenCurve({-40, -26.8, 0, 19.4}, 4));
+        editor.setCurve(*isotonicCurve({1, 6, 12, 18}, {-40, -26.8, 0, 19.4}, 4));
         editor.resize(900, 520); editor.show(); QTest::qWait(20);
         const auto path = qEnvironmentVariable("FM_CURVE_EDITOR_SCREENSHOT");
         if (!path.isEmpty()) QVERIFY(editor.grab().save(path));
