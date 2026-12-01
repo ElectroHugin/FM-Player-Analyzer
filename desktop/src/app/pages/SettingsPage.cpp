@@ -1167,18 +1167,18 @@ QWidget *SettingsPage::buildSquadPage()
     m_familiarityShapeSpin->setDecimals(1);
     m_familiarityShapeSpin->setSingleStep(0.5);
     addRow(form, tr("Position familiarity: full value from"), m_familiarityFullSpin);
-    addRow(form, tr("Position familiarity: lowest value"), m_familiarityLowestSpin);
-    addRow(form, tr("Factor at the lowest value"), m_familiarityFactorSpin);
+    addRow(form, tr("Position familiarity: cut-off"), m_familiarityLowestSpin);
+    addRow(form, tr("Factor at the cut-off"), m_familiarityFactorSpin);
     addRow(form, tr("Curve shape"), m_familiarityShapeSpin);
     m_familiarityPreview = new QLabel;
     m_familiarityPreview->setWordWrap(true);
     addRow(form, tr("Preview"), m_familiarityPreview);
-    addHint(form, tr("An FM27 save holds every player's familiarity with every position (1–20, "
-                     "the coloured dots in the game). From the full value on, a player counts "
-                     "fully on a place; below it his value there drops along the curve; below the "
-                     "lowest value he does not play there. Curve shape 1 is a straight line, higher "
-                     "values keep the factor close to 1 for longer. Defaults: full from 8, lowest 5, "
-                     "factor 0.70, shape 2.0. Goalkeepers stay in goal."));
+    addHint(form, tr("Position familiarity runs from 1 to 20 (the coloured dots in the game). "
+                     "From 8 upwards a player plays a position without a measurable penalty, so "
+                     "8 is the default for the full value. Below the cut-off (default 5) he is "
+                     "not picked for that position. In between, his value there drops slightly "
+                     "along the curve. You can change both values here; the factor at the cut-off "
+                     "and the curve shape fine-tune the drop. Goalkeepers stay in goal."));
     for (QSpinBox *spin : {m_familiarityFullSpin, m_familiarityLowestSpin})
         connect(spin, &QSpinBox::valueChanged, this, [this] { updateFamiliarityPreview(); });
     for (QDoubleSpinBox *spin : {m_familiarityFactorSpin, m_familiarityShapeSpin})
