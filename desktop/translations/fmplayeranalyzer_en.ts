@@ -4,7 +4,6 @@
 <context>
     <name>fm::BestXiPage</name>
     <message numerus="yes">
-        <location filename="../src/app/pages/BestXiPage.cpp" line="883"/>
         <source>Adjusted by hand (%n players). DWRS change from the suggestion: %1.</source>
         <translation>
             <numerusform>Adjusted by hand (%n player). DWRS change from the suggestion: %1.</numerusform>
@@ -15,7 +14,6 @@
 <context>
     <name>fm::DashboardPage</name>
     <message numerus="yes">
-        <location filename="../src/app/pages/DashboardPage.cpp" line="1260"/>
         <source>Compare with all %n</source>
         <translation>
             <numerusform>Compare with both</numerusform>
@@ -26,7 +24,6 @@
 <context>
     <name>fm::SettingsPage</name>
     <message numerus="yes">
-        <location filename="../src/app/pages/SettingsPage.cpp" line="651"/>
         <source>%n files copied to %1:
 %2</source>
         <translation>
@@ -40,7 +37,6 @@
 <context>
     <name>fm::WelcomeWizard</name>
     <message numerus="yes">
-        <location filename="../src/app/WelcomeWizard.cpp" line="169"/>
         <source>The first players are in (%n players). With a few details the Analyzer knows which squad is yours and how you play. Everything can be changed later under Settings, and you can find this assistant at any time under Help → Welcome assistant.</source>
         <translation>
             <numerusform>The first players are in (%n player). With a few details the Analyzer knows which squad is yours and how you play. Everything can be changed later under Settings, and you can find this assistant at any time under Help → Welcome assistant.</numerusform>
