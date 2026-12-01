@@ -1297,13 +1297,6 @@ Dettagli: %1</translation>
         <source>Player selection considers both phases, playing time and natural positions. Within the configured DWRS allowance, the same players are assigned by manual side preferences first, then short paths between phases. Pinned positions are kept.</source>
         <translation>La scelta dei giocatori considera entrambe le fasi, il minutaggio e le posizioni naturali. Entro il margine DWRS impostato, gli stessi giocatori vengono disposti prima secondo le preferenze di lato manuali, poi secondo i percorsi più brevi tra le fasi. Le posizioni fissate restano.</translation>
     </message>
-    <message numerus="yes">
-        <source>Adjusted by hand (%n players). DWRS change from the suggestion: %1.</source>
-        <translation>
-            <numerusform>Modificato a mano (%n giocatore). Variazione DWRS rispetto al suggerimento: %1.</numerusform>
-            <numerusform>Modificato a mano (%n giocatori). Variazione DWRS rispetto al suggerimento: %1.</numerusform>
-        </translation>
-    </message>
     <message>
         <source>OOP: %1</source>
         <translation>NP: %1</translation>
@@ -1405,6 +1398,17 @@ Variazione DWRS rispetto all&apos;assegnazione: titolari %3 · squadra B %4. Mar
     <message>
         <source>No further players suitable as depth options for this tactic.</source>
         <translation>Nessun altro giocatore adatto come alternativa per questa tattica.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Adjusted by hand (%n players). DWRS change from the suggestion: Starting XI %1 · B-Team %2.</source>
+        <translation>
+            <numerusform>Modificato a mano (%n giocatore). Variazione DWRS rispetto al suggerimento: titolari %1 · squadra B %2.</numerusform>
+            <numerusform>Modificato a mano (%n giocatori). Variazione DWRS rispetto al suggerimento: titolari %1 · squadra B %2.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Place · swap with · DWRS points of the B-Team</source>
+        <translation>Posto · scambia con · punti DWRS della squadra B</translation>
     </message>
 </context>
 <context>

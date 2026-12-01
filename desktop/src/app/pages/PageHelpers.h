@@ -93,20 +93,27 @@ inline QString roleHeaderToolTip(const Definitions &definitions, const QString &
     return text;
 }
 
+// Setting that stores the manual bridges of a tactic: "bridges/<tactic>" for
+// the starting XI, "bridges_bteam/<tactic>" for the B-team.
+inline QString manualBridgesKey(const QString &tactic, bool bTeam = false)
+{
+    return (bTeam ? QStringLiteral("bridges_bteam/") : QStringLiteral("bridges/")) + tactic;
+}
+
 // Manual bridges of a two-phase tactic (Best XI page, right-click on a
-// starting-XI player): uid -> (slot with ball, slot without ball), stored per
-// tactic in the setting "bridges/<tactic>". With a pool, bridges of players
-// not in it (sold, injured, not registered) are left out.
+// player of the starting XI or B-team): uid -> (slot with ball, slot without
+// ball), stored per tactic (manualBridgesKey). With a pool, bridges of
+// players not in it (sold, injured, not registered) are left out.
 inline QHash<QString, QPair<QString, QString>>
 loadManualBridges(AppContext &context, const QString &tactic,
-                  const std::vector<const Player *> *pool = nullptr)
+                  const std::vector<const Player *> *pool = nullptr, bool bTeam = false)
 {
     QHash<QString, QPair<QString, QString>> bridges;
     if (!context.definitions().isTwoPhaseTactic(tactic))
         return bridges;
     const QJsonObject obj =
         QJsonDocument::fromJson(
-            context.database().setting(QStringLiteral("bridges/") + tactic).toUtf8())
+            context.database().setting(manualBridgesKey(tactic, bTeam)).toUtf8())
             .object();
     QSet<QString> inPool;
     if (pool) {

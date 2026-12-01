@@ -1291,12 +1291,6 @@ Details: %1</source>
         <source>Player selection considers both phases, playing time and natural positions. Within the configured DWRS allowance, the same players are assigned by manual side preferences first, then short paths between phases. Pinned positions are kept.</source>
         <translation type="unfinished"></translation>
     </message>
-    <message numerus="yes">
-        <source>Adjusted by hand (%n players). DWRS change from the suggestion: %1.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-        </translation>
-    </message>
     <message>
         <source>OOP: %1</source>
         <translation type="unfinished"></translation>
@@ -1396,6 +1390,16 @@ DWRS change from the assignment: Starting XI %3 · B-Team %4. Allowance per team
     </message>
     <message>
         <source>No further players suitable as depth options for this tactic.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>Adjusted by hand (%n players). DWRS change from the suggestion: Starting XI %1 · B-Team %2.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Place · swap with · DWRS points of the B-Team</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

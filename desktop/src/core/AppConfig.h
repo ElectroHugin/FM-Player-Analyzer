@@ -161,6 +161,9 @@ public:
     // percent 0..100, default 50.
     int ipSharePercent() const;
     bool setIpSharePercent(int percent);
+    // DWRS a whole team may lose so that its players get shorter paths
+    // between the two line-ups (sum over the team, 0..kMaxBridgeTolerance).
+    static constexpr double kMaxBridgeTolerance = 20.0;
     double bridgeTolerance() const;
     bool setBridgeTolerance(double value);
     // FM27: multiplier for a player on a slot outside his positions

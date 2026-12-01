@@ -90,7 +90,8 @@ struct BridgeOption {
     QString slot;    // the new slot
     QString swapUid; // who held it and takes the player's old slot ("" = empty)
     QHash<QString, QPair<QString, QString>> bridges; // fixed bridges to apply
-    double total = 0.0; // starting-XI value with it (SquadBuilder::startingValue)
+    double total = 0.0; // value of the player's team with it (startingValue or bTeamValue)
+    bool bTeam = false; // bridges belong to the B-team (else the starting XI)
 };
 
 // A starting-XI player who changes his place in a replacement plan.
@@ -188,6 +189,8 @@ public:
     // fixedBridges: manual bridges uid -> (ip slot, oop slot) for the
     // starting XI; an empty slot leaves that phase free. A fixed player may
     // only take his slot, nobody else may take it; the rest is optimised.
+    // bTeamBridges: the same for the B-team; only players who are left after
+    // the starting XI count, the others are ignored.
     // xiLimit caps a group in the starting XI (Lagrangian penalty on the
     // group, the smallest one that keeps the cap; exact whenever the cap is
     // reached exactly or not binding). The B-team is not limited.
@@ -196,18 +199,26 @@ public:
                                                const QString &tactic, const RoleRatings &ratings,
                                                double ipShare, bool applyAptWeight = true,
                                                const Bridges &fixedBridges = {},
-                                               const XiLimit &xiLimit = {}) const;
+                                               const XiLimit &xiLimit = {},
+                                               const Bridges &bTeamBridges = {}) const;
 
     // Sum of the starting XI's values over both line-ups.
     static double startingValue(const TwoPhaseSquadResult &squad);
+    // The same for the B-team.
+    static double bTeamValue(const TwoPhaseSquadResult &squad);
 
     // The other slots `uid` could take in one line-up (ipPhase) on top of the
-    // fixed bridges: the holder of a slot swaps to his old one. Each option
-    // carries the bridges to store and the resulting starting-XI value.
+    // fixed bridges: the holder of a slot swaps to his old one. Works for a
+    // player of the starting XI (options carry `fixed` plus the move) and of
+    // the B-team (options carry `bTeamFixed` plus the move, bTeam = true).
+    // Each option carries the bridges to store and the resulting value of
+    // the player's team.
     QList<BridgeOption> bridgeOptions(const std::vector<const Player *> &pool,
                                       const QString &tactic, const RoleRatings &ratings,
                                       double ipShare, const Bridges &fixed, const QString &uid,
-                                      bool ipPhase, bool applyAptWeight = true) const;
+                                      bool ipPhase, bool applyAptWeight = true,
+                                      const XiLimit &xiLimit = {},
+                                      const Bridges &bTeamFixed = {}) const;
 
     // Best XI, B-team and depth for a tactic by name: calculateSquadAndSurplus
     // for a one-line-up tactic, calculateTwoPhaseSquad (with the configured

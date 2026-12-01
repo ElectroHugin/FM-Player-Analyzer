@@ -1297,14 +1297,6 @@ Details: %1</source>
         <source>Player selection considers both phases, playing time and natural positions. Within the configured DWRS allowance, the same players are assigned by manual side preferences first, then short paths between phases. Pinned positions are kept.</source>
         <translation>При выборе игроков учитываются обе фазы, игровое время и естественные позиции. В пределах заданного допуска DWRS те же игроки сначала расставляются по ручным предпочтениям сторон, затем по кратчайшим перемещениям между фазами. Закреплённые позиции сохраняются.</translation>
     </message>
-    <message numerus="yes">
-        <source>Adjusted by hand (%n players). DWRS change from the suggestion: %1.</source>
-        <translation>
-            <numerusform>Изменено вручную (%n игрок). Изменение DWRS относительно предложения: %1.</numerusform>
-            <numerusform>Изменено вручную (%n игрока). Изменение DWRS относительно предложения: %1.</numerusform>
-            <numerusform>Изменено вручную (%n игроков). Изменение DWRS относительно предложения: %1.</numerusform>
-        </translation>
-    </message>
     <message>
         <source>OOP: %1</source>
         <translation>БМ: %1</translation>
@@ -1406,6 +1398,18 @@ DWRS change from the assignment: Starting XI %3 · B-Team %4. Allowance per team
     <message>
         <source>No further players suitable as depth options for this tactic.</source>
         <translation>Других подходящих игроков для глубины состава в этой тактике нет.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Adjusted by hand (%n players). DWRS change from the suggestion: Starting XI %1 · B-Team %2.</source>
+        <translation>
+            <numerusform>Изменено вручную (%n игрок). Изменение DWRS относительно предложения: основной состав %1 · команда B %2.</numerusform>
+            <numerusform>Изменено вручную (%n игрока). Изменение DWRS относительно предложения: основной состав %1 · команда B %2.</numerusform>
+            <numerusform>Изменено вручную (%n игроков). Изменение DWRS относительно предложения: основной состав %1 · команда B %2.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Place · swap with · DWRS points of the B-Team</source>
+        <translation>Место · поменять с · очки DWRS команды B</translation>
     </message>
 </context>
 <context>
