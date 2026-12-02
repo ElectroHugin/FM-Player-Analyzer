@@ -52,3 +52,7 @@ aqtinstall.log
 
 # Working files of translate.py
 desktop/translations/*.json
+
+# Claude Code local files
+CLAUDE.local.md
+.claude/settings.local.json
