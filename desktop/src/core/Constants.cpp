@@ -54,6 +54,14 @@ const std::array<QString, kAttrCount> &attrNames()
         QStringLiteral("Long Throws"),
         QStringLiteral("Penalty Taking"),
         QStringLiteral("Punching"),
+        QStringLiteral("Consistency"),
+        QStringLiteral("Important Matches"),
+        QStringLiteral("Pressure"),
+        QStringLiteral("Professionalism"),
+        QStringLiteral("Temperament"),
+        QStringLiteral("Injury Proneness"),
+        QStringLiteral("Dirtiness"),
+        QStringLiteral("Versatility"),
     };
     return names;
 }
@@ -91,7 +99,11 @@ const QList<FmDataVersion> &fmDataVersions()
          {QStringLiteral("html"), QStringLiteral("csv")}, /*provisionalWeights*/ false, /*registrationRules*/ true,
          // The legacy app never read these; rating them would shift every FM24
          // goalkeeper's DWRS.
-         /*unratedAttributes*/ {QStringLiteral("Communication"), QStringLiteral("Eccentricity")}},
+         /*unratedAttributes*/ {QStringLiteral("Communication"), QStringLiteral("Eccentricity"),
+                                QStringLiteral("Consistency"), QStringLiteral("Important Matches"),
+                                QStringLiteral("Pressure"), QStringLiteral("Professionalism"),
+                                QStringLiteral("Temperament"), QStringLiteral("Injury Proneness"),
+                                QStringLiteral("Dirtiness"), QStringLiteral("Versatility")}},
     };
     return versions;
 }

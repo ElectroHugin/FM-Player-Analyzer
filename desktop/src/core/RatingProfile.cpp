@@ -1,5 +1,6 @@
 #include "RatingProfile.h"
 #include "Attributes.h"
+#include "Constants.h"
 #include <QCryptographicHash>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -196,6 +197,29 @@ QJsonObject RatingProfile::toJson() const
 QString RatingProfile::revision() const
 {
     auto formula = toJson();
+    // Hidden attributes (opt-in, added in 2.3.2) without any weight change
+    // nothing: leave them out, so that every earlier profile keeps its revision.
+    QJsonObject curves = formula.value(QStringLiteral("attributes")).toObject();
+    QStringList neutral;
+    for (int index = kFirstHiddenAttr; index < kAttrCount; ++index) {
+        const QString &name = attrNames()[size_t(index)];
+        if (curves.contains(name) && curves.value(name).toObject().value(QStringLiteral("weight")).toDouble() != 0.0)
+            continue;
+        curves.remove(name);
+        neutral << name;
+    }
+    formula.insert(QStringLiteral("attributes"), curves);
+    for (const auto &kind : {QStringLiteral("positions"), QStringLiteral("roles")}) {
+        QJsonObject scopes = formula.value(kind).toObject();
+        for (auto scope = scopes.begin(); scope != scopes.end(); ++scope) {
+            QJsonObject rules = scope.value().toObject();
+            for (const QString &name : neutral)
+                if (rules.value(name).toObject().value(QStringLiteral("weight")).toDouble() == 0.0)
+                    rules.remove(name); // no weight on top of a base weight of 0
+            *scope = rules;
+        }
+        formula.insert(kind, scopes);
+    }
     if (rolePolicies.isEmpty()) formula.remove(QStringLiteral("rolePolicies"));
     for (const auto &key : {"id", "name", "description", "origin", "sourceVersion", "sources", "attributeEvidence", "tierThresholds"})
         formula.remove(QLatin1String(key));

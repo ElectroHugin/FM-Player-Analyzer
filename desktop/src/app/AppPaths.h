@@ -1,5 +1,7 @@
 #pragma once
 
+#include <QDateTime>
+#include <QList>
 #include <QSettings>
 #include <QString>
 
@@ -51,10 +53,49 @@ public:
     QByteArray windowGeometry() const;
     void setWindowGeometry(const QByteArray &geometry);
 
-    // UI language, app-global (host-level). "en" (default) loads the bundled
-    // English translation; "de" uses the untranslated German source strings.
+    // UI language, app-global (host-level). "en" (default) uses the English
+    // source strings. Any other code loads fmplayeranalyzer_<code>.qm on top
+    // of the English plural forms, so strings it does not translate yet stay
+    // English.
     QString language() const;
     void setLanguage(const QString &language);
+
+    // Display currency code (Currency::codes()), app-global. Empty means the
+    // one that suits the UI language.
+    QString currency() const;
+    void setCurrency(const QString &code);
+
+    // Languages offered in the menus, in display order. The label is the
+    // endonym, shown the same regardless of the current UI language.
+    struct UiLanguage
+    {
+        QString code;
+        QString label;
+    };
+    static QList<UiLanguage> uiLanguages();
+
+    // Optional update check, app-global. Off until the user switches it on:
+    // the app stays offline otherwise. The question at first start is asked
+    // once; answered either way, it does not come back.
+    bool updateQuestionAnswered() const;
+    bool updateCheckEnabled() const;
+    void setUpdateCheckEnabled(bool enabled); // also marks the question answered
+    bool updateIncludesTestBuilds() const;
+    void setUpdateIncludesTestBuilds(bool include);
+    // A version the user chose to skip: no startup notice for it.
+    QString skippedUpdateVersion() const;
+    void setSkippedUpdateVersion(const QString &version);
+    QDateTime lastUpdateCheck() const;
+    void setLastUpdateCheck(const QDateTime &when);
+
+    // "What's new" after an update: the version that last started (empty
+    // before 2.3.2 or on a fresh install) and whether its changes are shown
+    // once at the first start of a newer version (on by default; the dialog
+    // has "Don't show again").
+    QString lastStartedVersion() const;
+    void setLastStartedVersion(const QString &version);
+    bool showWhatsNew() const;
+    void setShowWhatsNew(bool show);
 
 private:
     std::unique_ptr<QSettings> m_settings;

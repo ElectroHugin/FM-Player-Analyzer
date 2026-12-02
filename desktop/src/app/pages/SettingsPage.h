@@ -25,6 +25,7 @@ class QTableWidget;
 namespace fm {
 
 class TrainingProfileEditor;
+class UpdateChecker;
 
 class ThemeManager;
 class RatingProfileEditor;
@@ -43,8 +44,8 @@ public:
     void refresh() override;
     bool confirmLeave() override;
 
-    // Opens a section by its German title (screenshot tour); false if unknown.
-    bool openSettingsSection(const QString &germanTitle);
+    // Opens a section by its id, e.g. "dwrs_weights" (screenshot tour); false if unknown.
+    bool openSettingsSection(const QString &sectionId);
 
 signals:
     void recalcRequested(); // weights changed or asked for -> MainWindow runs the recalc
@@ -68,12 +69,12 @@ private:
     QHash<QString, QJsonObject> m_personalityRoots;
     QWidget *buildThemePage();
     QWidget *buildDatabasePage();
-    void addSection(const QString &groupTitle, const QString &title, const char *germanTitle,
+    void addSection(const QString &groupTitle, const QString &title, const char *sectionId,
                     QWidget *page);
 
     QListWidget *m_nav = nullptr;
     QStackedWidget *m_stack = nullptr;
-    QHash<QString, int> m_sectionRows; // German title -> nav row
+    QHash<QString, int> m_sectionRows; // section id -> nav row
     QString m_currentNavGroup;
     QLabel *m_footerScope = nullptr;
     void saveAll();
@@ -94,6 +95,13 @@ private:
     QDoubleSpinBox *m_naturalPosSpin = nullptr;
     QSpinBox *m_ipShareSpin = nullptr; // FM26+: share of the in-possession role
     QDoubleSpinBox *m_bridgeToleranceSpin = nullptr;
+    QDoubleSpinBox *m_offPositionSpin = nullptr;
+    QSpinBox *m_familiarityFullSpin = nullptr;
+    QSpinBox *m_familiarityLowestSpin = nullptr;
+    QDoubleSpinBox *m_familiarityFactorSpin = nullptr;
+    QDoubleSpinBox *m_familiarityShapeSpin = nullptr;
+    QLabel *m_familiarityPreview = nullptr;
+    void updateFamiliarityPreview();
     QSpinBox *m_maxDepthRolesSpin = nullptr;
     QSpinBox *m_minLoanTalentSpin = nullptr;
     QSpinBox *m_minLoanAgeSpin = nullptr;
@@ -136,7 +144,17 @@ private:
 
     // Database tab.
     QCheckBox *m_autoOpenCheck = nullptr;
+    // Updates (app-wide, apply immediately).
+    QCheckBox *m_updateCheckBox = nullptr;
+    QCheckBox *m_updateTestBuildsBox = nullptr;
+    QCheckBox *m_whatsNewBox = nullptr;
+    QPushButton *m_updateNowButton = nullptr;
+    QLabel *m_updateStatus = nullptr;
+    UpdateChecker *m_updateChecker = nullptr; // created on the first "Check now"
+    void checkForUpdatesNow();
+    void showLastUpdateCheck();
     QCheckBox *m_attributeMaskingCheck = nullptr; // per save: FM27 save-game import
+    QCheckBox *m_hiddenAttributesCheck = nullptr; // per save: opt-in, off by default
     QCheckBox *m_historyAllCheck = nullptr; // per save: snapshots of every player
     QDateEdit *m_seasonStartEdit = nullptr; // per save: first day of a season (day + month)
     QCheckBox *m_liveSaveCheck = nullptr;          // per save: follow an FM27 save
@@ -147,6 +165,7 @@ private:
     QComboBox *m_fmVersionCombo = nullptr;
     QLabel *m_weightsVersionLabel = nullptr;
     QLineEdit *m_importDirEdit = nullptr; // app-wide (config.ini), not per save
+    QComboBox *m_gameLanguageCombo = nullptr; // per save: language of HTML/CSV exports
     QComboBox *m_userClubCombo = nullptr;
     QComboBox *m_secondClubCombo = nullptr;
     QLineEdit *m_clubCountryEdit = nullptr;

@@ -7,6 +7,8 @@
 #include <QTranslator>
 
 #include "AppContext.h"
+#include "core/Currency.h"
+#include "core/Definitions.h"
 #include "core/DwrsDisplay.h"
 #include "FirstRunDialog.h"
 #include "MainWindow.h"
@@ -34,22 +36,40 @@ int main(int argc, char *argv[])
 
     // Language must be installed before any widgets are built (including the
     // first-run dialog and the statically initialized navigation labels).
-    // Default English via the bundled .qm; "de" keeps the German source text.
-    QTranslator appTranslator;
-    if (context.paths().language() != QLatin1String("de")
-        && appTranslator.load(QStringLiteral(":/i18n/fmplayeranalyzer_en.qm"))) {
-        QApplication::installTranslator(&appTranslator);
+    // The source strings are English. The English .qm only holds plural forms
+    // and is always installed; any other language is installed on top of it:
+    // Qt asks the most recently installed translator first, so untranslated
+    // strings stay English.
+    const QString language = context.paths().language();
+    QTranslator englishTranslator;
+    QTranslator languageTranslator;
+    if (englishTranslator.load(QStringLiteral(":/i18n/fmplayeranalyzer_en.qm")))
+        QApplication::installTranslator(&englishTranslator);
+    if (language != QLatin1String("en")
+        && languageTranslator.load(QStringLiteral(":/i18n/fmplayeranalyzer_%1.qm").arg(language))) {
+        QApplication::installTranslator(&languageTranslator);
     }
 
+    // FM27 role names and abbreviations follow the UI language (the game's
+    // own wording); the game language of a save only matters for imports.
+    fm::Definitions::setDisplayLanguage(language);
+    // Money is shown in the chosen currency, by default the one of the UI language.
+    const QString currency = context.paths().currency();
+    fm::Currency::setDisplay(currency.isEmpty() ? fm::Currency::defaultFor(language) : currency);
+
     // DWRS decimals use the separator of the UI language (restart on change).
-    fm::setDwrsLocale(QLocale(context.paths().language() == QLatin1String("de") ? QLocale::German
-                                                                                 : QLocale::English));
+    fm::setDwrsLocale(language == QLatin1String("de")   ? QLocale(QLocale::German)
+                      : language == QLatin1String("en") ? QLocale(QLocale::English)
+                                                        : QLocale(language));
 
     if (context.paths().isFirstRun()) {
         fm::FirstRunDialog dialog(fm::AppPaths::defaultDataDir());
         if (dialog.exec() != QDialog::Accepted)
             return 0;
         context.paths().setDataDir(dialog.chosenDataDir());
+        context.paths().setUpdateCheckEnabled(dialog.updateCheckChosen());
+        // A fresh install has no update to tell about.
+        context.paths().setLastStartedVersion(fm::appVersion());
     }
 
     // --smoke (build verification) must never block on a dialog: it opens
@@ -59,7 +79,7 @@ int main(int argc, char *argv[])
     QString error;
     if (!context.initialize(&error, /*openActiveDatabase*/ smoke)) {
         QMessageBox::critical(nullptr, fm::appName(),
-                              QObject::tr("Start fehlgeschlagen:\n%1").arg(error));
+                              QObject::tr("Startup failed:\n%1").arg(error));
         return 1;
     }
 
@@ -82,8 +102,8 @@ int main(int argc, char *argv[])
             if (!opened) {
                 QMessageBox::warning(
                     nullptr, fm::appName(),
-                    QObject::tr("Der zuletzt verwendete Spielstand „%1“ konnte nicht geöffnet "
-                                "werden:\n%2")
+                    QObject::tr("The last used save “%1” could not be opened:\n"
+                                "%2")
                         .arg(last, error));
             }
         }

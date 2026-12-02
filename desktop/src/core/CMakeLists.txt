@@ -38,6 +38,8 @@ add_library(fmcore STATIC
     Fm27SaveImport.cpp
     Fm27SaveFamily.h
     Fm27SaveFamily.cpp
+    PositionFamiliarity.h
+    PositionFamiliarity.cpp
     Freshness.h
     Freshness.cpp
     GapAnalysis.h
@@ -47,6 +49,18 @@ add_library(fmcore STATIC
     GraphicsIndex.cpp
     HtmlImporter.h
     HtmlImporter.cpp
+    GameLanguage.h
+    GameLanguage.cpp
+    GameLanguageData.h
+    GameLanguageData.cpp
+    RoleTermsData.h
+    RoleTermsData.cpp
+    GameTermsData.h
+    GameTermsData.cpp
+    GameTerms.h
+    GameTerms.cpp
+    Currency.h
+    Currency.cpp
     ImportSchema.h
     ImportSchema.cpp
     ImportTable.h
@@ -102,6 +116,8 @@ add_library(fmcore STATIC
     ColorTemplates.cpp
     Version.h
     Version.cpp
+    UpdateCheck.h
+    UpdateCheck.cpp
 )
 
 target_include_directories(fmcore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..)

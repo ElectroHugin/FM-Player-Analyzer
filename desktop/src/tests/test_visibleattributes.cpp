@@ -36,7 +36,7 @@ private slots:
             QCOMPARE(players[0].attrLo[idx(Attr::NaturalFitness)], uint8_t(12));
             QCOMPARE(players[0].attrHi[idx(Attr::NaturalFitness)], uint8_t(16));
             QCOMPARE(players[0].attrLo[idx(Attr::PenaltyTaking)], uint8_t(0));
-            const auto curve = harvestgreenCurve({-12.6, -4, 0, 2.8}, 4);
+            const auto curve = isotonicCurve({1, 6, 12, 18}, {-12.6, -4, 0, 2.8}, 4);
             QVERIFY(curve);
             const auto score = evaluateCurves({{*curve, players[0].attrLo[idx(Attr::NaturalFitness)],
                                                  players[0].attrHi[idx(Attr::NaturalFitness)], 1}});

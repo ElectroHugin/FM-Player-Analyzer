@@ -14,6 +14,7 @@
 #include <QRegularExpression>
 #include <QTemporaryDir>
 #include <QtTest>
+#include <QScopeGuard>
 
 #include <cstring>
 
@@ -481,6 +482,66 @@ private slots:
             for (int c = 13; c < row.size(); ++c)
                 QVERIFY(!row.at(c).contains(QLatin1Char('-')));
         }
+    }
+
+    void hiddenAttributesOnlyOnOptIn()
+    {
+        // Off (default): no hidden column, and an import clears earlier values.
+        // On: exact values for the imported players. Familiarity with every
+        // position travels either way.
+        QTemporaryDir dir;
+        Database db(QStringLiteral("hidden_opt_in"));
+        QVERIFY(db.open(dir.filePath(QStringLiteral("players.db"))));
+        std::vector<Player> players(1);
+        players[0].uid = QStringLiteral("20");
+        players[0].name = QStringLiteral("Player");
+        QVERIFY(db.upsertPlayers(players));
+        SaveData save;
+        save.clubName = QStringLiteral("Home FC");
+        save.players = {makePlayer(20, 1, QStringLiteral("Player"), 500, save.clubName, 12)};
+        save.players[0].attributes[Consistency] = 14;
+        save.players[0].attributes[InjuryProneness] = 3;
+        save.players[0].personality[Pressure] = 17;
+        save.players[0].positions[PosAMR] = 9;
+
+        ImportTable table;
+        Fm27SaveImport::buildTable(save, {true, false}, &table);
+        QCOMPARE(column(table, QStringLiteral("Consistency")), -1);
+        QCOMPARE(column(table, QStringLiteral("Pressure")), -1);
+        const auto refresh = [&](const ImportTable &t) -> Player {
+            ImportError error;
+            HtmlImporter::forceUpdateSinglePlayer(t, db, db.loadPlayers(), QStringLiteral("20"),
+                                                   &error, QStringLiteral("fm27"));
+            if (error.code != ImportErrorCode::None)
+                qWarning("refresh failed: %s", qPrintable(error.message));
+            return db.loadPlayers()[0];
+        };
+        const auto guard = qScopeGuard([] { Fm27SaveImport::setHiddenAttributes(false); });
+        Player player = refresh(table);
+        QVERIFY(!player.hasAttr(idx(Attr::Consistency)));
+        QCOMPARE(int(player.positionRatings[size_t(PositionFamiliarity::indexOf(QStringLiteral("M (C)")))]), 20);
+        QCOMPARE(int(player.positionRatings[size_t(PositionFamiliarity::indexOf(QStringLiteral("AM (R)")))]), 9);
+        QCOMPARE(int(player.positionRatings[size_t(PositionFamiliarity::indexOf(QStringLiteral("GK")))]), 1);
+
+        ImportTable withHidden;
+        Fm27SaveImport::buildTable(save, {true, true}, &withHidden);
+        QCOMPARE(withHidden.rows.at(0).at(column(withHidden, QStringLiteral("Consistency"))), QStringLiteral("14"));
+        QCOMPARE(withHidden.rows.at(0).at(column(withHidden, QStringLiteral("Pressure"))), QStringLiteral("17"));
+        Fm27SaveImport::setHiddenAttributes(true);
+        player = refresh(withHidden);
+        QCOMPARE(int(player.attrLo[idx(Attr::Consistency)]), 14);
+        QCOMPARE(int(player.attrHi[idx(Attr::Consistency)]), 14);
+        QCOMPARE(int(player.attrLo[idx(Attr::InjuryProneness)]), 3);
+        QCOMPARE(int(player.attrLo[idx(Attr::Pressure)]), 17);
+
+        // Switched off: the next import drops them, and so does the database.
+        Fm27SaveImport::setHiddenAttributes(false);
+        player = refresh(withHidden);
+        QVERIFY(!player.hasAttr(idx(Attr::Consistency)));
+        Fm27SaveImport::setHiddenAttributes(true);
+        refresh(withHidden);
+        QVERIFY(db.clearHiddenAttributes());
+        QVERIFY(!db.loadPlayers()[0].hasAttr(idx(Attr::Pressure)));
     }
 
     // Optional: a real save, end to end through the regular importer.

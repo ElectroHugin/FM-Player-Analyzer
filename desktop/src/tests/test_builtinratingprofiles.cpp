@@ -22,19 +22,22 @@ private slots:
         const auto harvest = harvestgreenRatingProfile(definitions, config, measurements, &error); QVERIFY2(harvest, qPrintable(error));
         QCOMPARE(harvest->attributes.size(), kAttrCount);
         int active = 0;
-        for (const auto &curve : harvest->attributes) {
-            if (curve.weight > 0) ++active;
-            QCOMPARE(curve.contribution(18), curve.contribution(19));
-            QCOMPARE(curve.contribution(18), curve.contribution(20));
-        }
-        QCOMPARE(active, 18);
+        for (const auto &curve : harvest->attributes) if (curve.weight > 0) ++active;
+        QCOMPARE(active, 17);
+        // Measured up to 20 (2026-11-22 data): no plateau from 18.
+        QVERIFY(harvest->attributes.value("Pace").contribution(18) < harvest->attributes.value("Pace").contribution(20));
+        QVERIFY(harvest->attributes.value("Jumping Reach").weight > harvest->attributes.value("Anticipation").weight);
         QCOMPARE(harvest->attributeEvidence.value("Pace"), QStringLiteral("measured"));
         QCOMPARE(harvest->attributeEvidence.value("Passing"), QStringLiteral("noise-filtered"));
         QCOMPARE(harvest->attributeEvidence.value("Penalty Taking"), QStringLiteral("not-investigated"));
         auto annotated = *harvest; annotated.attributeEvidence["Pace"] = QStringLiteral("legacy");
         QCOMPARE(annotated.revision(), harvest->revision());
-        QVERIFY(harvest->attributes.value("Crossing").weight > 4);
+        QCOMPARE(harvest->attributes.value("Crossing").weight, 0.0);
         QVERIFY(harvest->attributes.value("Vision").weight > 4);
+        QVERIFY(harvest->attributes.value("Decisions").weight > 4);
+        // Not part of the 2026-11-22 test.
+        QCOMPARE(harvest->attributes.value("Natural Fitness").weight, 0.0);
+        QCOMPARE(harvest->attributeEvidence.value("Natural Fitness"), QStringLiteral("not-investigated"));
         QCOMPARE(harvest->attributes.value("Passing").weight, 0.0);
         QCOMPARE(harvest->attributes.value("Penalty Taking").weight, 0.0);
         const auto restored = RatingProfile::fromJson(harvest->toJson(), &error); QVERIFY2(restored, qPrintable(error));
@@ -104,6 +107,39 @@ private slots:
         QCOMPARE(library.profiles().value("personal").attributes.value("Pace").weight, 30.0);
         QVERIFY(library.remove("personal").isEmpty());
         QVERIFY(library.seedBuiltins({profile}).isEmpty()); QVERIFY(library.profiles().isEmpty());
+    }
+    void newerBuiltinDataReplacesOriginal() {
+        RatingProfile builtin; builtin.id = "builtin"; builtin.name = "Built-in"; builtin.origin = "builtin-test";
+        builtin.compatibleGames = {QStringLiteral("fm27")}; builtin.sourceVersion = "old";
+        builtin.attributes.insert("Pace", RatingCurve::linear(10));
+        RatingProfile edited = builtin; edited.id = "edited"; edited.name = "Edited";
+        RatingProfileLibrary library; QVERIFY(library.seedBuiltins({builtin, edited}).isEmpty());
+        auto renamed = library.profiles().value("builtin"); renamed.name = "Mine";
+        QVERIFY(library.update(renamed, RatingProfileLibrary::documentRevision(library.profiles().value("builtin"))).isEmpty());
+        auto changed = library.profiles().value("edited"); changed.attributes["Pace"].weight = 30;
+        QVERIFY(library.update(changed, RatingProfileLibrary::documentRevision(library.profiles().value("edited"))).isEmpty());
+        const QString oldRevision = builtin.revision();
+        auto newer = builtin; newer.sourceVersion = "new"; newer.attributes["Pace"] = RatingCurve::linear(20);
+        auto newerEdited = newer; newerEdited.id = "edited"; newerEdited.name = "Edited";
+        QVERIFY(library.seedBuiltins({newer, newerEdited}).isEmpty());
+        // Unedited (only renamed): follows the new data, keeps its name.
+        QCOMPARE(library.profiles().value("builtin").attributes.value("Pace").weight, 20.0);
+        QCOMPARE(library.profiles().value("builtin").name, QStringLiteral("Mine"));
+        QVERIFY(!library.customized("builtin"));
+        // Edited: keeps the user's curve, restore uses the new data.
+        QCOMPARE(library.profiles().value("edited").attributes.value("Pace").weight, 30.0);
+        QVERIFY(library.customized("edited"));
+        QVERIFY(library.restore("edited").isEmpty());
+        QCOMPARE(library.profiles().value("edited").attributes.value("Pace").weight, 20.0);
+        // Old ratings keep their formula.
+        QVERIFY(library.formulaSnapshot(oldRevision));
+        QVERIFY(RatingProfileLibrary::fromJson(library.toJson(), nullptr));
+        // Personal profiles are never replaced.
+        RatingProfile personal = builtin; personal.id = "p"; personal.name = "P"; personal.origin = "personal";
+        QVERIFY(library.insert(personal).isEmpty());
+        auto other = personal; other.attributes["Pace"] = RatingCurve::linear(5);
+        QVERIFY(library.seedBuiltins({other}).isEmpty());
+        QCOMPARE(library.profiles().value("p").attributes.value("Pace").weight, 10.0);
     }
 };
 QTEST_GUILESS_MAIN(TestBuiltinRatingProfiles)

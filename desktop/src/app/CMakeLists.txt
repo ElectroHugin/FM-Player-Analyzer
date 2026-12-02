@@ -21,6 +21,12 @@ add_executable(fmplayeranalyzer
     SaveLibrary.cpp
     StartScreen.h
     StartScreen.cpp
+    UpdateChecker.h
+    UpdateChecker.cpp
+    UpdateDialog.h
+    UpdateDialog.cpp
+    WhatsNewDialog.h
+    WhatsNewDialog.cpp
     MigrationWizard.h
     MigrationWizard.cpp
     Navigation.h
@@ -142,27 +148,39 @@ target_link_libraries(fmplayeranalyzer PRIVATE
     fmcore
     Qt6::Widgets
     Qt6::Charts
+    Qt6::Network
 )
 
 # --- Translations -----------------------------------------------------------
-# The source strings are German; English is shipped as a compiled .qm loaded by
-# default (German = source fallback, no translator). lrelease compiles the
-# hand-maintained .ts at build time and the result is embedded under
-# :/i18n/fmplayeranalyzer_en.qm. Regenerate the .ts after adding tr() strings:
-#   lupdate src -ts translations/fmplayeranalyzer_en.ts -no-obsolete
-set(FM_TS_FILE ${CMAKE_SOURCE_DIR}/translations/fmplayeranalyzer_en.ts)
-set(FM_QM_FILE ${CMAKE_CURRENT_BINARY_DIR}/fmplayeranalyzer_en.qm)
-add_custom_command(
-    OUTPUT ${FM_QM_FILE}
-    COMMAND Qt6::lrelease ${FM_TS_FILE} -qm ${FM_QM_FILE}
-    DEPENDS ${FM_TS_FILE}
-    VERBATIM
-    COMMENT "Compiling translations (lrelease)"
-)
-set_source_files_properties(${FM_QM_FILE} PROPERTIES QT_RESOURCE_ALIAS fmplayeranalyzer_en.qm)
+# The source strings are English. Every translations/fmplayeranalyzer_<lang>.ts
+# is picked up automatically, embedded under :/i18n/fmplayeranalyzer_<lang>.qm
+# and offered in the language menus; it is loaded on top of the English file,
+# which only holds English plural forms. After adding or changing tr() strings,
+# regenerate the template and the English plural forms, then bring the
+# languages in line:
+#   lupdate src -ts translations/fmplayeranalyzer.ts -no-obsolete -source-language en
+#   lupdate src -ts translations/fmplayeranalyzer_en.ts -pluralonly -no-obsolete -source-language en
+#   python translations/translate.py sync
+# See translations/TRANSLATING.md.
+file(GLOB FM_TS_FILES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/translations/fmplayeranalyzer_*.ts)
+set(FM_QM_FILES)
+foreach(ts_file IN LISTS FM_TS_FILES)
+    get_filename_component(ts_name ${ts_file} NAME_WE)
+    string(REPLACE "fmplayeranalyzer_" "" lang ${ts_name})
+    set(qm_file ${CMAKE_CURRENT_BINARY_DIR}/fmplayeranalyzer_${lang}.qm)
+    add_custom_command(
+        OUTPUT ${qm_file}
+        COMMAND Qt6::lrelease ${ts_file} -qm ${qm_file}
+        DEPENDS ${ts_file}
+        VERBATIM
+        COMMENT "Compiling translation ${lang} (lrelease)"
+    )
+    set_source_files_properties(${qm_file} PROPERTIES QT_RESOURCE_ALIAS fmplayeranalyzer_${lang}.qm)
+    list(APPEND FM_QM_FILES ${qm_file})
+endforeach()
 qt_add_resources(fmplayeranalyzer "translations"
     PREFIX "/i18n"
-    FILES ${FM_QM_FILE}
+    FILES ${FM_QM_FILES}
 )
 target_sources(fmplayeranalyzer PRIVATE widgets/RatingCurveEditor.h widgets/RatingCurveEditor.cpp)
 target_sources(fmplayeranalyzer PRIVATE widgets/RatingProfileEditor.h widgets/RatingProfileEditor.cpp)

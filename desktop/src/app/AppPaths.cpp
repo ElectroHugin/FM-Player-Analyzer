@@ -9,6 +9,7 @@
 #include <QJsonObject>
 
 #include <QDir>
+#include <QLocale>
 #include <QFile>
 #include <QStandardPaths>
 
@@ -127,7 +128,7 @@ bool AppPaths::ensureDefinitionsFile(const QString &fmVersionId)
             return true;
         QDir().mkpath(backupsDir());
         const QString backup = QDir(backupsDir()).filePath(
-            QFileInfo(target).completeBaseName() + QStringLiteral("_vor_update_")
+            QFileInfo(target).completeBaseName() + QStringLiteral("_before_update_")
             + QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd_HHmmss"))
             + QStringLiteral(".json"));
         QFile::copy(target, backup);
@@ -163,6 +164,112 @@ void AppPaths::setLanguage(const QString &language)
 {
     m_settings->setValue(QStringLiteral("language"), language);
     m_settings->sync();
+}
+
+bool AppPaths::updateQuestionAnswered() const
+{
+    return m_settings->contains(QStringLiteral("Updates/check"));
+}
+
+bool AppPaths::updateCheckEnabled() const
+{
+    return m_settings->value(QStringLiteral("Updates/check"), false).toBool();
+}
+
+void AppPaths::setUpdateCheckEnabled(bool enabled)
+{
+    m_settings->setValue(QStringLiteral("Updates/check"), enabled);
+    m_settings->sync();
+}
+
+bool AppPaths::updateIncludesTestBuilds() const
+{
+    return m_settings->value(QStringLiteral("Updates/testBuilds"), false).toBool();
+}
+
+void AppPaths::setUpdateIncludesTestBuilds(bool include)
+{
+    m_settings->setValue(QStringLiteral("Updates/testBuilds"), include);
+    m_settings->sync();
+}
+
+QString AppPaths::skippedUpdateVersion() const
+{
+    return m_settings->value(QStringLiteral("Updates/skippedVersion")).toString();
+}
+
+void AppPaths::setSkippedUpdateVersion(const QString &version)
+{
+    m_settings->setValue(QStringLiteral("Updates/skippedVersion"), version);
+    m_settings->sync();
+}
+
+QDateTime AppPaths::lastUpdateCheck() const
+{
+    return m_settings->value(QStringLiteral("Updates/lastCheck")).toDateTime();
+}
+
+void AppPaths::setLastUpdateCheck(const QDateTime &when)
+{
+    m_settings->setValue(QStringLiteral("Updates/lastCheck"), when);
+    m_settings->sync();
+}
+
+QString AppPaths::lastStartedVersion() const
+{
+    return m_settings->value(QStringLiteral("Updates/lastStartedVersion")).toString();
+}
+
+void AppPaths::setLastStartedVersion(const QString &version)
+{
+    m_settings->setValue(QStringLiteral("Updates/lastStartedVersion"), version);
+    m_settings->sync();
+}
+
+bool AppPaths::showWhatsNew() const
+{
+    return m_settings->value(QStringLiteral("Updates/showWhatsNew"), true).toBool();
+}
+
+void AppPaths::setShowWhatsNew(bool show)
+{
+    m_settings->setValue(QStringLiteral("Updates/showWhatsNew"), show);
+    m_settings->sync();
+}
+
+QString AppPaths::currency() const
+{
+    return m_settings->value(QStringLiteral("currency")).toString();
+}
+
+void AppPaths::setCurrency(const QString &code)
+{
+    m_settings->setValue(QStringLiteral("currency"), code);
+    m_settings->sync();
+}
+
+QList<AppPaths::UiLanguage> AppPaths::uiLanguages()
+{
+    QList<UiLanguage> languages{
+        {QStringLiteral("en"), QStringLiteral("English")},
+    };
+    // Every bundled translation (:/i18n/fmplayeranalyzer_<code>.qm), labelled
+    // with its own name for the language. The English file only holds plural
+    // forms; English itself is the source language.
+    const QString prefix = QStringLiteral("fmplayeranalyzer_");
+    const QStringList files = QDir(QStringLiteral(":/i18n"))
+                                  .entryList({prefix + QStringLiteral("*.qm")}, QDir::Files, QDir::Name);
+    for (const QString &file : files) {
+        const QString code = file.mid(prefix.size()).chopped(3);
+        if (code == QLatin1String("en"))
+            continue;
+        QString label = QLocale(code).nativeLanguageName();
+        if (label.isEmpty())
+            label = code;
+        label[0] = label[0].toUpper();
+        languages.append({code, label});
+    }
+    return languages;
 }
 
 } // namespace fm
