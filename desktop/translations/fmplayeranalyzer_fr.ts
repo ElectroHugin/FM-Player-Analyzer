@@ -1297,13 +1297,6 @@ Détails : %1</translation>
         <source>Player selection considers both phases, playing time and natural positions. Within the configured DWRS allowance, the same players are assigned by manual side preferences first, then short paths between phases. Pinned positions are kept.</source>
         <translation>La sélection des joueurs tient compte des deux phases, du temps de jeu et des postes naturels. Dans la marge DWRS réglée, les mêmes joueurs sont placés d&apos;abord selon les préférences de côté manuelles, puis selon les trajets les plus courts entre les phases. Les postes fixés sont conservés.</translation>
     </message>
-    <message numerus="yes">
-        <source>Adjusted by hand (%n players). DWRS change from the suggestion: %1.</source>
-        <translation>
-            <numerusform>Ajusté à la main (%n joueur). Écart DWRS par rapport à la suggestion : %1.</numerusform>
-            <numerusform>Ajusté à la main (%n joueurs). Écart DWRS par rapport à la suggestion : %1.</numerusform>
-        </translation>
-    </message>
     <message>
         <source>OOP: %1</source>
         <translation>SB : %1</translation>
@@ -1405,6 +1398,17 @@ DWRS change from the assignment: Starting XI %3 · B-Team %4. Allowance per team
     <message>
         <source>No further players suitable as depth options for this tactic.</source>
         <translation>Aucun autre joueur ne convient comme option de profondeur pour cette tactique.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Adjusted by hand (%n players). DWRS change from the suggestion: Starting XI %1 · B-Team %2.</source>
+        <translation>
+            <numerusform>Ajusté à la main (%n joueur). Écart DWRS par rapport à la suggestion : onze de départ %1 · équipe B %2.</numerusform>
+            <numerusform>Ajusté à la main (%n joueurs). Écart DWRS par rapport à la suggestion : onze de départ %1 · équipe B %2.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Place · swap with · DWRS points of the B-Team</source>
+        <translation>Place · échanger avec · points DWRS de l&apos;équipe B</translation>
     </message>
 </context>
 <context>

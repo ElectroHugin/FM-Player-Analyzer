@@ -656,6 +656,59 @@ private slots:
         QCOMPARE(oopOptions[0].total, 125.0);
         QCOMPARE(oopOptions[0].bridges, options[0].bridges);
     }
+    void manualBridgeInBTeam()
+    {
+        // Two strong players start; the B-team holds two weaker ones. A B-team
+        // player can be moved by hand like a starter, the options value the
+        // B-team, and the starting XI stays as it was.
+        Definitions defs;
+        defs.setRoot(root(slotMap({{"AMR", "IF"}, {"AMC", "W"}}),
+                          slotMap({{"MR", "WM"}, {"ML", "WM"}})));
+        const std::vector<Player> players = {
+            makePlayer(QStringLiteral("a"), QStringLiteral("AM (RC), M (RL)")),
+            makePlayer(QStringLiteral("b"), QStringLiteral("AM (RC), M (RL)")),
+            makePlayer(QStringLiteral("c"), QStringLiteral("AM (RC), M (RL)")),
+            makePlayer(QStringLiteral("d"), QStringLiteral("AM (RC), M (RL)"))};
+        RoleRatings ratings;
+        ratings[QStringLiteral("IF")] = {{QStringLiteral("a"), 95}, {QStringLiteral("b"), 70},
+                                         {QStringLiteral("c"), 60}, {QStringLiteral("d"), 40}};
+        ratings[QStringLiteral("W")] = {{QStringLiteral("a"), 70}, {QStringLiteral("b"), 95},
+                                        {QStringLiteral("c"), 40}, {QStringLiteral("d"), 60}};
+        ratings[QStringLiteral("WM")] = {{QStringLiteral("a"), 80}, {QStringLiteral("b"), 80},
+                                         {QStringLiteral("c"), 50}, {QStringLiteral("d"), 50}};
+        SquadBuilder builder(defs, *m_config);
+        std::vector<const Player *> pool;
+        for (const Player &p : players)
+            pool.push_back(&p);
+
+        const auto best = builder.calculateTwoPhaseSquad(pool, QStringLiteral("T"), ratings, 0.5, false);
+        QCOMPARE(best.bTeamIp.value(QStringLiteral("AMR")).playerUid, QStringLiteral("c"));
+        QCOMPARE(best.bTeamIp.value(QStringLiteral("AMC")).playerUid, QStringLiteral("d"));
+        QCOMPARE(SquadBuilder::bTeamValue(best), 110.0);
+
+        const auto options = builder.bridgeOptions(pool, QStringLiteral("T"), ratings, 0.5, {},
+                                                   QStringLiteral("c"), true, false);
+        QCOMPARE(options.size(), 1);
+        QVERIFY(options[0].bTeam);
+        QCOMPARE(options[0].slot, QStringLiteral("AMC"));
+        QCOMPARE(options[0].swapUid, QStringLiteral("d"));
+        QCOMPARE(options[0].total, 90.0);
+
+        const auto moved = builder.calculateTwoPhaseSquad(pool, QStringLiteral("T"), ratings, 0.5,
+                                                          false, {}, {}, options[0].bridges);
+        QCOMPARE(moved.bTeamIp.value(QStringLiteral("AMC")).playerUid, QStringLiteral("c"));
+        QCOMPARE(moved.bTeamIp.value(QStringLiteral("AMR")).playerUid, QStringLiteral("d"));
+        QCOMPARE(SquadBuilder::bTeamValue(moved), 90.0);
+        QCOMPARE(SquadBuilder::startingValue(moved), SquadBuilder::startingValue(best));
+
+        // A B-team bridge of a starter is ignored and blocks nobody.
+        SquadBuilder::Bridges stale;
+        stale.insert(QStringLiteral("a"), qMakePair(QStringLiteral("AMC"), QStringLiteral("ML")));
+        const auto ignored = builder.calculateTwoPhaseSquad(pool, QStringLiteral("T"), ratings, 0.5,
+                                                            false, {}, {}, stale);
+        QCOMPARE(SquadBuilder::bTeamValue(ignored), 110.0);
+        QCOMPARE(ignored.bTeamIp.value(QStringLiteral("AMC")).playerUid, QStringLiteral("d"));
+    }
     void xiLimitCapsAGroupInBothLineUps()
     {
         // Three right-sided players for two places; the two best are limited

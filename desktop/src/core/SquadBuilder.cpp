@@ -601,7 +601,8 @@ TwoPhaseSquadResult SquadBuilder::calculateTwoPhaseSquad(const std::vector<const
                                                          double ipShare,
                                                          bool applyAptWeight,
                                                          const QHash<QString, QPair<QString, QString>> &fixedBridges,
-                                                         const XiLimit &xiLimit) const
+                                                         const XiLimit &xiLimit,
+                                                         const QHash<QString, QPair<QString, QString>> &bTeamBridges) const
 {
     TwoPhaseSquadResult result;
     const auto tacticIt = m_definitions.twoPhaseTactics().constFind(tactic);
@@ -977,7 +978,16 @@ TwoPhaseSquadResult SquadBuilder::calculateTwoPhaseSquad(const std::vector<const
     const std::vector<const Player *> afterXi =
         pickTeam(pool, result.startingIp, result.startingOop, fixedBridges, xiLimit,
                  result.startingBridgeLoss);
-    result.depthPool = pickTeam(afterXi, result.bTeamIp, result.bTeamOop, {}, {}, result.bTeamBridgeLoss);
+    // B-team bridges only for players left after the starting XI: a fixed
+    // slot of someone who now starts would otherwise block it for everybody.
+    Bridges bFixed;
+    for (const Player *p : afterXi) {
+        const auto it = bTeamBridges.constFind(p->uid);
+        if (it != bTeamBridges.cend())
+            bFixed.insert(p->uid, *it);
+    }
+    result.depthPool = pickTeam(afterXi, result.bTeamIp, result.bTeamOop, bFixed, {},
+                                result.bTeamBridgeLoss);
     return result;
 }
 
@@ -985,6 +995,16 @@ double SquadBuilder::startingValue(const TwoPhaseSquadResult &squad)
 {
     double total = 0.0;
     for (const XiCell &cell : squad.startingIp) {
+        if (cell.isFilled())
+            total += squad.valueOfUid.value(cell.playerUid);
+    }
+    return total;
+}
+
+double SquadBuilder::bTeamValue(const TwoPhaseSquadResult &squad)
+{
+    double total = 0.0;
+    for (const XiCell &cell : squad.bTeamIp) {
         if (cell.isFilled())
             total += squad.valueOfUid.value(cell.playerUid);
     }
@@ -1222,24 +1242,34 @@ QList<BridgeOption> SquadBuilder::bridgeOptions(const std::vector<const Player *
                                                 const QString &tactic, const RoleRatings &ratings,
                                                 double ipShare, const Bridges &fixed,
                                                 const QString &uid, bool ipPhase,
-                                                bool applyAptWeight) const
+                                                bool applyAptWeight, const XiLimit &xiLimit,
+                                                const Bridges &bTeamFixed) const
 {
     QList<BridgeOption> options;
     const auto tacticIt = m_definitions.twoPhaseTactics().constFind(tactic);
     if (tacticIt == m_definitions.twoPhaseTactics().constEnd())
         return options;
-    const TwoPhaseSquadResult current =
-        calculateTwoPhaseSquad(pool, tactic, ratings, ipShare, applyAptWeight, fixed);
+    const TwoPhaseSquadResult current = calculateTwoPhaseSquad(
+        pool, tactic, ratings, ipShare, applyAptWeight, fixed, xiLimit, bTeamFixed);
     const auto mine = current.slotsOfUid.constFind(uid);
     if (mine == current.slotsOfUid.cend())
-        return options; // not in the starting XI
+        return options; // in neither team
+    const auto inTeam = [&](const QHash<QString, XiCell> &team) {
+        const XiCell cell = team.value(mine->first);
+        return cell.playerUid == uid;
+    };
+    const bool bTeam = !inTeam(current.startingIp);
+    if (bTeam && !inTeam(current.bTeamIp))
+        return options;
+    const Bridges &teamFixed = bTeam ? bTeamFixed : fixed;
     const QString oldSlot = ipPhase ? mine->first : mine->second;
-    const QHash<QString, XiCell> &team = ipPhase ? current.startingIp : current.startingOop;
+    const QHash<QString, XiCell> &team = bTeam ? (ipPhase ? current.bTeamIp : current.bTeamOop)
+                                               : (ipPhase ? current.startingIp : current.startingOop);
     const QStringList &order = ipPhase ? tacticIt->ipOrder : tacticIt->oopOrder;
     for (const QString &slot : order) {
         if (slot == oldSlot)
             continue;
-        Bridges trial = fixed;
+        Bridges trial = teamFixed;
         auto own = *mine;
         (ipPhase ? own.first : own.second) = slot;
         // Whoever holds the slot moves to the player's old one (a swap).
@@ -1254,17 +1284,24 @@ QList<BridgeOption> SquadBuilder::bridgeOptions(const std::vector<const Player *
         }
         trial.insert(uid, own);
         const TwoPhaseSquadResult result =
-            calculateTwoPhaseSquad(pool, tactic, ratings, ipShare, applyAptWeight, trial);
+            bTeam ? calculateTwoPhaseSquad(pool, tactic, ratings, ipShare, applyAptWeight, fixed,
+                                           xiLimit, trial)
+                  : calculateTwoPhaseSquad(pool, tactic, ratings, ipShare, applyAptWeight, trial,
+                                           xiLimit, bTeamFixed);
         const auto placed = result.slotsOfUid.constFind(uid);
         if (placed == result.slotsOfUid.cend()
             || *placed != own
             || (!other.isEmpty() && result.slotsOfUid.value(other) != trial.value(other)))
             continue; // not possible (position missing)
+        // A B-team move must not pull the player into the starting XI.
+        if (bTeam && result.bTeamIp.value(own.first).playerUid != uid)
+            continue;
         BridgeOption option;
         option.slot = slot;
         option.swapUid = other;
         option.bridges = trial;
-        option.total = startingValue(result);
+        option.total = bTeam ? bTeamValue(result) : startingValue(result);
+        option.bTeam = bTeam;
         options.append(option);
     }
     return options;

@@ -1297,12 +1297,6 @@ Details: %1</source>
         <source>Player selection considers both phases, playing time and natural positions. Within the configured DWRS allowance, the same players are assigned by manual side preferences first, then short paths between phases. Pinned positions are kept.</source>
         <translation>选人时会考虑两个阶段、出场时间和自然位置。在设定的 DWRS 浮动范围内，先满足手动设置的左右侧偏好，再尽量缩短球员在两个阶段之间的换位距离。固定的位置保持不变。</translation>
     </message>
-    <message numerus="yes">
-        <source>Adjusted by hand (%n players). DWRS change from the suggestion: %1.</source>
-        <translation>
-            <numerusform>手动调整（%n 名球员）。相比建议的 DWRS 变化：%1。</numerusform>
-        </translation>
-    </message>
     <message>
         <source>OOP: %1</source>
         <translation>无球：%1</translation>
@@ -1404,6 +1398,16 @@ DWRS change from the assignment: Starting XI %3 · B-Team %4. Allowance per team
     <message>
         <source>No further players suitable as depth options for this tactic.</source>
         <translation>没有其他球员适合作为此战术的替补人选。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Adjusted by hand (%n players). DWRS change from the suggestion: Starting XI %1 · B-Team %2.</source>
+        <translation>
+            <numerusform>手动调整（%n 名球员）。相比建议的 DWRS 变化：首发阵容 %1 · B 队 %2。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Place · swap with · DWRS points of the B-Team</source>
+        <translation>位置 · 交换对象 · B 队 DWRS 总分</translation>
     </message>
 </context>
 <context>

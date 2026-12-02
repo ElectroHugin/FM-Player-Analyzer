@@ -19,6 +19,8 @@
 - FM27 Best XI uses every player's familiarity with every position from the save (1–20, the coloured dots in the game). From 8 on he counts fully on a place, as FM27 match engine tests show no penalty from there; from 7 down to 5 his value drops a little, below 5 he does not play there. Adjustable under Settings → Squad and analysis. Exports without these values keep the factor 0.80.
 - Hidden attributes (Consistency, Important Matches, Pressure, Professionalism, Temperament, Injury Proneness, Dirtiness, Versatility) can be read from an FM27 save on request: Settings → Import, off by default. DWRS rating profiles can then weight them; their weight stays 0 until you change it. Players without these values are rated as before.
 - Players are also rated for roles they have not been assigned when the line-up needs them.
+- FM27 Best XI: players of the B-Team can be moved by right-click too, like the starting XI.
+- The DWRS allowance for shorter paths between the two line-ups now goes up to 20 (previously 1).
 - Combined view: a place that is free with and without the ball shows as one box, and free places no longer draw connecting lines.
 - FM27 rating profile "DWRS FM27 · harvestgreen22" uses harvestgreen22's new measurements: attribute levels 1 to 20 (previously up to 18), matches against all 19 Premier League sides with their real tactics. Pace and Acceleration still count most; Work Rate counts less, Natural Fitness and Crossing no longer count, Decisions now does.
 - Saves using this profile switch to the new data and recalculate once. Edited profiles keep your changes; "Restore original" gives the new data.

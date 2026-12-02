@@ -1142,9 +1142,9 @@ QWidget *SettingsPage::buildSquadPage()
                      "possession. A player's value is this share of the role in possession plus "
                      "the rest of the role out of possession. Default 50 %."));
     m_bridgeToleranceSpin = sized(new QDoubleSpinBox, kNumberWidth);
-    m_bridgeToleranceSpin->setRange(0.0, 1.0);
+    m_bridgeToleranceSpin->setRange(0.0, AppConfig::kMaxBridgeTolerance);
     m_bridgeToleranceSpin->setDecimals(2);
-    m_bridgeToleranceSpin->setSingleStep(0.05);
+    m_bridgeToleranceSpin->setSingleStep(0.25);
     addRow(form, tr("DWRS allowance for shorter paths"), m_bridgeToleranceSpin);
     addHint(form, tr("Maximum loss for the whole eleven compared with the original assignment. Also "
                      "applies to the weighted selection score. 0 allows ties only. Within the allowance, "

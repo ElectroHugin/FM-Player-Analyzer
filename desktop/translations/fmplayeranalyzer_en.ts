@@ -4,10 +4,10 @@
 <context>
     <name>fm::BestXiPage</name>
     <message numerus="yes">
-        <source>Adjusted by hand (%n players). DWRS change from the suggestion: %1.</source>
+        <source>Adjusted by hand (%n players). DWRS change from the suggestion: Starting XI %1 · B-Team %2.</source>
         <translation>
-            <numerusform>Adjusted by hand (%n player). DWRS change from the suggestion: %1.</numerusform>
-            <numerusform>Adjusted by hand (%n players). DWRS change from the suggestion: %1.</numerusform>
+            <numerusform>Adjusted by hand (%n player). DWRS change from the suggestion: Starting XI %1 · B-Team %2.</numerusform>
+            <numerusform>Adjusted by hand (%n players). DWRS change from the suggestion: Starting XI %1 · B-Team %2.</numerusform>
         </translation>
     </message>
 </context>

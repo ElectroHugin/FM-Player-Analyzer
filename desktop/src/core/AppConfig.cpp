@@ -793,7 +793,7 @@ double AppConfig::bridgeTolerance() const
 {
     const double value = readValue(QStringLiteral("Phases/bridge_tolerance"),
                                    QStringLiteral("0.1")).toDouble();
-    return std::isfinite(value) ? std::clamp(value, 0.0, 1.0) : 0.1;
+    return std::isfinite(value) ? std::clamp(value, 0.0, kMaxBridgeTolerance) : 0.1;
 }
 
 double AppConfig::offPositionFactor() const
@@ -808,7 +808,7 @@ bool AppConfig::setOffPositionFactor(double value)
     if (!std::isfinite(value))
         return false;
     return writeValue(QStringLiteral("Phases/off_position_factor"),
-                      QString::number(std::clamp(value, 0.0, 1.0)));
+                      QString::number(std::clamp(value, 0.0, kMaxBridgeTolerance)));
 }
 
 bool AppConfig::setBridgeTolerance(double value)

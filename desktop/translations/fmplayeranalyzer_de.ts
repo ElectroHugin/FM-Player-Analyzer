@@ -1297,13 +1297,6 @@ Details: %1</translation>
         <source>Player selection considers both phases, playing time and natural positions. Within the configured DWRS allowance, the same players are assigned by manual side preferences first, then short paths between phases. Pinned positions are kept.</source>
         <translation>Die Spielerauswahl berücksichtigt beide Phasen, Spielzeit und natürliche Positionen. Innerhalb des eingestellten DWRS-Spielraums werden dieselben Spieler so zugeordnet, dass zuerst manuelle Seitenwünsche und dann kurze Wege zwischen den Phasen zählen. Fest gesetzte Positionen bleiben erhalten.</translation>
     </message>
-    <message numerus="yes">
-        <source>Adjusted by hand (%n players). DWRS change from the suggestion: %1.</source>
-        <translation>
-            <numerusform>Von Hand angepasst (%n Spieler). DWRS-Änderung gegenüber dem Vorschlag: %1.</numerusform>
-            <numerusform>Von Hand angepasst (%n Spieler). DWRS-Änderung gegenüber dem Vorschlag: %1.</numerusform>
-        </translation>
-    </message>
     <message>
         <source>OOP: %1</source>
         <translation>ohne: %1</translation>
@@ -1405,6 +1398,17 @@ DWRS-Änderung durch die Zuordnung: Startelf %3 · B-Team %4. Spielraum je Manns
     <message>
         <source>No further players suitable as depth options for this tactic.</source>
         <translation>Keine weiteren Spieler als Tiefen-Optionen für diese Taktik geeignet.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Adjusted by hand (%n players). DWRS change from the suggestion: Starting XI %1 · B-Team %2.</source>
+        <translation>
+            <numerusform>Von Hand angepasst (%n Spieler). DWRS-Änderung gegenüber dem Vorschlag: Startelf %1 · B-Team %2.</numerusform>
+            <numerusform>Von Hand angepasst (%n Spieler). DWRS-Änderung gegenüber dem Vorschlag: Startelf %1 · B-Team %2.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Place · swap with · DWRS points of the B-Team</source>
+        <translation>Platz · Tausch mit · DWRS-Punkte des B-Teams</translation>
     </message>
 </context>
 <context>

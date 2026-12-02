@@ -261,6 +261,7 @@ BestXiPage::BestXiPage(AppContext &context, ThemeManager &theme, QWidget *parent
         bridgeReset->setCursor(Qt::PointingHandCursor);
         connect(bridgeReset, &QPushButton::clicked, this, [this] {
             saveBridges(m_bridge.tactic, {});
+            saveBridges(m_bridge.tactic, {}, true);
             rebuild();
         });
         bridgeLayout->addWidget(m_bridgeNote, 1);
@@ -472,8 +473,7 @@ BestXiPage::BestXiPage(AppContext &context, ThemeManager &theme, QWidget *parent
                 [this](const QString &uid) { PlayerActions::openProfile(m_context, uid); });
         connect(combined, &TacticPitchWidget::playerContextMenuRequested, this,
                 [this, startingXi](const QString &uid, const QPoint &globalPos) {
-                    if (startingXi && !m_bridge.tactic.isEmpty()
-                        && m_bridge.slotsOfUid.contains(uid)) {
+                    if (hasBridgeMenu(uid)) {
                         showBridgeMenu(uid, globalPos, 3);
                         return;
                     }
@@ -508,11 +508,12 @@ BestXiPage::BestXiPage(AppContext &context, ThemeManager &theme, QWidget *parent
                 [this](const QString &uid) { PlayerActions::openProfile(m_context, uid); });
         connect(pitch, &TacticPitchWidget::playerContextMenuRequested, this,
                 [this, pitch](const QString &uid, const QPoint &globalPos) {
-                    // Starting XI of a two-phase tactic: bridges can be moved.
-                    const bool startingXi = pitch == m_xiPitch || pitch == m_xiIpPitch;
-                    if (startingXi && !m_bridge.tactic.isEmpty()
-                        && m_bridge.slotsOfUid.contains(uid)) {
-                        showBridgeMenu(uid, globalPos, pitch == m_xiIpPitch ? 1 : 2);
+                    // Starting XI and B-team of a two-phase tactic: bridges can be moved.
+                    const bool twoPhasePitch = pitch == m_xiPitch || pitch == m_xiIpPitch
+                                               || pitch == m_bTeamPitch || pitch == m_bTeamIpPitch;
+                    if (twoPhasePitch && hasBridgeMenu(uid)) {
+                        const bool ip = pitch == m_xiIpPitch || pitch == m_bTeamIpPitch;
+                        showBridgeMenu(uid, globalPos, ip ? 1 : 2);
                         return;
                     }
                     QString slot;
@@ -855,34 +856,60 @@ void BestXiPage::rebuild()
         const int share = m_context.config().ipSharePercent();
         // Manual bridges of players no longer in the pool (sold, injured,
         // not registered) are left out.
-        Bridges bridges;
-        {
-            const Bridges stored = loadBridges(tactic);
+        const auto storedInPool = [&](bool bTeam) {
+            Bridges bridges;
+            const Bridges stored = loadBridges(tactic, bTeam);
             for (const Player *player : firstPool) {
                 const auto it = stored.constFind(player->uid);
                 if (it != stored.cend())
                     bridges.insert(player->uid, *it);
             }
-        }
+            return bridges;
+        };
+        const Bridges bridges = storedInPool(false);
+        Bridges bTeamBridges = storedInPool(true);
         const TwoPhaseSquadResult squad = m_context.squadBuilder().calculateTwoPhaseSquad(
-            firstPool, tactic, ratings, share / 100.0, true, bridges, xiLimit);
+            firstPool, tactic, ratings, share / 100.0, true, bridges, xiLimit, bTeamBridges);
+        // Only B-team bridges of players who are in the B-team count (the
+        // others now start or are gone).
+        for (auto it = bTeamBridges.begin(); it != bTeamBridges.end();) {
+            if (squad.bTeamIp.value(squad.slotsOfUid.value(it.key()).first).playerUid != it.key())
+                it = bTeamBridges.erase(it);
+            else
+                ++it;
+        }
         m_bridge.tactic = tactic;
         m_bridge.pool = firstPool;
         m_bridge.share = share / 100.0;
+        m_bridge.xiLimit = xiLimit;
         m_bridge.bridges = bridges;
+        m_bridge.bTeamBridges = bTeamBridges;
         m_bridge.slotsOfUid = squad.slotsOfUid;
+        for (const XiCell &cell : squad.bTeamIp) {
+            if (cell.isFilled())
+                m_bridge.bTeamUids.insert(cell.playerUid);
+        }
         showNote(squad.startingOop); // the line-up actually shown
         m_bridge.current = SquadBuilder::startingValue(squad);
         m_bridge.optimum = bridges.isEmpty()
             ? m_bridge.current
             : SquadBuilder::startingValue(m_context.squadBuilder().calculateTwoPhaseSquad(
                   firstPool, tactic, ratings, share / 100.0, true, {}, xiLimit));
-        if (!bridges.isEmpty()) {
-            const double loss = m_bridge.optimum - m_bridge.current;
+        m_bridge.bCurrent = SquadBuilder::bTeamValue(squad);
+        m_bridge.bOptimum = bTeamBridges.isEmpty()
+            ? m_bridge.bCurrent
+            : SquadBuilder::bTeamValue(m_context.squadBuilder().calculateTwoPhaseSquad(
+                  firstPool, tactic, ratings, share / 100.0, true, bridges, xiLimit));
+        if (!bridges.isEmpty() || !bTeamBridges.isEmpty()) {
+            const auto change = [](double loss) {
+                return QLocale().toString(std::abs(loss) < 1e-9 ? 0.0 : -loss, 'f', 3);
+            };
             m_bridgeNote->setText(
-                tr("Adjusted by hand (%n players). DWRS change from the suggestion: %1.",
-                   nullptr, static_cast<int>(bridges.size()))
-                    .arg(QLocale().toString(std::abs(loss) < 1e-9 ? 0.0 : -loss, 'f', 3)));
+                tr("Adjusted by hand (%n players). DWRS change from the suggestion: "
+                   "Starting XI %1 · B-Team %2.",
+                   nullptr, static_cast<int>(bridges.size() + bTeamBridges.size()))
+                    .arg(change(m_bridge.optimum - m_bridge.current),
+                         change(m_bridge.bOptimum - m_bridge.bCurrent)));
             m_bridgeBar->setVisible(true);
         }
         const auto &slotMap = masterPositionMap(m_context.fmVersionId());
@@ -1011,14 +1038,14 @@ void BestXiPage::rebuild()
     m_sellBox->setVisible(!dev.sellCandidates.empty());
 }
 
-BestXiPage::Bridges BestXiPage::loadBridges(const QString &tactic) const
+BestXiPage::Bridges BestXiPage::loadBridges(const QString &tactic, bool bTeam) const
 {
-    return loadManualBridges(m_context, tactic);
+    return loadManualBridges(m_context, tactic, nullptr, bTeam);
 }
 
-void BestXiPage::saveBridges(const QString &tactic, const Bridges &bridges)
+void BestXiPage::saveBridges(const QString &tactic, const Bridges &bridges, bool bTeam)
 {
-    const QString key = QStringLiteral("bridges/") + tactic;
+    const QString key = manualBridgesKey(tactic, bTeam);
     if (bridges.isEmpty()) {
         m_context.database().removeSetting(key);
         return;
@@ -1102,10 +1129,16 @@ void BestXiPage::showBridgeMenu(const QString &uid, const QPoint &globalPos, int
         const QString text = QLocale().toString(value, 'f', 3);
         return value >= 0.0005 ? QStringLiteral("+") + text : value <= -0.0005 ? text : QStringLiteral("±0");
     };
+    const bool bTeam = state.bTeamUids.contains(uid);
+    const Bridges &teamBridges = bTeam ? state.bTeamBridges : state.bridges;
+    const double teamCurrent = bTeam ? state.bCurrent : state.current;
+    const double teamOptimum = bTeam ? state.bOptimum : state.optimum;
     PlayerActions::showContextMenu(m_context, this, uid, globalPos, [&](QMenu &menu) {
         const QPair<QString, QString> mine = state.slotsOfUid.value(uid);
         const bool scoutIp = (phases & 1) != 0;
-        addScoutActions(menu, scoutIp ? m_xiIpPitch : m_xiPitch, scoutIp ? mine.first : mine.second);
+        TacticPitchWidget *scoutPitch = bTeam ? (scoutIp ? m_bTeamIpPitch : m_bTeamPitch)
+                                              : (scoutIp ? m_xiIpPitch : m_xiPitch);
+        addScoutActions(menu, scoutPitch, scoutIp ? mine.first : mine.second);
         for (const bool ipPhase : {true, false}) {
             if ((phases & (ipPhase ? 1 : 2)) == 0)
                 continue;
@@ -1115,48 +1148,55 @@ void BestXiPage::showBridgeMenu(const QString &uid, const QPoint &globalPos, int
                                           : tr("↔ Change out-of-possession place (now %1)").arg(current));
             const QList<BridgeOption> options = m_context.squadBuilder().bridgeOptions(
                 state.pool, state.tactic, m_context.ratings(), state.share, state.bridges, uid,
-                ipPhase);
+                ipPhase, true, state.xiLimit, state.bTeamBridges);
             if (options.isEmpty()) {
                 sub->addAction(tr("No other place possible (position missing)"))
                     ->setEnabled(false);
             } else {
-                auto *caption = sub->addAction(tr("Place · swap with · DWRS points of the XI"));
+                auto *caption = sub->addAction(bTeam
+                                                   ? tr("Place · swap with · DWRS points of the B-Team")
+                                                   : tr("Place · swap with · DWRS points of the XI"));
                 caption->setEnabled(false);
                 sub->addSeparator();
             }
             for (const BridgeOption &option : options) {
                 const QString text =
                     option.swapUid.isEmpty()
-                        ? tr("%1 (free) · %2").arg(option.slot, delta(option.total - state.current))
+                        ? tr("%1 (free) · %2").arg(option.slot, delta(option.total - teamCurrent))
                         : tr("%1 · %2 · %3")
                               .arg(option.slot, nameOf(option.swapUid),
-                                   delta(option.total - state.current));
+                                   delta(option.total - teamCurrent));
                 const Bridges bridges = option.bridges;
                 const QString tactic = state.tactic;
-                sub->addAction(text, this, [this, tactic, bridges] {
-                    saveBridges(tactic, bridges);
+                sub->addAction(text, this, [this, tactic, bridges, bTeam] {
+                    saveBridges(tactic, bridges, bTeam);
                     rebuild();
                 });
             }
         }
-        if (state.bridges.contains(uid)) {
+        if (teamBridges.contains(uid)) {
             menu.addAction(tr("↺ Leave %1 to the analyzer again").arg(nameOf(uid)), this,
-                           [this, uid, tactic = state.tactic] {
-                               Bridges bridges = loadBridges(tactic);
+                           [this, uid, bTeam, tactic = state.tactic] {
+                               Bridges bridges = loadBridges(tactic, bTeam);
                                bridges.remove(uid);
-                               saveBridges(tactic, bridges);
+                               saveBridges(tactic, bridges, bTeam);
                                rebuild();
                            });
         }
-        if (!state.bridges.isEmpty()) {
+        if (!teamBridges.isEmpty()) {
             menu.addAction(tr("↺ Restore the analyzer's suggestion (%1)")
-                               .arg(delta(state.optimum - state.current)),
-                           this, [this, tactic = state.tactic] {
-                               saveBridges(tactic, {});
+                               .arg(delta(teamOptimum - teamCurrent)),
+                           this, [this, bTeam, tactic = state.tactic] {
+                               saveBridges(tactic, {}, bTeam);
                                rebuild();
                            });
         }
     });
+}
+
+bool BestXiPage::hasBridgeMenu(const QString &uid) const
+{
+    return !m_bridge.tactic.isEmpty() && m_bridge.slotsOfUid.contains(uid);
 }
 
 void BestXiPage::fillInjuryBox(const std::vector<const Player *> &injured,
