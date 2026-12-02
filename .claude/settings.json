@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ctest --test-dir desktop/build/msvc-release *)",
+      "PowerShell(ctest --test-dir desktop/build/msvc-release *)",
+      "PowerShell(.\\desktop\\scripts\\build.ps1 *)",
+      "Bash(cmake --build --preset msvc-release *)",
+      "PowerShell(cmake --build --preset msvc-release *)"
+    ],
+    "ask": [
+      "Bash(git push *)", "PowerShell(git push *)",
+      "Bash(git tag *)", "PowerShell(git tag *)"
+    ],
+    "deny": [
+      "Read(./.env)", "Read(./.env.local)", "Read(./.env.development)", "Read(./.env.production)", "Read(./.env.test)",
+      "Read(**/.env)", "Read(**/.env.local)", "Read(**/.env.development)", "Read(**/.env.production)", "Read(**/.env.test)",
+      "Edit(./.env)", "Edit(./.env.local)", "Edit(./.env.development)", "Edit(./.env.production)", "Edit(./.env.test)",
+      "Edit(**/.env)", "Edit(**/.env.local)", "Edit(**/.env.development)", "Edit(**/.env.production)", "Edit(**/.env.test)",
+      "Read(./secrets/**)", "Edit(./secrets/**)",
+      "Read(./legacy/.streamlit/secrets.toml)", "Edit(./legacy/.streamlit/secrets.toml)",
+      "Read(./legacy/databases/**)", "Edit(./legacy/databases/**)",
+      "Read(./legacy/backups/**)", "Edit(./legacy/backups/**)",
+      "Edit(./desktop/build*/**)",
+      "Edit(./desktop/translations/*.qm)"
+    ]
+  }
+}
