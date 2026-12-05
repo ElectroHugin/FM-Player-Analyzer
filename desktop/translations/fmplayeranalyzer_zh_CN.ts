@@ -1294,10 +1294,6 @@ Details: %1</source>
         <translation>球队的选拔方式</translation>
     </message>
     <message>
-        <source>Player selection considers both phases, playing time and natural positions. Within the configured DWRS allowance, the same players are assigned by manual side preferences first, then short paths between phases. Pinned positions are kept.</source>
-        <translation>选人时会考虑两个阶段、出场时间和自然位置。在设定的 DWRS 浮动范围内，先满足手动设置的左右侧偏好，再尽量缩短球员在两个阶段之间的换位距离。固定的位置保持不变。</translation>
-    </message>
-    <message>
         <source>OOP: %1</source>
         <translation>无球：%1</translation>
     </message>
@@ -1408,6 +1404,44 @@ DWRS change from the assignment: Starting XI %3 · B-Team %4. Allowance per team
     <message>
         <source>Place · swap with · DWRS points of the B-Team</source>
         <translation>位置 · 交换对象 · B 队 DWRS 总分</translation>
+    </message>
+    <message>
+        <source>Line-up settings →</source>
+        <translation>阵容设置 →</translation>
+    </message>
+    <message>
+        <source>Side switches, specialist allowance and position familiarity (Settings → Squad and analysis)</source>
+        <translation>换边、专职球员容差和位置熟练度（设置 → 阵容与分析）</translation>
+    </message>
+    <message>
+        <source>Player selection considers both phases, playing time and natural positions. Players keep their side between the two line-ups as set under side switches; when two teams are almost level, the one with more natural specialists wins. Within the configured DWRS allowance, the same players are assigned by manual side preferences first, then short paths between phases. Pinned positions are kept.</source>
+        <translation>球员选择会同时考虑两个阶段、出场时间和本职位置。球员在两套阵型之间按“换边”设置保持所在一侧；当两套阵容几乎持平时，本职专精球员更多的一方胜出。在设定的 DWRS 容差内，相同的球员先按手动侧位偏好分配，再按两个阶段之间最短的换位距离分配。已固定的位置保持不变。</translation>
+    </message>
+    <message>
+        <source>Strict</source>
+        <translation>严格</translation>
+    </message>
+    <message>
+        <source>Balanced</source>
+        <translation>均衡</translation>
+    </message>
+    <message>
+        <source>Free</source>
+        <translation>自由</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>Side switches between the line-ups: %1.</source>
+        <translation>两套阵型之间的换边：%1。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n place(s) stay empty. A lower familiarity cut-off lets more players stand in.</source>
+        <translation>
+            <numerusform>有 %n 个位置空缺。降低位置熟练度下限可让更多球员顶替。</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -6812,6 +6846,78 @@ Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 
     <message>
         <source>Position familiarity runs from 1 to 20 (the coloured dots in the game). From 8 upwards a player plays a position without a measurable penalty, so 8 is the default for the full value. Below the cut-off (default 5) he is not picked for that position. In between, his value there drops slightly along the curve. You can change both values here; the factor at the cut-off and the curve shape fine-tune the drop. Goalkeepers stay in goal.</source>
         <translation>位置熟练度范围为 1–20（即游戏中的彩色圆点）。从 8 起，球员在该位置上场没有可测量的惩罚，因此 8 是完全计入值的默认值。低于下限（默认 5）时，他不会被安排在该位置。两者之间，他在该处的数值沿曲线略有下降。两个数值都可以在此修改；下限时的系数和曲线形状用于微调下降幅度。门将始终留在球门。</translation>
+    </message>
+    <message>
+        <source>Automatic line-up (FM27 and later)</source>
+        <translation>自动排阵（FM27 及以后）</translation>
+    </message>
+    <message>
+        <source>Strict</source>
+        <translation>严格</translation>
+    </message>
+    <message>
+        <source>Balanced</source>
+        <translation>均衡</translation>
+    </message>
+    <message>
+        <source>Free</source>
+        <translation>自由</translation>
+    </message>
+    <message>
+        <source>Side switches between the line-ups</source>
+        <translation>两套阵型之间的换边</translation>
+    </message>
+    <message>
+        <source>Line without the ball</source>
+        <translation>无球时的线</translation>
+    </message>
+    <message>
+        <source>Left ↔ right</source>
+        <translation>左 ↔ 右</translation>
+    </message>
+    <message>
+        <source>Centre ↔ flank</source>
+        <translation>中路 ↔ 边路</translation>
+    </message>
+    <message>
+        <source>Defence</source>
+        <translation>防守</translation>
+    </message>
+    <message>
+        <source>Wing-backs and defensive midfield</source>
+        <translation>边翼卫与防守型中场</translation>
+    </message>
+    <message>
+        <source>Midfield</source>
+        <translation>中场</translation>
+    </message>
+    <message>
+        <source>Attacking midfield</source>
+        <translation>进攻型中场</translation>
+    </message>
+    <message>
+        <source>Strikers</source>
+        <translation>前锋</translation>
+    </message>
+    <message>
+        <source>Back to default (Balanced)</source>
+        <translation>恢复默认（均衡）</translation>
+    </message>
+    <message>
+        <source>Customize</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>DWRS allowance for specialists</source>
+        <translation>专职球员的 DWRS 容差</translation>
+    </message>
+    <message>
+        <source>When two line-ups are almost equal, the one whose players know their positions better wins: up to this many DWRS for the whole team. A clearly better player still plays. 0 turns this off. Default 2.</source>
+        <translation>当两套阵容几乎相同时，球员更熟悉自己位置的一方胜出：全队最多相差这么多 DWRS。明显更强的球员仍然会上场。0 表示关闭。默认 2。</translation>
+    </message>
+    <message>
+        <source>Applies when the app picks the Best XI and B-team itself. Without the ball a player has his base position; with the ball he may move elsewhere. Changes of height are always allowed. Balanced keeps every player on his flank (left stays left, right stays right), except on the attacking-midfield line, where wingers may swap. Strict keeps wingers on their flank too, and keeps defenders and defensive midfielders in the centre or on the flank. Free allows every switch. Places you set by right-click are never restricted, and a place only stays empty if it would without the rules too.</source>
+        <translation>当应用自动排出最佳阵容和 B队时生效。无球时球员处于基础位置，持球时可以移动到别处。纵向位置变化始终允许。“均衡”让每名球员留在自己的一侧（左路留左，右路留右），但进攻型中场线除外，边锋可以互换。“严格”还会让边锋留在自己一侧，并让后卫和防守型中场只留在中路或只留在边路。“自由”允许任何换位。你通过右键设定的位置永不受限，并且只有在没有这些规则时同样会空缺的位置才会空缺。</translation>
     </message>
 </context>
 <context>

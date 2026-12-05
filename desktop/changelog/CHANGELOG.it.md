@@ -24,6 +24,8 @@
 - I giocatori vengono valutati anche per ruoli non assegnati quando la formazione ne ha bisogno.
 - Migliore XI FM27: anche i giocatori della squadra B si spostano con il clic destro, come i titolari.
 - La tolleranza DWRS per percorsi più brevi tra i due schieramenti ora arriva fino a 20 (prima 1).
+- Migliore XI FM27: i giocatori mantengono la loro fascia tra le due formazioni (la sinistra resta a sinistra, la destra a destra); solo le ali sulla linea della trequarti possono scambiarsi. Si sceglie Rigido, Bilanciato (predefinito) o Libero, oppure linea per linea, in Impostazioni → Rosa e analisi → Formazione automatica. I posti fissati con il clic destro non sono limitati.
+- Quando due formazioni sono quasi uguali (fino a 2 DWRS per l'intera squadra, regolabile), vince quella con più giocatori nelle loro posizioni naturali.
 - Vista combinata: un posto libero sia in possesso sia non in possesso appare in un unico riquadro, e i posti liberi non disegnano più linee di collegamento.
 - Il profilo di valutazione FM27 «DWRS FM27 · harvestgreen22» usa le nuove misurazioni di harvestgreen22: livelli di attributo da 1 a 20 (prima fino a 18), partite contro tutte le 19 squadre di Premier League con le loro tattiche reali. Velocità e Accelerazione contano ancora di più; Impegno conta meno, Integrità fisica e Cross non contano più, Decisioni ora sì.
 - I salvataggi con questo profilo passano ai nuovi dati e vengono ricalcolati una volta. I profili modificati mantengono le tue modifiche; «Ripristina originale» fornisce i nuovi dati.

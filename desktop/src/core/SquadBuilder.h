@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Player.h"
+#include "SideSwitch.h"
 
 #include <QHash>
 #include <QSet>
@@ -275,6 +276,8 @@ private:
     double m_naturalPosMultiplier = 1.0;
     double m_offPositionFactor = 0.0;
     PositionFamiliarity::Curve m_familiarity;
+    SideSwitch::Rules m_sideRules;
+    double m_familiarityTieTolerance = 0.0;
     QHash<QString, double> m_aptWeights; // display name -> weight
     std::shared_ptr<const RatingSnapshot> m_ratingSnapshot;
 };

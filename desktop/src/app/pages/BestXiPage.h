@@ -152,6 +152,7 @@ private:
     QLabel *m_xiIpTitle = nullptr;
     QLabel *m_bIpTitle = nullptr;
     QLabel *m_phaseNote = nullptr;
+    QToolButton *m_lineUpSettingsButton = nullptr; // opens Settings -> Squad and analysis
     QWidget *m_bridgeBar = nullptr;            // "manually adjusted: -x" + reset
     QLabel *m_bridgeNote = nullptr;
     // State of the last two-phase calculation, for the bridge menu.

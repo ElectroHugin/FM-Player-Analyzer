@@ -24,6 +24,8 @@
 - Spieler werden auch für Rollen bewertet, die ihnen nicht zugewiesen sind, wenn die Aufstellung sie braucht.
 - FM27 Best XI: Spieler des B-Teams lassen sich jetzt wie in der Startelf per Rechtsklick verschieben.
 - Der DWRS-Spielraum für kürzere Wege zwischen den beiden Aufstellungen geht jetzt bis 20 (bisher 1).
+- FM27 Best XI: Spieler behalten ihre Seite zwischen den beiden Aufstellungen (links bleibt links, rechts bleibt rechts); nur Flügelspieler auf der Linie des offensiven Mittelfelds dürfen tauschen. Wählbar als Streng, Ausgewogen (Standard) oder Frei, oder je Linie, unter Einstellungen → Kader und Analyse → Automatische Aufstellung. Plätze, die du per Rechtsklick setzt, sind nicht eingeschränkt.
+- Sind zwei Aufstellungen fast gleich (bis 2 DWRS für das ganze Team, einstellbar), gewinnt die mit mehr Spielern auf ihren angestammten Positionen.
 - Kombinierte Ansicht: Ein Platz, der mit und ohne Ball frei ist, erscheint als ein Kasten, und freie Plätze zeichnen keine Verbindungslinien mehr.
 - FM27-Bewertungsprofil „DWRS FM27 · harvestgreen22“ nutzt die neuen Messungen von harvestgreen22: Attributwerte 1 bis 20 (bisher bis 18), Spiele gegen alle 19 Premier-League-Teams mit ihren echten Taktiken. Schnelligkeit und Antritt zählen weiter am meisten; Einsatzfreude zählt weniger, Grundfitness und Flanken zählen nicht mehr, Entscheidungen jetzt schon.
 - Spielstände mit diesem Profil wechseln auf die neuen Daten und rechnen einmal neu. Bearbeitete Profile behalten deine Änderungen; „Original wiederherstellen“ liefert die neuen Daten.

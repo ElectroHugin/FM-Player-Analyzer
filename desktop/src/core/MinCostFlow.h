@@ -6,7 +6,7 @@
 
 namespace fm {
 
-// Exact minimum-cost flow (successive shortest paths with Bellman-Ford, so
+// Exact minimum-cost flow (successive shortest paths with queue-based Bellman-Ford, so
 // negative edge costs are fine). Built for small graphs such as the FM27 best
 // XI (two line-ups of 11 slots plus a squad): a few hundred nodes, a handful
 // of augmentations. Integer costs keep the optimum exact.

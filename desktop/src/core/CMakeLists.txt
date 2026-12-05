@@ -5,6 +5,8 @@ add_library(fmcore STATIC
     Assignment.cpp
     BridgeAssignment.h
     BridgeAssignment.cpp
+    SideSwitch.h
+    SideSwitch.cpp
     AttributeTiers.h
     AttributeTiers.cpp
     Attributes.h

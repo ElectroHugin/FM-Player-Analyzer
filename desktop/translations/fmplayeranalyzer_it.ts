@@ -1294,10 +1294,6 @@ Dettagli: %1</translation>
         <translation>Come viene scelta la squadra</translation>
     </message>
     <message>
-        <source>Player selection considers both phases, playing time and natural positions. Within the configured DWRS allowance, the same players are assigned by manual side preferences first, then short paths between phases. Pinned positions are kept.</source>
-        <translation>La scelta dei giocatori considera entrambe le fasi, il minutaggio e le posizioni naturali. Entro il margine DWRS impostato, gli stessi giocatori vengono disposti prima secondo le preferenze di lato manuali, poi secondo i percorsi più brevi tra le fasi. Le posizioni fissate restano.</translation>
-    </message>
-    <message>
         <source>OOP: %1</source>
         <translation>NP: %1</translation>
     </message>
@@ -1409,6 +1405,45 @@ Variazione DWRS rispetto all&apos;assegnazione: titolari %3 · squadra B %4. Mar
     <message>
         <source>Place · swap with · DWRS points of the B-Team</source>
         <translation>Posto · scambia con · punti DWRS della squadra B</translation>
+    </message>
+    <message>
+        <source>Line-up settings →</source>
+        <translation>Impostazioni formazione →</translation>
+    </message>
+    <message>
+        <source>Side switches, specialist allowance and position familiarity (Settings → Squad and analysis)</source>
+        <translation>Cambi di fascia, tolleranza per gli specialisti e familiarità con la posizione (Impostazioni → Rosa e analisi)</translation>
+    </message>
+    <message>
+        <source>Player selection considers both phases, playing time and natural positions. Players keep their side between the two line-ups as set under side switches; when two teams are almost level, the one with more natural specialists wins. Within the configured DWRS allowance, the same players are assigned by manual side preferences first, then short paths between phases. Pinned positions are kept.</source>
+        <translation>La scelta dei giocatori considera entrambe le fasi, il minutaggio e le posizioni naturali. I giocatori mantengono la loro fascia tra le due formazioni secondo l&apos;impostazione dei cambi di fascia; quando due squadre sono quasi alla pari, vince quella con più veri specialisti. Entro la tolleranza DWRS configurata, gli stessi giocatori vengono assegnati prima secondo le preferenze di fascia manuali, poi secondo i percorsi più brevi tra le fasi. Le posizioni fissate restano.</translation>
+    </message>
+    <message>
+        <source>Strict</source>
+        <translation>Rigido</translation>
+    </message>
+    <message>
+        <source>Balanced</source>
+        <translation>Bilanciato</translation>
+    </message>
+    <message>
+        <source>Free</source>
+        <translation>Libero</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Personalizzato</translation>
+    </message>
+    <message>
+        <source>Side switches between the line-ups: %1.</source>
+        <translation>Cambi di fascia tra le formazioni: %1.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n place(s) stay empty. A lower familiarity cut-off lets more players stand in.</source>
+        <translation>
+            <numerusform>%n posto resta vuoto. Una soglia di familiarità più bassa permette a più giocatori di adattarsi.</numerusform>
+            <numerusform>%n posti restano vuoti. Una soglia di familiarità più bassa permette a più giocatori di adattarsi.</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -6816,6 +6851,78 @@ Tattiche di esempio: copia le due tattiche di esempio incluse (Control Press · 
     <message>
         <source>Position familiarity runs from 1 to 20 (the coloured dots in the game). From 8 upwards a player plays a position without a measurable penalty, so 8 is the default for the full value. Below the cut-off (default 5) he is not picked for that position. In between, his value there drops slightly along the curve. You can change both values here; the factor at the cut-off and the curve shape fine-tune the drop. Goalkeepers stay in goal.</source>
         <translation>La familiarità con la posizione va da 1 a 20 (i punti colorati nel gioco). Da 8 in su un giocatore gioca una posizione senza penalità misurabili, quindi 8 è il predefinito per il valore pieno. Sotto la soglia (predefinita 5) non viene schierato in quella posizione. In mezzo, il suo valore lì scende leggermente lungo la curva. Puoi cambiare entrambi i valori qui; il fattore alla soglia e la forma della curva regolano il calo. I portieri restano in porta.</translation>
+    </message>
+    <message>
+        <source>Automatic line-up (FM27 and later)</source>
+        <translation>Formazione automatica (FM27 e successivi)</translation>
+    </message>
+    <message>
+        <source>Strict</source>
+        <translation>Rigido</translation>
+    </message>
+    <message>
+        <source>Balanced</source>
+        <translation>Bilanciato</translation>
+    </message>
+    <message>
+        <source>Free</source>
+        <translation>Libero</translation>
+    </message>
+    <message>
+        <source>Side switches between the line-ups</source>
+        <translation>Cambi di fascia tra le formazioni</translation>
+    </message>
+    <message>
+        <source>Line without the ball</source>
+        <translation>Linea non in possesso</translation>
+    </message>
+    <message>
+        <source>Left ↔ right</source>
+        <translation>Sinistra ↔ destra</translation>
+    </message>
+    <message>
+        <source>Centre ↔ flank</source>
+        <translation>Centro ↔ fascia</translation>
+    </message>
+    <message>
+        <source>Defence</source>
+        <translation>Difesa</translation>
+    </message>
+    <message>
+        <source>Wing-backs and defensive midfield</source>
+        <translation>Esterni e centrocampo difensivo</translation>
+    </message>
+    <message>
+        <source>Midfield</source>
+        <translation>Centrocampo</translation>
+    </message>
+    <message>
+        <source>Attacking midfield</source>
+        <translation>Trequarti</translation>
+    </message>
+    <message>
+        <source>Strikers</source>
+        <translation>Attacco</translation>
+    </message>
+    <message>
+        <source>Back to default (Balanced)</source>
+        <translation>Torna al predefinito (Bilanciato)</translation>
+    </message>
+    <message>
+        <source>Customize</source>
+        <translation>Personalizza</translation>
+    </message>
+    <message>
+        <source>DWRS allowance for specialists</source>
+        <translation>Tolleranza DWRS per gli specialisti</translation>
+    </message>
+    <message>
+        <source>When two line-ups are almost equal, the one whose players know their positions better wins: up to this many DWRS for the whole team. A clearly better player still plays. 0 turns this off. Default 2.</source>
+        <translation>Quando due formazioni sono quasi uguali, vince quella i cui giocatori conoscono meglio le loro posizioni: fino a questi DWRS per l&apos;intera squadra. Un giocatore nettamente migliore gioca comunque. 0 disattiva la regola. Predefinito 2.</translation>
+    </message>
+    <message>
+        <source>Applies when the app picks the Best XI and B-team itself. Without the ball a player has his base position; with the ball he may move elsewhere. Changes of height are always allowed. Balanced keeps every player on his flank (left stays left, right stays right), except on the attacking-midfield line, where wingers may swap. Strict keeps wingers on their flank too, and keeps defenders and defensive midfielders in the centre or on the flank. Free allows every switch. Places you set by right-click are never restricted, and a place only stays empty if it would without the rules too.</source>
+        <translation>Vale quando l&apos;app sceglie da sola Migliore XI e Squadra B. Non in possesso un giocatore ha la sua posizione di base; in possesso può spostarsi altrove. I cambi di altezza sono sempre permessi. Bilanciato tiene ogni giocatore sulla sua fascia (la sinistra resta a sinistra, la destra a destra), tranne sulla linea della trequarti, dove le ali possono scambiarsi. Rigido tiene anche le ali sulla loro fascia e lascia difensori e mediani o al centro o sulla fascia. Libero permette ogni cambio. I posti che fissi con il clic destro non sono mai limitati, e un posto resta vuoto solo se lo resterebbe anche senza le regole.</translation>
     </message>
 </context>
 <context>
