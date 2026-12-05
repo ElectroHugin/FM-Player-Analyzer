@@ -10,6 +10,13 @@
             <numerusform>Adjusted by hand (%n players). DWRS change from the suggestion: Starting XI %1 · B-Team %2.</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source>%n place(s) stay empty. A lower familiarity cut-off lets more players stand in.</source>
+        <translation>
+            <numerusform>%n place stays empty. A lower familiarity cut-off lets more players stand in.</numerusform>
+            <numerusform>%n places stay empty. A lower familiarity cut-off lets more players stand in.</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>fm::DashboardPage</name>

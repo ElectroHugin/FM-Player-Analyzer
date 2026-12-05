@@ -141,6 +141,7 @@ QString hostPage(const QString &pageId)
         {QStringLiteral("signing_advisor"), QStringLiteral("best_xi")},
         {QStringLiteral("scouting_matrix"), QStringLiteral("squad_matrix")},
         {QStringLiteral("scouting_roles"), QStringLiteral("role_analysis")},
+        {QStringLiteral("settings_squad_analysis"), QStringLiteral("settings")},
     };
     return hosts.value(pageId, pageId);
 }

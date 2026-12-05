@@ -1,6 +1,7 @@
 #pragma once
 
 #include "PositionFamiliarity.h"
+#include "SideSwitch.h"
 
 #include <QDateTime>
 #include <QHash>
@@ -166,6 +167,16 @@ public:
     static constexpr double kMaxBridgeTolerance = 20.0;
     double bridgeTolerance() const;
     bool setBridgeTolerance(double value);
+    // DWRS a whole team may lose so that players more familiar with their
+    // positions play (sum over the team, 0..kMaxBridgeTolerance, default 2,
+    // 0 = off): among the teams within it the one with the highest
+    // familiarity wins.
+    double familiarityTieTolerance() const;
+    bool setFamiliarityTieTolerance(double value);
+    // Which flank changes an automatic FM27 line-up allows between a player's
+    // slot without and with the ball (SideSwitch), default Balanced.
+    SideSwitch::Rules sideSwitchRules() const;
+    bool setSideSwitchRules(const SideSwitch::Rules &rules);
     // FM27: multiplier for a player on a slot outside his positions
     // (stand-in in one line-up) when his familiarity values are unknown
     // (exports), 0 = never, default 0.8.

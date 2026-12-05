@@ -9,6 +9,7 @@
 #include "PageHelpers.h"
 #include "SigningAdvisorTab.h"
 #include "core/Registration.h"
+#include "core/SideSwitch.h"
 #include "core/SquadBuilder.h"
 #include "core/TalentEngine.h"
 #include "core/Utils.h"
@@ -250,6 +251,16 @@ BestXiPage::BestXiPage(AppContext &context, ThemeManager &theme, QWidget *parent
         m_phaseNote->setObjectName(QStringLiteral("kpiCaption"));
         m_phaseNote->setVisible(false);
         tabLayout->addWidget(m_phaseNote);
+        m_lineUpSettingsButton = new QToolButton(tab);
+        m_lineUpSettingsButton->setText(tr("Line-up settings →"));
+        m_lineUpSettingsButton->setObjectName(QStringLiteral("foldButton"));
+        m_lineUpSettingsButton->setCursor(Qt::PointingHandCursor);
+        m_lineUpSettingsButton->setToolTip(tr("Side switches, specialist allowance and position "
+                                              "familiarity (Settings → Squad and analysis)"));
+        m_lineUpSettingsButton->setVisible(false);
+        connect(m_lineUpSettingsButton, &QToolButton::clicked, this,
+                [this] { m_context.requestNavigation(QStringLiteral("settings_squad_analysis")); });
+        tabLayout->addWidget(m_lineUpSettingsButton, 0, Qt::AlignLeft);
 
         m_bridgeBar = new QFrame(tab);
         m_bridgeBar->setObjectName(QStringLiteral("bridgeBar"));
@@ -614,6 +625,7 @@ void BestXiPage::rebuild()
         m_twoPhase = false;
         m_viewControls->hide();
         m_phaseNote->hide();
+        m_lineUpSettingsButton->hide();
         m_bridgeBar->hide();
         m_outageBox->setVisible(false);
         m_clubNotice->setVisible(true);
@@ -839,13 +851,16 @@ void BestXiPage::rebuild()
     m_twoPhase = twoPhase;
     m_hintToggle->setText(twoPhase ? tr("How the team is picked") : tr("Provably optimal"));
     m_hint->setText(twoPhase
-        ? tr("Player selection considers both phases, playing time and natural positions. Within "
-             "the configured DWRS allowance, the same players are assigned by manual side "
-             "preferences first, then short paths between phases. Pinned positions are kept.")
+        ? tr("Player selection considers both phases, playing time and natural positions. Players "
+             "keep their side between the two line-ups as set under side switches; when two teams "
+             "are almost level, the one with more natural specialists wins. Within the configured "
+             "DWRS allowance, the same players are assigned by manual side preferences first, then "
+             "short paths between phases. Pinned positions are kept.")
         : algorithmHint());
     m_viewControls->setVisible(twoPhase && m_tabs->currentIndex() == 0);
     applyPhaseView();
     m_phaseNote->setVisible(twoPhase);
+    m_lineUpSettingsButton->setVisible(twoPhase);
     m_bridge = BridgeState();
     m_bridgeBar->setVisible(false);
     if (twoPhase) {
@@ -998,6 +1013,35 @@ void BestXiPage::rebuild()
                 standIn = true;
                 familiarity |= std::abs(cell.positionFactor - offFactor) > 1e-9;
             }
+        }
+        {
+            // Which side switches the automatic line-up allows, and empty
+            // places (a lower familiarity cut-off may fill them).
+            QString levelName;
+            switch (SideSwitch::levelOf(m_context.config().sideSwitchRules())) {
+            case SideSwitch::Level::Strict:
+                levelName = tr("Strict");
+                break;
+            case SideSwitch::Level::Balanced:
+                levelName = tr("Balanced");
+                break;
+            case SideSwitch::Level::Free:
+                levelName = tr("Free");
+                break;
+            case SideSwitch::Level::Custom:
+                levelName = tr("Custom");
+                break;
+            }
+            QString extra = tr("Side switches between the line-ups: %1.").arg(levelName);
+            int empty = 0;
+            for (const auto *team : {&squad.startingOop, &squad.bTeamOop})
+                for (const XiCell &cell : *team)
+                    empty += cell.isFilled() ? 0 : 1;
+            if (empty > 0)
+                extra += QLatin1Char(' ')
+                         + tr("%n place(s) stay empty. A lower familiarity cut-off lets more players "
+                              "stand in.", "", empty);
+            m_phaseNote->setText(m_phaseNote->text() + QLatin1Char('\n') + extra);
         }
         if (standIn)
             m_phaseNote->setText(

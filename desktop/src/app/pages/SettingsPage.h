@@ -46,6 +46,8 @@ public:
 
     // Opens a section by its id, e.g. "dwrs_weights" (screenshot tour); false if unknown.
     bool openSettingsSection(const QString &sectionId);
+    // "settings_squad_analysis" (from a hint on another page) opens that section.
+    void showSection(const QString &pageId) override;
 
 signals:
     void recalcRequested(); // weights changed or asked for -> MainWindow runs the recalc
@@ -101,6 +103,13 @@ private:
     QDoubleSpinBox *m_familiarityFactorSpin = nullptr;
     QDoubleSpinBox *m_familiarityShapeSpin = nullptr;
     QLabel *m_familiarityPreview = nullptr;
+    // Automatic line-up (FM27): side switches and the specialist allowance.
+    QComboBox *m_sideLevelCombo = nullptr;
+    QList<QCheckBox *> m_sideLeftRightChecks; // per SideSwitch::Line
+    QList<QCheckBox *> m_sideCentreChecks;
+    QDoubleSpinBox *m_tieToleranceSpin = nullptr;
+    void applySideLevel(int level);   // combo -> checkboxes
+    void updateSideLevelFromChecks(); // checkboxes -> combo
     void updateFamiliarityPreview();
     QSpinBox *m_maxDepthRolesSpin = nullptr;
     QSpinBox *m_minLoanTalentSpin = nullptr;

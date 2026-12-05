@@ -19,6 +19,7 @@
 #include "core/Constants.h"
 #include "core/Utils.h"
 #include "core/ProfileStore.h"
+#include "core/SideSwitch.h"
 #include <QJsonDocument>
 #include <QTableWidget>
 #include <QHeaderView>
@@ -391,6 +392,12 @@ void SettingsPage::addSection(const QString &groupTitle, const QString &title,
     auto *item = new QListWidgetItem(title, m_nav);
     item->setData(Qt::UserRole, pageIndex);
     m_sectionRows.insert(QString::fromUtf8(sectionId), m_nav->row(item));
+}
+
+void SettingsPage::showSection(const QString &pageId)
+{
+    if (pageId.startsWith(QLatin1String("settings_")))
+        openSettingsSection(pageId.mid(int(qstrlen("settings_"))));
 }
 
 bool SettingsPage::openSettingsSection(const QString &sectionId)
@@ -1171,7 +1178,7 @@ QWidget *SettingsPage::buildSquadPage()
     addRow(form, tr("Factor at the cut-off"), m_familiarityFactorSpin);
     addRow(form, tr("Curve shape"), m_familiarityShapeSpin);
     m_familiarityPreview = new QLabel;
-    m_familiarityPreview->setWordWrap(true);
+    m_familiarityPreview->setWordWrap(false); // wrapped labels get clipped in this form
     addRow(form, tr("Preview"), m_familiarityPreview);
     addHint(form, tr("Position familiarity runs from 1 to 20 (the coloured dots in the game). "
                      "From 8 upwards a player plays a position without a measurable penalty, so "
@@ -1189,6 +1196,84 @@ QWidget *SettingsPage::buildSquadPage()
                      "empty. His value on that place is multiplied by this factor. 0 turns this "
                      "off. Goalkeepers stay in goal. Default 0.80."));
     addRow(form, tr("Max. roles per depth player"), m_maxDepthRolesSpin);
+
+    // Automatic line-up (FM27): which flank changes a player may make between
+    // his place without and with the ball, and the specialist allowance.
+    cards->addWidget(makeCard(tr("Automatic line-up (FM27 and later)"), QString(), &body));
+    form = makeForm(body);
+    m_sideLevelCombo = new QComboBox;
+    m_sideLevelCombo->addItem(tr("Strict"), int(SideSwitch::Level::Strict));
+    m_sideLevelCombo->addItem(tr("Balanced"), int(SideSwitch::Level::Balanced));
+    m_sideLevelCombo->addItem(tr("Free"), int(SideSwitch::Level::Free));
+    m_sideLevelCombo->addItem(tr("Custom"), int(SideSwitch::Level::Custom));
+    addRow(form, tr("Side switches between the line-ups"), m_sideLevelCombo);
+
+    // "Customize": one row per line, one checkbox per kind of switch.
+    auto *grid = new QGridLayout;
+    grid->setContentsMargins(0, 0, 0, 0);
+    grid->setHorizontalSpacing(16);
+    grid->addWidget(caption(tr("Line without the ball")), 0, 0);
+    grid->addWidget(caption(tr("Left ↔ right")), 0, 1);
+    grid->addWidget(caption(tr("Centre ↔ flank")), 0, 2);
+    const QStringList lines{tr("Defence"), tr("Wing-backs and defensive midfield"), tr("Midfield"),
+                            tr("Attacking midfield"), tr("Strikers")};
+    for (int line = 0; line < SideSwitch::kLineCount; ++line) {
+        grid->addWidget(new QLabel(lines[line]), line + 1, 0);
+        auto *leftRight = new QCheckBox;
+        auto *centre = new QCheckBox;
+        leftRight->setAccessibleName(lines[line] + QStringLiteral(": ") + tr("Left ↔ right"));
+        centre->setAccessibleName(lines[line] + QStringLiteral(": ") + tr("Centre ↔ flank"));
+        if (line == SideSwitch::Strikers) // no flank places in the striker line
+            leftRight->setEnabled(false);
+        grid->addWidget(leftRight, line + 1, 1, Qt::AlignHCenter);
+        grid->addWidget(centre, line + 1, 2, Qt::AlignHCenter);
+        m_sideLeftRightChecks << leftRight;
+        m_sideCentreChecks << centre;
+        for (QCheckBox *box : {leftRight, centre})
+            connect(box, &QCheckBox::toggled, this, [this] { updateSideLevelFromChecks(); });
+    }
+    auto *resetSides = new QPushButton(tr("Back to default (Balanced)"));
+    connect(resetSides, &QPushButton::clicked, this,
+            [this] { applySideLevel(int(SideSwitch::Level::Balanced)); });
+    grid->addWidget(resetSides, SideSwitch::kLineCount + 1, 0, 1, 3, Qt::AlignLeft);
+    auto *customBox = new QWidget;
+    customBox->setLayout(grid);
+    customBox->setVisible(false);
+    auto *customToggle = new QToolButton;
+    customToggle->setObjectName(QStringLiteral("foldButton"));
+    customToggle->setText(tr("Customize"));
+    customToggle->setCheckable(true);
+    customToggle->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    customToggle->setArrowType(Qt::RightArrow);
+    customToggle->setCursor(Qt::PointingHandCursor);
+    connect(customToggle, &QToolButton::toggled, this, [customToggle, customBox](bool open) {
+        customToggle->setArrowType(open ? Qt::DownArrow : Qt::RightArrow);
+        customBox->setVisible(open);
+    });
+    form->addRow(QString(), customToggle);
+    form->addRow(QString(), customBox);
+    connect(m_sideLevelCombo, &QComboBox::activated, this, [this](int index) {
+        const int level = m_sideLevelCombo->itemData(index).toInt();
+        if (level != int(SideSwitch::Level::Custom))
+            applySideLevel(level);
+    });
+    addHint(form, tr("Applies when the app picks the Best XI and B-team itself. Without the ball a "
+                     "player has his base position; with the ball he may move elsewhere. Changes of "
+                     "height are always allowed. Balanced keeps every player on his flank (left "
+                     "stays left, right stays right), except on the attacking-midfield line, where "
+                     "wingers may swap. Strict keeps wingers on their flank too, and keeps "
+                     "defenders and defensive midfielders in the centre or on the flank. Free allows every switch. Places you set by "
+                     "right-click are never restricted, and a place only stays empty if it would "
+                     "without the rules too."));
+
+    m_tieToleranceSpin = sized(new QDoubleSpinBox, kNumberWidth);
+    m_tieToleranceSpin->setRange(0.0, AppConfig::kMaxBridgeTolerance);
+    m_tieToleranceSpin->setDecimals(2);
+    m_tieToleranceSpin->setSingleStep(0.5);
+    addRow(form, tr("DWRS allowance for specialists"), m_tieToleranceSpin);
+    addHint(form, tr("When two line-ups are almost equal, the one whose players know their positions "
+                     "better wins: up to this many DWRS for the whole team. A clearly better "
+                     "player still plays. 0 turns this off. Default 2."));
 
     cards->addWidget(makeCard(tr("Youth and loans"), QString(), &body));
     form = makeForm(body);
@@ -2115,6 +2200,17 @@ void SettingsPage::refresh()
     m_ipShareSpin->setValue(config.ipSharePercent());
     m_bridgeToleranceSpin->setValue(config.bridgeTolerance());
     m_offPositionSpin->setValue(config.offPositionFactor());
+    m_tieToleranceSpin->setValue(config.familiarityTieTolerance());
+    {
+        const SideSwitch::Rules rules = config.sideSwitchRules();
+        for (int line = 0; line < SideSwitch::kLineCount; ++line) {
+            const QSignalBlocker a(m_sideLeftRightChecks[line]);
+            const QSignalBlocker b(m_sideCentreChecks[line]);
+            m_sideLeftRightChecks[line]->setChecked(rules.leftRight[size_t(line)]);
+            m_sideCentreChecks[line]->setChecked(rules.centreSide[size_t(line)]);
+        }
+        updateSideLevelFromChecks();
+    }
     {
         const PositionFamiliarity::Curve curve = config.familiarityCurve();
         m_familiarityFullSpin->setValue(curve.full);
@@ -2330,6 +2426,15 @@ void SettingsPage::saveAll()
     config.setIpSharePercent(m_ipShareSpin->value());
     config.setBridgeTolerance(m_bridgeToleranceSpin->value());
     config.setOffPositionFactor(m_offPositionSpin->value());
+    config.setFamiliarityTieTolerance(m_tieToleranceSpin->value());
+    {
+        SideSwitch::Rules rules;
+        for (int line = 0; line < SideSwitch::kLineCount; ++line) {
+            rules.leftRight[size_t(line)] = m_sideLeftRightChecks[line]->isChecked();
+            rules.centreSide[size_t(line)] = m_sideCentreChecks[line]->isChecked();
+        }
+        config.setSideSwitchRules(rules);
+    }
     {
         PositionFamiliarity::Curve curve;
         curve.full = m_familiarityFullSpin->value();
@@ -2452,6 +2557,30 @@ void SettingsPage::saveAll()
     } else {
         QMessageBox::information(this, tr("Settings"), tr("Settings saved."));
     }
+}
+
+void SettingsPage::applySideLevel(int level)
+{
+    const SideSwitch::Rules rules = SideSwitch::preset(SideSwitch::Level(level));
+    for (int line = 0; line < SideSwitch::kLineCount; ++line) {
+        const QSignalBlocker a(m_sideLeftRightChecks[line]);
+        const QSignalBlocker b(m_sideCentreChecks[line]);
+        m_sideLeftRightChecks[line]->setChecked(rules.leftRight[size_t(line)]);
+        m_sideCentreChecks[line]->setChecked(rules.centreSide[size_t(line)]);
+    }
+    updateSideLevelFromChecks();
+}
+
+void SettingsPage::updateSideLevelFromChecks()
+{
+    SideSwitch::Rules rules;
+    for (int line = 0; line < SideSwitch::kLineCount; ++line) {
+        rules.leftRight[size_t(line)] = m_sideLeftRightChecks[line]->isChecked();
+        rules.centreSide[size_t(line)] = m_sideCentreChecks[line]->isChecked();
+    }
+    const int index = m_sideLevelCombo->findData(int(SideSwitch::levelOf(rules)));
+    const QSignalBlocker blocker(m_sideLevelCombo);
+    m_sideLevelCombo->setCurrentIndex(index);
 }
 
 void SettingsPage::updateFamiliarityPreview()

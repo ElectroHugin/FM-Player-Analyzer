@@ -29,33 +29,38 @@ std::pair<int, std::int64_t> MinCostFlow::solve(int source, int sink, int maxFlo
     const size_t n = static_cast<size_t>(m_nodeCount);
     std::vector<std::int64_t> dist(n);
     std::vector<int> viaEdge(n);
+    std::vector<bool> queued(n);
+    std::vector<int> queue;
 
     while (flow < maxFlow) {
-        // Bellman-Ford over the residual graph (SPFA-free plain rounds: the
-        // graphs are tiny and this stays obviously correct). The residual
+        // Shortest paths over the residual graph: Bellman-Ford with a queue
+        // (only nodes whose distance changed are relaxed again). The residual
         // graph of a min-cost flow has no negative cycles.
         std::fill(dist.begin(), dist.end(), kInf);
         std::fill(viaEdge.begin(), viaEdge.end(), -1);
+        std::fill(queued.begin(), queued.end(), false);
         dist[static_cast<size_t>(source)] = 0;
-        for (size_t round = 0; round + 1 < n; ++round) {
-            bool changed = false;
-            for (size_t u = 0; u < n; ++u) {
-                if (dist[u] == kInf)
+        queue.clear();
+        queue.push_back(source);
+        queued[static_cast<size_t>(source)] = true;
+        for (size_t head = 0; head < queue.size(); ++head) {
+            const size_t u = static_cast<size_t>(queue[head]);
+            queued[u] = false;
+            for (const int e : m_adj[u]) {
+                const Edge &edge = m_edges[static_cast<size_t>(e)];
+                if (edge.capacity - edge.flow <= 0)
                     continue;
-                for (const int e : m_adj[u]) {
-                    const Edge &edge = m_edges[static_cast<size_t>(e)];
-                    if (edge.capacity - edge.flow <= 0)
-                        continue;
-                    const std::int64_t candidate = dist[u] + edge.cost;
-                    if (candidate < dist[static_cast<size_t>(edge.to)]) {
-                        dist[static_cast<size_t>(edge.to)] = candidate;
-                        viaEdge[static_cast<size_t>(edge.to)] = e;
-                        changed = true;
+                const std::int64_t candidate = dist[u] + edge.cost;
+                const size_t to = static_cast<size_t>(edge.to);
+                if (candidate < dist[to]) {
+                    dist[to] = candidate;
+                    viaEdge[to] = e;
+                    if (!queued[to]) {
+                        queued[to] = true;
+                        queue.push_back(edge.to);
                     }
                 }
             }
-            if (!changed)
-                break;
         }
         const std::int64_t pathCost = dist[static_cast<size_t>(sink)];
         if (pathCost == kInf || pathCost >= 0)
