@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.3.2 – 2026-12-06
 
 - New interface languages: Simplified Chinese (简体中文, contributed by the community), French, Italian, Spanish and Russian. Choose them in the Language menu. French, Italian, Spanish and Russian were made with an AI tool and are not yet reviewed by native speakers; corrections are welcome as a Translation issue.
 - Texts that are not translated yet show in English.

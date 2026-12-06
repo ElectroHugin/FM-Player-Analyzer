@@ -3,7 +3,7 @@
 <!-- Simplified Chinese translation of CHANGELOG.md, shown in the app ("What's new").
      Only the newest versions are translated; older ones show in English. -->
 
-## Unreleased
+## 2.3.2 – 2026-12-06
 
 - 新增界面语言：简体中文（由社区贡献）、法语、意大利语、西班牙语和俄语。可在“语言”菜单中选择。法语、意大利语、西班牙语和俄语由 AI 工具翻译，尚未经母语者审校；欢迎以 Translation issue 提交更正。
 - 尚未翻译的文本以英文显示。
