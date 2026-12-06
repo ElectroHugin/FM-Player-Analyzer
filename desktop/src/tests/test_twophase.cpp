@@ -15,6 +15,7 @@
 #include <QRandomGenerator>
 #include <QTemporaryDir>
 #include <QtTest>
+#include <QScopeGuard>
 
 #include <algorithm>
 #include <memory>
@@ -360,8 +361,11 @@ private slots:
 
     void playerNeedsAPositionInBothLineUps()
     {
-        // Olise has no D (R): even as the only right-sided attacker he cannot be
-        // the out-of-possession full-back, so the team stays one short.
+        // With stand-ins switched off (factor 0): Olise has no D (R), so even
+        // as the only right-sided attacker he cannot be the out-of-possession
+        // full-back, and the team stays one short.
+        m_config->setOffPositionFactor(0.0);
+        const auto restore = qScopeGuard([this] { m_config->setOffPositionFactor(0.8); });
         Definitions defs;
         defs.setRoot(root(slotMap({{"AMR", "IF"}, {"DR", "FB"}}),
                           slotMap({{"DR", "PFB"}, {"MR", "WM"}})));
@@ -377,6 +381,94 @@ private slots:
         QCOMPARE(r.slotsOfUid.value(QStringLiteral("boey")),
                  qMakePair(QStringLiteral("DR"), QStringLiteral("DR")));
         QCOMPARE(r.depthPool.size(), size_t(1));
+    }
+
+    void standInFillsASlotOutsideHisPositions()
+    {
+        // The out-of-possession shape has no right winger's slot that Olise
+        // (AM (R) only) can play. As a stand-in at MR he still makes the
+        // team, with his MR value lowered by the off-position factor.
+        Definitions defs;
+        defs.setRoot(root(slotMap({{"AMR", "IF"}, {"DR", "FB"}}),
+                          slotMap({{"DR", "PFB"}, {"MR", "WM"}})));
+        const std::vector<Player> players = {makePlayer(QStringLiteral("olise"), QStringLiteral("AM (R)")),
+                                             makePlayer(QStringLiteral("boey"), QStringLiteral("D (R)"))};
+        RoleRatings ratings;
+        ratings[QStringLiteral("IF")] = {{QStringLiteral("olise"), 90}};
+        ratings[QStringLiteral("WM")] = {{QStringLiteral("olise"), 80}};
+        ratings[QStringLiteral("PFB")] = {{QStringLiteral("boey"), 72}};
+        ratings[QStringLiteral("FB")] = {{QStringLiteral("boey"), 70}};
+
+        const auto r = solve(defs, players, ratings, 0.5);
+        QCOMPARE(r.slotsOfUid.value(QStringLiteral("olise")),
+                 qMakePair(QStringLiteral("AMR"), QStringLiteral("MR")));
+        QCOMPARE(r.slotsOfUid.value(QStringLiteral("boey")),
+                 qMakePair(QStringLiteral("DR"), QStringLiteral("DR")));
+        QVERIFY(!r.startingIp.value(QStringLiteral("AMR")).offPosition);
+        QVERIFY(r.startingOop.value(QStringLiteral("MR")).offPosition);
+        QVERIFY(!r.startingOop.value(QStringLiteral("DR")).offPosition);
+        QCOMPARE(r.startingOop.value(QStringLiteral("MR")).rating, 80.0);
+        QVERIFY(qAbs(r.valueOfUid.value(QStringLiteral("olise")) - (0.5 * 90 + 0.5 * 80 * 0.8)) < 1e-9);
+    }
+
+    void familiarityValuesScaleAStandIn()
+    {
+        // With the save's familiarity values the curve sets the factor
+        // (defaults: full from 8, 0.70 at 5, shape 2): M (R) 7 gives 0.967,
+        // and below 5 the slot is closed.
+        Definitions defs;
+        defs.setRoot(root(slotMap({{"AMR", "IF"}, {"DR", "FB"}}),
+                          slotMap({{"DR", "PFB"}, {"MR", "WM"}})));
+        const auto withFamiliarity = [](Player p, int mr) {
+            p.positionRatings.fill(1);
+            p.positionRatings[size_t(PositionFamiliarity::indexOf(QStringLiteral("AM (R)")))] = 20;
+            p.positionRatings[size_t(PositionFamiliarity::indexOf(QStringLiteral("M (R)")))] = uint8_t(mr);
+            return p;
+        };
+        RoleRatings ratings;
+        ratings[QStringLiteral("IF")] = {{QStringLiteral("olise"), 90}};
+        ratings[QStringLiteral("WM")] = {{QStringLiteral("olise"), 80}};
+        ratings[QStringLiteral("PFB")] = {{QStringLiteral("boey"), 72}};
+        ratings[QStringLiteral("FB")] = {{QStringLiteral("boey"), 70}};
+        const Player boey = makePlayer(QStringLiteral("boey"), QStringLiteral("D (R)"));
+
+        const PositionFamiliarity::Curve curve;
+        QVERIFY(qAbs(curve.factor(7) - (0.7 + 0.3 * (1.0 - 1.0 / 9.0))) < 1e-9);
+        auto r = solve(defs, {withFamiliarity(makePlayer(QStringLiteral("olise"), QStringLiteral("AM (R)")), 7), boey},
+                       ratings, 0.5);
+        QCOMPARE(r.slotsOfUid.value(QStringLiteral("olise")),
+                 qMakePair(QStringLiteral("AMR"), QStringLiteral("MR")));
+        QVERIFY(r.startingOop.value(QStringLiteral("MR")).offPosition);
+        QVERIFY(qAbs(r.startingOop.value(QStringLiteral("MR")).positionFactor - curve.factor(7)) < 1e-9);
+        QVERIFY(qAbs(r.valueOfUid.value(QStringLiteral("olise")) - (0.5 * 90 + 0.5 * 80 * curve.factor(7))) < 1e-9);
+
+        // From the full value on there is no reduction, stand-in or not.
+        r = solve(defs, {withFamiliarity(makePlayer(QStringLiteral("olise"), QStringLiteral("AM (R)")), 8), boey},
+                  ratings, 0.5);
+        QVERIFY(qAbs(r.valueOfUid.value(QStringLiteral("olise")) - 85.0) < 1e-9);
+
+        // Below the lowest value he cannot play MR, so he has no slot out of possession.
+        r = solve(defs, {withFamiliarity(makePlayer(QStringLiteral("olise"), QStringLiteral("AM (R)")), 4), boey},
+                  ratings, 0.5);
+        QVERIFY(!r.slotsOfUid.contains(QStringLiteral("olise")));
+    }
+
+    void goalkeepersNeverStandIn()
+    {
+        Definitions defs;
+        defs.setRoot(root(slotMap({{"GK", "SK"}, {"STC", "AF"}}),
+                          slotMap({{"GK", "GK"}, {"DMC", "DM"}})));
+        const std::vector<Player> players = {makePlayer(QStringLiteral("keeper"), QStringLiteral("GK")),
+                                             makePlayer(QStringLiteral("striker"), QStringLiteral("ST (C)"))};
+        RoleRatings ratings;
+        for (const char *role : {"SK", "GK", "AF", "DM"})
+            ratings[QLatin1String(role)] = {{QStringLiteral("keeper"), 90}, {QStringLiteral("striker"), 90}};
+        const auto r = solve(defs, players, ratings, 0.5);
+        QCOMPARE(r.slotsOfUid.value(QStringLiteral("keeper")),
+                 qMakePair(QStringLiteral("GK"), QStringLiteral("GK")));
+        QCOMPARE(r.slotsOfUid.value(QStringLiteral("striker")),
+                 qMakePair(QStringLiteral("STC"), QStringLiteral("DMC")));
+        QVERIFY(r.startingOop.value(QStringLiteral("DMC")).offPosition);
     }
 
     void moreSlotsFilledBeatsHigherValue()
@@ -564,6 +656,59 @@ private slots:
         QCOMPARE(oopOptions[0].total, 125.0);
         QCOMPARE(oopOptions[0].bridges, options[0].bridges);
     }
+    void manualBridgeInBTeam()
+    {
+        // Two strong players start; the B-team holds two weaker ones. A B-team
+        // player can be moved by hand like a starter, the options value the
+        // B-team, and the starting XI stays as it was.
+        Definitions defs;
+        defs.setRoot(root(slotMap({{"AMR", "IF"}, {"AMC", "W"}}),
+                          slotMap({{"MR", "WM"}, {"ML", "WM"}})));
+        const std::vector<Player> players = {
+            makePlayer(QStringLiteral("a"), QStringLiteral("AM (RC), M (RL)")),
+            makePlayer(QStringLiteral("b"), QStringLiteral("AM (RC), M (RL)")),
+            makePlayer(QStringLiteral("c"), QStringLiteral("AM (RC), M (RL)")),
+            makePlayer(QStringLiteral("d"), QStringLiteral("AM (RC), M (RL)"))};
+        RoleRatings ratings;
+        ratings[QStringLiteral("IF")] = {{QStringLiteral("a"), 95}, {QStringLiteral("b"), 70},
+                                         {QStringLiteral("c"), 60}, {QStringLiteral("d"), 40}};
+        ratings[QStringLiteral("W")] = {{QStringLiteral("a"), 70}, {QStringLiteral("b"), 95},
+                                        {QStringLiteral("c"), 40}, {QStringLiteral("d"), 60}};
+        ratings[QStringLiteral("WM")] = {{QStringLiteral("a"), 80}, {QStringLiteral("b"), 80},
+                                         {QStringLiteral("c"), 50}, {QStringLiteral("d"), 50}};
+        SquadBuilder builder(defs, *m_config);
+        std::vector<const Player *> pool;
+        for (const Player &p : players)
+            pool.push_back(&p);
+
+        const auto best = builder.calculateTwoPhaseSquad(pool, QStringLiteral("T"), ratings, 0.5, false);
+        QCOMPARE(best.bTeamIp.value(QStringLiteral("AMR")).playerUid, QStringLiteral("c"));
+        QCOMPARE(best.bTeamIp.value(QStringLiteral("AMC")).playerUid, QStringLiteral("d"));
+        QCOMPARE(SquadBuilder::bTeamValue(best), 110.0);
+
+        const auto options = builder.bridgeOptions(pool, QStringLiteral("T"), ratings, 0.5, {},
+                                                   QStringLiteral("c"), true, false);
+        QCOMPARE(options.size(), 1);
+        QVERIFY(options[0].bTeam);
+        QCOMPARE(options[0].slot, QStringLiteral("AMC"));
+        QCOMPARE(options[0].swapUid, QStringLiteral("d"));
+        QCOMPARE(options[0].total, 90.0);
+
+        const auto moved = builder.calculateTwoPhaseSquad(pool, QStringLiteral("T"), ratings, 0.5,
+                                                          false, {}, {}, options[0].bridges);
+        QCOMPARE(moved.bTeamIp.value(QStringLiteral("AMC")).playerUid, QStringLiteral("c"));
+        QCOMPARE(moved.bTeamIp.value(QStringLiteral("AMR")).playerUid, QStringLiteral("d"));
+        QCOMPARE(SquadBuilder::bTeamValue(moved), 90.0);
+        QCOMPARE(SquadBuilder::startingValue(moved), SquadBuilder::startingValue(best));
+
+        // A B-team bridge of a starter is ignored and blocks nobody.
+        SquadBuilder::Bridges stale;
+        stale.insert(QStringLiteral("a"), qMakePair(QStringLiteral("AMC"), QStringLiteral("ML")));
+        const auto ignored = builder.calculateTwoPhaseSquad(pool, QStringLiteral("T"), ratings, 0.5,
+                                                            false, {}, {}, stale);
+        QCOMPARE(SquadBuilder::bTeamValue(ignored), 110.0);
+        QCOMPARE(ignored.bTeamIp.value(QStringLiteral("AMC")).playerUid, QStringLiteral("d"));
+    }
     void xiLimitCapsAGroupInBothLineUps()
     {
         // Three right-sided players for two places; the two best are limited
@@ -625,6 +770,35 @@ private slots:
         // Without phases (FM24) ids and names stay as they are.
         Definitions plain;
         QCOMPARE(plain.roleLabel(QStringLiteral("CM-S")), QStringLiteral("CM-S"));
+    }
+
+    void roleNamesFollowTheUiLanguage()
+    {
+        // FM27 roles show the game's own wording of the UI language; ids stay
+        // English. A name the user changed is kept.
+        Definitions::setDisplayLanguage(QStringLiteral("de"));
+        QJsonObject phases{{QStringLiteral("IF"), QStringLiteral("ip")},
+                           {QStringLiteral("TW"), QStringLiteral("oop")},
+                           {QStringLiteral("FB-IP"), QStringLiteral("ip")},
+                           {QStringLiteral("W-IP"), QStringLiteral("ip")}};
+        QJsonObject roles{{QStringLiteral("IF"), QStringLiteral("Inside Forward")},
+                          {QStringLiteral("TW"), QStringLiteral("Tracking Winger")},
+                          {QStringLiteral("FB-IP"), QStringLiteral("Full-Back")},
+                          {QStringLiteral("W-IP"), QStringLiteral("My winger")}};
+        Definitions defs;
+        defs.setRoot(QJsonObject{
+            {QStringLiteral("player_roles"), QJsonObject{{QStringLiteral("Attack"), roles}}},
+            {QStringLiteral("role_phases"), phases}});
+        QCOMPARE(defs.roleDisplayMap().value(QStringLiteral("IF")),
+                 QString::fromUtf8("Inverser Außenstürmer (IP)"));
+        QCOMPARE(defs.roleDisplayMap().value(QStringLiteral("W-IP")), QStringLiteral("My winger (IP)"));
+        QCOMPARE(defs.roleLabel(QStringLiteral("TW")), QStringLiteral("MaF-OOP"));
+        QCOMPARE(defs.roleLabel(QStringLiteral("FB-IP")), QStringLiteral("AV-IP"));
+        QCOMPARE(Definitions::roleAbbreviation(QStringLiteral("IF")), QStringLiteral("IAS"));
+        // FM24 ids are untouched.
+        QCOMPARE(Definitions::roleAbbreviation(QStringLiteral("IF-S")), QStringLiteral("IF-S"));
+        Definitions::setDisplayLanguage(QStringLiteral("en"));
+        QCOMPARE(Definitions::roleAbbreviation(QStringLiteral("IF")), QStringLiteral("IF"));
     }
 
     void signingAdvisorFollowsManualBridges()
@@ -825,7 +999,10 @@ private slots:
     void replacementNeverDropsAnotherStarter()
     {
         // Exactly one extra player: "star" could only come in if "a" made
-        // room, which would leave "a" out - not allowed. Then nobody fits.
+        // room, which would leave "a" out - not allowed. Then nobody fits
+        // (stand-ins off; with them "star" helps out on the right).
+        m_config->setOffPositionFactor(0.0);
+        const auto restore = qScopeGuard([this] { m_config->setOffPositionFactor(0.8); });
         Definitions defs;
         defs.setRoot(root(slotMap({{"AML", "W"}, {"AMR", "W"}}),
                           slotMap({{"ML", "WM"}, {"MR", "WM"}})));

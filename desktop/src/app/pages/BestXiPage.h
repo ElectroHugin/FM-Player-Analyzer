@@ -7,6 +7,7 @@
 #include <QHash>
 #include <QList>
 #include <QPair>
+#include <QSet>
 #include <QStringList>
 
 #include <vector>
@@ -67,15 +68,18 @@ private:
     static QString algorithmHint();
     void rebuild();
     // Manual bridges (two-phase tactics): uid -> (slot with ball, slot
-    // without ball), stored per tactic in the database settings.
+    // without ball), stored per tactic in the database settings; the
+    // starting XI and the B-team each have their own set.
     using Bridges = QHash<QString, QPair<QString, QString>>;
-    Bridges loadBridges(const QString &tactic) const;
-    void saveBridges(const QString &tactic, const Bridges &bridges);
-    // Right-click on a starting-XI card: the usual menu plus "move to slot"
-    // entries with the value each move costs.
+    Bridges loadBridges(const QString &tactic, bool bTeam = false) const;
+    void saveBridges(const QString &tactic, const Bridges &bridges, bool bTeam = false);
+    // Right-click on a card of the starting XI or B-team: the usual menu plus
+    // "move to slot" entries with the value each move costs.
     // phases: which line-ups get a "move" submenu (1 = with ball, 2 = without,
     // 3 = both, from the combined view).
     void showBridgeMenu(const QString &uid, const QPoint &globalPos, int phases);
+    // A player of the current two-phase starting XI or B-team (bridge menu).
+    bool hasBridgeMenu(const QString &uid) const;
     // Shows the pitches of the chosen view (two-phase tactics).
     void applyPhaseView();
     void updatePitchLayout();
@@ -155,10 +159,15 @@ private:
         QString tactic;
         std::vector<const Player *> pool;
         double share = 0.5;
+        XiLimit xiLimit;
         Bridges bridges;          // applied (only players still in the pool)
-        Bridges slotsOfUid;       // current starting XI
+        Bridges bTeamBridges;     // the same for the B-team
+        Bridges slotsOfUid;       // current starting XI and B-team
+        QSet<QString> bTeamUids;  // who of them plays in the B-team
         double current = 0.0;     // value of the starting XI shown
         double optimum = 0.0;     // value without manual bridges
+        double bCurrent = 0.0;    // the same for the B-team
+        double bOptimum = 0.0;
     } m_bridge;
     TacticPitchWidget *m_xiIpPitch = nullptr;  // in possession
     TacticPitchWidget *m_bTeamIpPitch = nullptr;

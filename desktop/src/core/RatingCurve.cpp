@@ -121,12 +121,16 @@ std::optional<std::vector<double>> isotonicFit(const std::vector<double> &values
     return result;
 }
 
-std::optional<RatingCurve> harvestgreenCurve(const std::array<double, 4> &points,
-                                            double cutoff)
+std::optional<RatingCurve> isotonicCurve(const std::vector<int> &levels,
+                                         const std::vector<double> &points, double cutoff)
 {
-    if (!std::isfinite(cutoff) || cutoff < 0.0)
+    if (!std::isfinite(cutoff) || cutoff < 0.0 || levels.size() < 2
+        || levels.size() != points.size() || levels.front() != 1 || levels.back() > 20)
         return std::nullopt;
-    const auto fit = isotonicFit({points.begin(), points.end()});
+    for (size_t i = 1; i < levels.size(); ++i)
+        if (levels[i] <= levels[i - 1])
+            return std::nullopt;
+    const auto fit = isotonicFit(points);
     if (!fit)
         return std::nullopt;
     const double total = fit->back() - fit->front();
@@ -136,16 +140,15 @@ std::optional<RatingCurve> harvestgreenCurve(const std::array<double, 4> &points
         return RatingCurve::linear(0.0);
     RatingCurve result;
     result.weight = total;
-    constexpr std::array<int, 4> knots{1, 6, 12, 18};
     for (int x = 1; x <= 20; ++x) {
-        if (x >= 18) {
+        if (x >= levels.back()) {
             result.shape[x - 1] = 1.0;
             continue;
         }
-        int segment = 0;
-        while (x > knots[segment + 1])
+        size_t segment = 0;
+        while (x > levels[segment + 1])
             ++segment;
-        const double fraction = double(x - knots[segment]) / (knots[segment + 1] - knots[segment]);
+        const double fraction = double(x - levels[segment]) / (levels[segment + 1] - levels[segment]);
         result.shape[x - 1] = ((*fit)[segment] - fit->front()
                               + ((*fit)[segment + 1] - (*fit)[segment]) * fraction) / total;
     }

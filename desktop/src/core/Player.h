@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Attributes.h"
+#include "PositionFamiliarity.h"
 
 #include <QSet>
 #include <QString>
@@ -73,6 +74,9 @@ struct Player {
     QStringList assignedRoles;
     QStringList naturalPositions;
     QStringList saveNaturalPositions; // natural positions reported by the FM save
+    // Familiarity (1-20) with every game position, from the FM27 save; all 0
+    // when unknown (exports only list the positions of 15 and more).
+    PositionFamiliarity::Ratings positionRatings{};
     bool naturalPositionsManual = false; // also permits an explicitly empty override
     const QStringList &effectiveNaturalPositions() const
     {
@@ -87,6 +91,8 @@ struct Player {
         }
         if (saveNaturalPositions.isEmpty())
             saveNaturalPositions = other.saveNaturalPositions;
+        if (!PositionFamiliarity::known(positionRatings))
+            positionRatings = other.positionRatings;
     }
     // App-managed role the training advisor optimizes for (empty = auto-pick the
     // player's best-DWRS role among those his positions and the tactic allow).

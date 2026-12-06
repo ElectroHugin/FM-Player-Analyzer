@@ -62,6 +62,25 @@ private slots:
         p.attributes[QStringLiteral("Pace")].weight += 1;
         QVERIFY(p.revision() != original);
     }
+    void unweightedHiddenAttributesKeepTheRevision()
+    {
+        // Profiles from before 2.3.2 have no hidden attributes; adding them
+        // with weight 0 (as every built-in and new profile does) must not
+        // change the formula revision, but a real weight must.
+        auto p = profile();
+        const auto original = p.revision();
+        p.attributes.insert(QStringLiteral("Consistency"), RatingCurve::linear(0));
+        RatingOverride zero;
+        zero.weight = 0;
+        zero.baseline = 0;
+        p.positions[QStringLiteral("fm27/ST (C)")].insert(QStringLiteral("Pressure"), zero);
+        QCOMPARE(p.revision(), original);
+        p.attributes[QStringLiteral("Consistency")].weight = 3;
+        QVERIFY(p.revision() != original);
+        p.attributes[QStringLiteral("Consistency")].weight = 0;
+        p.positions[QStringLiteral("fm27/ST (C)")][QStringLiteral("Pressure")].weight = 5;
+        QVERIFY(p.revision() != original);
+    }
     void rejectsMalformedInput()
     {
         auto original = profile().toJson();

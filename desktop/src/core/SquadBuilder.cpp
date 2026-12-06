@@ -4,6 +4,7 @@
 #include "Assignment.h"
 #include "BridgeAssignment.h"
 #include "PitchGeometry.h"
+#include "RatingSnapshot.h"
 #include "MinCostFlow.h"
 #include "Constants.h"
 #include "Definitions.h"
@@ -77,6 +78,8 @@ void SquadBuilder::reloadConfig()
     m_outfielderCap = m_config.ageThreshold(QStringLiteral("outfielder"));
     m_goalkeeperCap = m_config.ageThreshold(QStringLiteral("goalkeeper"));
     m_naturalPosMultiplier = m_config.selectionBonus(QStringLiteral("natural_position"));
+    m_offPositionFactor = m_config.offPositionFactor();
+    m_familiarity = m_config.familiarityCurve();
 
     m_aptWeights.clear();
     for (const QString &apt : fieldPlayerAptOptions())
@@ -598,7 +601,8 @@ TwoPhaseSquadResult SquadBuilder::calculateTwoPhaseSquad(const std::vector<const
                                                          double ipShare,
                                                          bool applyAptWeight,
                                                          const QHash<QString, QPair<QString, QString>> &fixedBridges,
-                                                         const XiLimit &xiLimit) const
+                                                         const XiLimit &xiLimit,
+                                                         const QHash<QString, QPair<QString, QString>> &bTeamBridges) const
 {
     TwoPhaseSquadResult result;
     const auto tacticIt = m_definitions.twoPhaseTactics().constFind(tactic);
@@ -643,6 +647,8 @@ TwoPhaseSquadResult SquadBuilder::calculateTwoPhaseSquad(const std::vector<const
         double rating = 0.0; // DWRS of the slot's role
         double score = 0.0;  // rating x playing-time weight x natural bonus
         QString apt;
+        bool offPosition = false; // stand-in without the slot's position
+        double positionFactor = 1.0; // familiarity curve or off-position factor
     };
     // Game positions per slot, built once per call (not per player).
     QHash<QString, QStringList> allowedBySlot;
@@ -654,34 +660,83 @@ TwoPhaseSquadResult SquadBuilder::calculateTwoPhaseSquad(const std::vector<const
                                                : slotToGamePositions.value(slot));
         }
     }
+    // Ratings of roles the player has not been assigned, once per call.
+    QHash<QPair<QString, QString>, double> computed;
+    const auto ratingOf = [&](const Player &player, const QString &role) {
+        const double stored = ratings.value(role).value(player.uid, 0.0);
+        if (stored > 0.0 || !m_ratingSnapshot)
+            return stored;
+        const QPair<QString, QString> key{player.uid, role};
+        const auto it = computed.constFind(key);
+        if (it != computed.cend())
+            return it.value();
+        double value = 0.0;
+        if (m_ratingSnapshot->hasRole(role)) {
+            const CurveScore score = m_ratingSnapshot->evaluate(player, role);
+            if (score.normalized)
+                value = *score.normalized;
+        }
+        computed.insert(key, value);
+        return value;
+    };
     // Score of `player` in `slot` (role from `lineUp`), or nothing if ineligible.
+    // A slot outside the player's positions is a stand-in: the off-position
+    // factor lowers its score (0 = closed). Goalkeepers stay in goal and
+    // nobody else goes there.
     const auto option = [&](const Player &player, const QString &slot,
                             const QHash<QString, QString> &lineUp,
                             const QString &phase) -> std::optional<Option> {
         const QSet<QString> &own = parsedPositions[player.uid];
         const QStringList &allowed = allowedBySlot[slot];
-        if (std::none_of(allowed.cbegin(), allowed.cend(),
-                         [&](const QString &position) { return own.contains(position); }))
-            return std::nullopt;
+        const bool fits = std::any_of(allowed.cbegin(), allowed.cend(),
+                                      [&](const QString &position) { return own.contains(position); });
+        // Familiarity with the slot's positions (FM27 save): the best value
+        // among them sets the factor (curve), below its lowest value the slot
+        // is closed. Unknown values (exports): a stand-in gets the off-position
+        // factor. Goalkeepers stay strict either way.
+        const bool goalkeeper = slot == QLatin1String("GK")
+                                || own.contains(QStringLiteral("GK")) || own.isEmpty();
+        const bool rated = PositionFamiliarity::known(player.positionRatings);
+        double positionFactor = 1.0;
+        if (!fits) {
+            if (goalkeeper)
+                return std::nullopt;
+            positionFactor = rated ? m_familiarity.factor(PositionFamiliarity::best(player.positionRatings, allowed))
+                                   : m_offPositionFactor;
+            if (positionFactor <= 0.0)
+                return std::nullopt;
+        } else if (rated && !goalkeeper) {
+            const int best = PositionFamiliarity::best(player.positionRatings, allowed);
+            if (best > 0)
+                positionFactor = m_familiarity.factor(best);
+            if (positionFactor <= 0.0)
+                return std::nullopt;
+        }
         const QString role = lineUp.value(slot);
         if (pinnedOut(player, role, phase))
             return std::nullopt;
-        const double rating = ratings.value(role).value(player.uid, 0.0);
+        const double rating = ratingOf(player, role);
         if (rating <= 0.0)
             return std::nullopt;
         Option o;
         o.rating = rating;
+        // Shown as a stand-in: with familiarity values whenever they lower his
+        // value, otherwise when the slot is outside his listed positions.
+        o.offPosition = rated && !goalkeeper ? positionFactor < 1.0 : !fits;
+        o.positionFactor = positionFactor;
         o.apt = player.agreedPlayingTime.isEmpty() ? QStringLiteral("None")
                                                    : player.agreedPlayingTime;
         const double aptWeight = applyAptWeight ? m_aptWeights.value(o.apt, 1.0) : 1.0;
         double naturalBonus = 1.0;
-        for (const QString &np : player.effectiveNaturalPositions()) {
-            if (allowed.contains(np)) {
-                naturalBonus = m_naturalPosMultiplier;
-                break;
+        if (fits) {
+            for (const QString &np : player.effectiveNaturalPositions()) {
+                if (allowed.contains(np)) {
+                    naturalBonus = m_naturalPosMultiplier;
+                    break;
+                }
             }
         }
-        o.score = rating * aptWeight * naturalBonus;
+        o.score = rating * aptWeight * naturalBonus * positionFactor;
         return o;
     };
 
@@ -889,13 +944,19 @@ TwoPhaseSquadResult SquadBuilder::calculateTwoPhaseSquad(const std::vector<const
                 c.name = player.name;
                 c.rating = std::trunc(o.rating);
                 c.apt = o.apt;
+                c.offPosition = o.offPosition;
+                c.positionFactor = o.positionFactor;
                 return c;
             };
             ipTeam.insert(ipSlots[ipK], cell(ipO));
             oopTeam.insert(oopSlots[oopJ], cell(oopO));
             result.slotsOfUid.insert(player.uid, {ipSlots[ipK], oopSlots[oopJ]});
+            // A stand-in counts with the off-position factor.
+            const auto shown = [&](const Option &o) {
+                return o.rating * o.positionFactor;
+            };
             result.valueOfUid.insert(player.uid,
-                                     ipShare * ipO.rating + (1.0 - ipShare) * oopO.rating);
+                                     ipShare * shown(ipO) + (1.0 - ipShare) * shown(oopO));
             taken.insert(player.uid);
         }
         for (const QString &slot : ipSlots) {
@@ -917,7 +978,16 @@ TwoPhaseSquadResult SquadBuilder::calculateTwoPhaseSquad(const std::vector<const
     const std::vector<const Player *> afterXi =
         pickTeam(pool, result.startingIp, result.startingOop, fixedBridges, xiLimit,
                  result.startingBridgeLoss);
-    result.depthPool = pickTeam(afterXi, result.bTeamIp, result.bTeamOop, {}, {}, result.bTeamBridgeLoss);
+    // B-team bridges only for players left after the starting XI: a fixed
+    // slot of someone who now starts would otherwise block it for everybody.
+    Bridges bFixed;
+    for (const Player *p : afterXi) {
+        const auto it = bTeamBridges.constFind(p->uid);
+        if (it != bTeamBridges.cend())
+            bFixed.insert(p->uid, *it);
+    }
+    result.depthPool = pickTeam(afterXi, result.bTeamIp, result.bTeamOop, bFixed, {},
+                                result.bTeamBridgeLoss);
     return result;
 }
 
@@ -925,6 +995,16 @@ double SquadBuilder::startingValue(const TwoPhaseSquadResult &squad)
 {
     double total = 0.0;
     for (const XiCell &cell : squad.startingIp) {
+        if (cell.isFilled())
+            total += squad.valueOfUid.value(cell.playerUid);
+    }
+    return total;
+}
+
+double SquadBuilder::bTeamValue(const TwoPhaseSquadResult &squad)
+{
+    double total = 0.0;
+    for (const XiCell &cell : squad.bTeamIp) {
         if (cell.isFilled())
             total += squad.valueOfUid.value(cell.playerUid);
     }
@@ -1162,24 +1242,34 @@ QList<BridgeOption> SquadBuilder::bridgeOptions(const std::vector<const Player *
                                                 const QString &tactic, const RoleRatings &ratings,
                                                 double ipShare, const Bridges &fixed,
                                                 const QString &uid, bool ipPhase,
-                                                bool applyAptWeight) const
+                                                bool applyAptWeight, const XiLimit &xiLimit,
+                                                const Bridges &bTeamFixed) const
 {
     QList<BridgeOption> options;
     const auto tacticIt = m_definitions.twoPhaseTactics().constFind(tactic);
     if (tacticIt == m_definitions.twoPhaseTactics().constEnd())
         return options;
-    const TwoPhaseSquadResult current =
-        calculateTwoPhaseSquad(pool, tactic, ratings, ipShare, applyAptWeight, fixed);
+    const TwoPhaseSquadResult current = calculateTwoPhaseSquad(
+        pool, tactic, ratings, ipShare, applyAptWeight, fixed, xiLimit, bTeamFixed);
     const auto mine = current.slotsOfUid.constFind(uid);
     if (mine == current.slotsOfUid.cend())
-        return options; // not in the starting XI
+        return options; // in neither team
+    const auto inTeam = [&](const QHash<QString, XiCell> &team) {
+        const XiCell cell = team.value(mine->first);
+        return cell.playerUid == uid;
+    };
+    const bool bTeam = !inTeam(current.startingIp);
+    if (bTeam && !inTeam(current.bTeamIp))
+        return options;
+    const Bridges &teamFixed = bTeam ? bTeamFixed : fixed;
     const QString oldSlot = ipPhase ? mine->first : mine->second;
-    const QHash<QString, XiCell> &team = ipPhase ? current.startingIp : current.startingOop;
+    const QHash<QString, XiCell> &team = bTeam ? (ipPhase ? current.bTeamIp : current.bTeamOop)
+                                               : (ipPhase ? current.startingIp : current.startingOop);
     const QStringList &order = ipPhase ? tacticIt->ipOrder : tacticIt->oopOrder;
     for (const QString &slot : order) {
         if (slot == oldSlot)
             continue;
-        Bridges trial = fixed;
+        Bridges trial = teamFixed;
         auto own = *mine;
         (ipPhase ? own.first : own.second) = slot;
         // Whoever holds the slot moves to the player's old one (a swap).
@@ -1194,17 +1284,24 @@ QList<BridgeOption> SquadBuilder::bridgeOptions(const std::vector<const Player *
         }
         trial.insert(uid, own);
         const TwoPhaseSquadResult result =
-            calculateTwoPhaseSquad(pool, tactic, ratings, ipShare, applyAptWeight, trial);
+            bTeam ? calculateTwoPhaseSquad(pool, tactic, ratings, ipShare, applyAptWeight, fixed,
+                                           xiLimit, trial)
+                  : calculateTwoPhaseSquad(pool, tactic, ratings, ipShare, applyAptWeight, trial,
+                                           xiLimit, bTeamFixed);
         const auto placed = result.slotsOfUid.constFind(uid);
         if (placed == result.slotsOfUid.cend()
             || *placed != own
             || (!other.isEmpty() && result.slotsOfUid.value(other) != trial.value(other)))
             continue; // not possible (position missing)
+        // A B-team move must not pull the player into the starting XI.
+        if (bTeam && result.bTeamIp.value(own.first).playerUid != uid)
+            continue;
         BridgeOption option;
         option.slot = slot;
         option.swapUid = other;
         option.bridges = trial;
-        option.total = startingValue(result);
+        option.total = bTeam ? bTeamValue(result) : startingValue(result);
+        option.bTeam = bTeam;
         options.append(option);
     }
     return options;

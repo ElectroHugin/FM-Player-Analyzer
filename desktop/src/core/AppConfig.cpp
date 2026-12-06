@@ -793,7 +793,22 @@ double AppConfig::bridgeTolerance() const
 {
     const double value = readValue(QStringLiteral("Phases/bridge_tolerance"),
                                    QStringLiteral("0.1")).toDouble();
-    return std::isfinite(value) ? std::clamp(value, 0.0, 1.0) : 0.1;
+    return std::isfinite(value) ? std::clamp(value, 0.0, kMaxBridgeTolerance) : 0.1;
+}
+
+double AppConfig::offPositionFactor() const
+{
+    const double value = readValue(QStringLiteral("Phases/off_position_factor"),
+                                   QStringLiteral("0.8")).toDouble();
+    return std::isfinite(value) ? std::clamp(value, 0.0, 1.0) : 0.8;
+}
+
+bool AppConfig::setOffPositionFactor(double value)
+{
+    if (!std::isfinite(value))
+        return false;
+    return writeValue(QStringLiteral("Phases/off_position_factor"),
+                      QString::number(std::clamp(value, 0.0, kMaxBridgeTolerance)));
 }
 
 bool AppConfig::setBridgeTolerance(double value)
@@ -931,6 +946,17 @@ bool AppConfig::setHtmlExportDir(const QString &dir)
     return writeValue(QStringLiteral("Import/html_export_dir"), dir);
 }
 
+QString AppConfig::gameLanguage() const
+{
+    return readValue(QStringLiteral("Import/game_language"), QStringLiteral("auto"));
+}
+
+bool AppConfig::setGameLanguage(const QString &code)
+{
+    return writeValue(QStringLiteral("Import/game_language"),
+                      code.isEmpty() ? QStringLiteral("auto") : code);
+}
+
 QString AppConfig::defaultHtmlExportDir(const QString &fmVersionId)
 {
     const QString documents =
@@ -958,6 +984,47 @@ bool AppConfig::setAttributeMasking(bool enabled)
 {
     return writeValue(QStringLiteral("Import/attribute_masking"),
                       enabled ? QStringLiteral("true") : QStringLiteral("false"));
+}
+
+bool AppConfig::hiddenAttributes() const
+{
+    return readValue(QStringLiteral("Import/hidden_attributes"), QStringLiteral("false"))
+           == QLatin1String("true");
+}
+
+bool AppConfig::setHiddenAttributes(bool enabled)
+{
+    return writeValue(QStringLiteral("Import/hidden_attributes"),
+                      enabled ? QStringLiteral("true") : QStringLiteral("false"));
+}
+
+PositionFamiliarity::Curve AppConfig::familiarityCurve() const
+{
+    PositionFamiliarity::Curve curve;
+    const auto number = [&](const char *key, double fallback) {
+        const double value = readValue(QStringLiteral("Phases/") + QLatin1String(key),
+                                       QString::number(fallback)).toDouble();
+        return std::isfinite(value) ? value : fallback;
+    };
+    curve.full = std::clamp(int(std::lround(number("familiarity_full", curve.full))), 1, 20);
+    curve.lowest = std::clamp(int(std::lround(number("familiarity_lowest", curve.lowest))), 1, curve.full);
+    curve.lowestFactor = std::clamp(number("familiarity_lowest_factor", curve.lowestFactor), 0.0, 1.0);
+    curve.shape = std::clamp(number("familiarity_shape", curve.shape), 0.5, 5.0);
+    return curve;
+}
+
+bool AppConfig::setFamiliarityCurve(const PositionFamiliarity::Curve &curve)
+{
+    if (!std::isfinite(curve.lowestFactor) || !std::isfinite(curve.shape))
+        return false;
+    const int full = std::clamp(curve.full, 1, 20);
+    return writeValue(QStringLiteral("Phases/familiarity_full"), QString::number(full))
+           && writeValue(QStringLiteral("Phases/familiarity_lowest"),
+                         QString::number(std::clamp(curve.lowest, 1, full)))
+           && writeValue(QStringLiteral("Phases/familiarity_lowest_factor"),
+                         QString::number(std::clamp(curve.lowestFactor, 0.0, 1.0)))
+           && writeValue(QStringLiteral("Phases/familiarity_shape"),
+                         QString::number(std::clamp(curve.shape, 0.5, 5.0)));
 }
 
 bool AppConfig::liveSaveEnabled() const

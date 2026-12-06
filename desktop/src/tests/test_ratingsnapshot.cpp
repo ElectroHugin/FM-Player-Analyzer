@@ -16,7 +16,7 @@ private slots:
         profile.id = QStringLiteral("test");
         profile.name = QStringLiteral("Test");
         profile.compatibleGames = {QStringLiteral("fm24")};
-        profile.attributes.insert(QStringLiteral("Pace"), *harvestgreenCurve({-40, -26.8, 0, 19.4}, 4));
+        profile.attributes.insert(QStringLiteral("Pace"), *isotonicCurve({1, 6, 12, 18}, {-40, -26.8, 0, 19.4}, 4));
     }
     void compiledMatchesPureEvaluation() {
         QString error;
@@ -110,6 +110,29 @@ private slots:
         score = snapshot->evaluate(p, role);
         QVERIFY(!score.normalized);
         QCOMPARE(score.status, CurveScore::Status::MissingAttribute);
+    }
+    void missingHiddenAttributesCostNothing() {
+        // Hidden attributes are opt-in: a player without them is rated on
+        // the rest alone, coverage included, even when they carry most weight.
+        auto base = profile;
+        base.attributes[QStringLiteral("Pace")] = RatingCurve::linear(2);
+        base.attributes.insert(QStringLiteral("Consistency"), RatingCurve::linear(8));
+        const auto snapshot = RatingSnapshot::compile(base, definitions, nullptr);
+        QVERIFY(snapshot);
+        const auto role = QStringLiteral("AF-A");
+        Player p;
+        p.attrLo[idx(Attr::Pace)] = p.attrHi[idx(Attr::Pace)] = 20;
+        auto score = snapshot->evaluate(p, role);
+        QVERIFY(score.normalized);
+        QVERIFY(std::abs(*score.normalized - 100.0) < 1e-9);
+        QVERIFY(std::abs(score.coverage - 1.0) < 1e-9);
+        QVERIFY(snapshot->missingAttributes(p, role).isEmpty());
+        // With the value it counts like any other attribute.
+        p.attrLo[idx(Attr::Consistency)] = p.attrHi[idx(Attr::Consistency)] = 1;
+        score = snapshot->evaluate(p, role);
+        QVERIFY(score.normalized && *score.normalized < 30.0);
+        // It is never trained.
+        QVERIFY(!snapshot->trainingGains(p, role).contains(idx(Attr::Consistency)));
     }
     void snapshotIsIndependentAndCacheTracksDefinitions() {
         auto source = profile;

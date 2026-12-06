@@ -1,5 +1,7 @@
 #pragma once
 
+#include "PositionFamiliarity.h"
+
 #include <QDateTime>
 #include <QHash>
 #include <QReadWriteLock>
@@ -159,8 +161,16 @@ public:
     // percent 0..100, default 50.
     int ipSharePercent() const;
     bool setIpSharePercent(int percent);
+    // DWRS a whole team may lose so that its players get shorter paths
+    // between the two line-ups (sum over the team, 0..kMaxBridgeTolerance).
+    static constexpr double kMaxBridgeTolerance = 20.0;
     double bridgeTolerance() const;
     bool setBridgeTolerance(double value);
+    // FM27: multiplier for a player on a slot outside his positions
+    // (stand-in in one line-up) when his familiarity values are unknown
+    // (exports), 0 = never, default 0.8.
+    double offPositionFactor() const;
+    bool setOffPositionFactor(double value);
 
     // [SquadManagement]
     int squadManagementSetting(const QString &key) const;
@@ -194,12 +204,30 @@ public:
     // Configured folder if set and existing, otherwise defaultHtmlExportDir().
     QString effectiveHtmlExportDir(const QString &fmVersionId) const;
 
+    // Language the game runs in, which the FM View Exporter writes headers and
+    // values in; independent of the app's UI language. "auto" (default) = tell
+    // it from the export's column headers, otherwise a code from
+    // GameLanguage::codes(). Per save (profile).
+    QString gameLanguage() const;
+    bool setGameLanguage(const QString &code);
+
     // [Import] attribute_masking — FM27 save games: show only what the user's
     // scouting knows (ranges for partly known players), like the game's own
     // attribute masking. Per save, on by default. Off = real values of every
     // player; hidden values (ability, consistency, ...) are never imported.
     bool attributeMasking() const;
     bool setAttributeMasking(bool enabled);
+
+    // [Import] hidden_attributes — FM27 save games: also read the hidden
+    // attributes (consistency, important matches, pressure, ...). Strictly
+    // opt-in per save: off by default.
+    bool hiddenAttributes() const;
+    bool setHiddenAttributes(bool enabled);
+
+    // [Phases] familiarity_* — how a player's familiarity with a position
+    // (1-20, FM27 save) scales his value there, see PositionFamiliarity.
+    PositionFamiliarity::Curve familiarityCurve() const;
+    bool setFamiliarityCurve(const PositionFamiliarity::Curve &curve);
 
     // [Import] live_save_* — follow an FM27 save while the app is open: the
     // newest file of the chosen career (autosaves and "(v02)" versions too) is

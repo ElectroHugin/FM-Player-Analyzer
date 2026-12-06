@@ -7,12 +7,14 @@
 #include <QString>
 #include <QStringList>
 
+#include <memory>
 #include <vector>
 
 namespace fm {
 
 class AppConfig;
 class Definitions;
+class RatingSnapshot;
 
 // Normalized DWRS per role per player uid (numeric 0-100), the C++ mirror of
 // legacy master_role_ratings.
@@ -32,6 +34,13 @@ struct XiCell {
     QString name = QStringLiteral("-");
     double rating = 0.0; // whole percent (legacy truncates to int for display)
     QString apt;
+    // FM27 two-phase line-ups: the player plays this slot as a stand-in at a
+    // lower value (familiarity below the curve's full value, or without
+    // familiarity values a position he does not have).
+    bool offPosition = false;
+    // Factor on his value here: familiarity curve (save data) or the
+    // off-position factor (exports); 1 = full.
+    double positionFactor = 1.0;
     bool isFilled() const { return !playerUid.isEmpty(); }
 };
 
@@ -81,7 +90,8 @@ struct BridgeOption {
     QString slot;    // the new slot
     QString swapUid; // who held it and takes the player's old slot ("" = empty)
     QHash<QString, QPair<QString, QString>> bridges; // fixed bridges to apply
-    double total = 0.0; // starting-XI value with it (SquadBuilder::startingValue)
+    double total = 0.0; // value of the player's team with it (startingValue or bTeamValue)
+    bool bTeam = false; // bridges belong to the B-team (else the starting XI)
 };
 
 // A starting-XI player who changes his place in a replacement plan.
@@ -141,6 +151,13 @@ public:
     // Rebuild cached config values after settings change.
     void reloadConfig();
 
+    // Rates roles a player has not been assigned (FM27 stand-ins on a slot
+    // outside his positions). Without a snapshot such slots stay closed.
+    void setRatingSnapshot(std::shared_ptr<const RatingSnapshot> snapshot)
+    {
+        m_ratingSnapshot = std::move(snapshot);
+    }
+
     // Starting XI and B-team for a tactic, chosen together so that — strictly
     // in this order — the most XI slots are filled, the XI total score is
     // maximal, then the most B-team slots are filled and the B-team total is
@@ -158,14 +175,22 @@ public:
     // slot so that — strictly in this order — the most players are placed and
     // the summed value is maximal; value = ipShare * score(ip role) +
     // (1 - ipShare) * score(oop role), score = DWRS x playing-time weight x
-    // natural-position bonus. A player needs the position for both slots.
-    // Exact (minimum-cost flow). The B-team is then chosen the same way from
+    // natural-position bonus x position factor. The position factor comes
+    // from the player's familiarity with the slot's positions
+    // (AppConfig::familiarityCurve) when the save supplied it; below the
+    // curve's lowest value the slot is closed. Without familiarity values a
+    // slot outside the player's positions is a stand-in with the off-position
+    // factor (AppConfig::offPositionFactor). The rating comes from the
+    // rating snapshot when the role is not assigned. Goalkeeper slots stay
+    // strict both ways. Exact (minimum-cost flow). The B-team is then chosen the same way from
     // the remaining players. For each selected team, refine its assignment
     // within bridgeTolerance (raw and weighted totals): manual central sides
     // first, then minimum total distance between phases. The roster is fixed.
     // fixedBridges: manual bridges uid -> (ip slot, oop slot) for the
     // starting XI; an empty slot leaves that phase free. A fixed player may
     // only take his slot, nobody else may take it; the rest is optimised.
+    // bTeamBridges: the same for the B-team; only players who are left after
+    // the starting XI count, the others are ignored.
     // xiLimit caps a group in the starting XI (Lagrangian penalty on the
     // group, the smallest one that keeps the cap; exact whenever the cap is
     // reached exactly or not binding). The B-team is not limited.
@@ -174,18 +199,26 @@ public:
                                                const QString &tactic, const RoleRatings &ratings,
                                                double ipShare, bool applyAptWeight = true,
                                                const Bridges &fixedBridges = {},
-                                               const XiLimit &xiLimit = {}) const;
+                                               const XiLimit &xiLimit = {},
+                                               const Bridges &bTeamBridges = {}) const;
 
     // Sum of the starting XI's values over both line-ups.
     static double startingValue(const TwoPhaseSquadResult &squad);
+    // The same for the B-team.
+    static double bTeamValue(const TwoPhaseSquadResult &squad);
 
     // The other slots `uid` could take in one line-up (ipPhase) on top of the
-    // fixed bridges: the holder of a slot swaps to his old one. Each option
-    // carries the bridges to store and the resulting starting-XI value.
+    // fixed bridges: the holder of a slot swaps to his old one. Works for a
+    // player of the starting XI (options carry `fixed` plus the move) and of
+    // the B-team (options carry `bTeamFixed` plus the move, bTeam = true).
+    // Each option carries the bridges to store and the resulting value of
+    // the player's team.
     QList<BridgeOption> bridgeOptions(const std::vector<const Player *> &pool,
                                       const QString &tactic, const RoleRatings &ratings,
                                       double ipShare, const Bridges &fixed, const QString &uid,
-                                      bool ipPhase, bool applyAptWeight = true) const;
+                                      bool ipPhase, bool applyAptWeight = true,
+                                      const XiLimit &xiLimit = {},
+                                      const Bridges &bTeamFixed = {}) const;
 
     // Best XI, B-team and depth for a tactic by name: calculateSquadAndSurplus
     // for a one-line-up tactic, calculateTwoPhaseSquad (with the configured
@@ -240,7 +273,10 @@ private:
     int m_outfielderCap = 20;
     int m_goalkeeperCap = 25;
     double m_naturalPosMultiplier = 1.0;
+    double m_offPositionFactor = 0.0;
+    PositionFamiliarity::Curve m_familiarity;
     QHash<QString, double> m_aptWeights; // display name -> weight
+    std::shared_ptr<const RatingSnapshot> m_ratingSnapshot;
 };
 
 } // namespace fm

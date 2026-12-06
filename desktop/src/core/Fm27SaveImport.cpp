@@ -1,6 +1,7 @@
 #include "Fm27SaveImport.h"
 
 #include "Fm27Save.h"
+#include "PositionFamiliarity.h"
 #include "Utils.h"
 
 #include <QFileInfo>
@@ -16,6 +17,7 @@ using namespace fm27save;
 namespace {
 
 std::atomic<bool> g_masking{true};
+std::atomic<bool> g_hidden{false};
 
 // Exporter column name for each visible save attribute. Hidden ones
 // (Consistency, Dirtiness, Important Matches, Injury Proneness, Versatility)
@@ -44,6 +46,28 @@ const VisibleAttr kVisible[] = {
 };
 constexpr int kVisibleCount = int(sizeof(kVisible) / sizeof(kVisible[0]));
 static_assert(kVisibleCount == 47);
+
+// Hidden values, only on the user's opt-in. Column names = the app's
+// attribute names (attrNames()).
+struct HiddenValue {
+    bool personality; // index into SavePlayer::personality, else ::attributes
+    int saveIndex;
+    const char *column;
+};
+const HiddenValue kHidden[] = {
+    {false, Consistency, "Consistency"},       {false, ImportantMatches, "Important Matches"},
+    {true, Pressure, "Pressure"},              {true, Professionalism, "Professionalism"},
+    {true, Temperament, "Temperament"},        {false, InjuryProneness, "Injury Proneness"},
+    {false, Dirtiness, "Dirtiness"},           {false, Versatility, "Versatility"},
+};
+
+// Save position order -> PositionFamiliarity order (the sweeper has none).
+const std::pair<int, const char *> kFamiliarity[] = {
+    {PosGK, "GK"},      {PosDL, "D (L)"},   {PosDC, "D (C)"},   {PosDR, "D (R)"},
+    {PosWBL, "WB (L)"}, {PosWBR, "WB (R)"}, {PosDM, "DM"},      {PosML, "M (L)"},
+    {PosMC, "M (C)"},   {PosMR, "M (R)"},   {PosAML, "AM (L)"}, {PosAMC, "AM (C)"},
+    {PosAMR, "AM (R)"}, {PosST, "ST (C)"},
+};
 
 // Which attributes the game leaves as ranges first when it knows a player
 // only partly, measured on 251 partly scouted players (outfield players:
@@ -218,6 +242,16 @@ void setAttributeMasking(bool enabled)
 bool attributeMasking()
 {
     return g_masking.load();
+}
+
+void setHiddenAttributes(bool enabled)
+{
+    g_hidden.store(enabled);
+}
+
+bool hiddenAttributes()
+{
+    return g_hidden.load();
 }
 
 QString nationCode(int nationId)
@@ -434,7 +468,11 @@ void buildTable(const SaveData &save, const Options &options, ImportTable *out)
                     QStringLiteral("Rating"), QStringLiteral("Personality")};
     for (const VisibleAttr &a : kVisible)
         out->headers << QString::fromLatin1(a.column);
+    if (options.hiddenAttributes)
+        for (const HiddenValue &h : kHidden)
+            out->headers << QString::fromLatin1(h.column);
     out->rows.clear();
+    out->positionRatingsByUid.clear();
     out->malformedRows = 0;
     out->knownUids.clear();
     out->naturalPositionsByUid.clear();
@@ -548,6 +586,27 @@ void buildTable(const SaveData &save, const Options &options, ImportTable *out)
                 row << QString::number(value);
             }
         }
+        if (options.hiddenAttributes) {
+            for (const HiddenValue &h : kHidden) {
+                const int value = h.personality ? p.personality[size_t(h.saveIndex)]
+                                                : p.attributes[size_t(h.saveIndex)];
+                row << (value >= 1 && value <= 20 ? QString::number(value) : QString());
+            }
+        }
+        // The game shows every position's familiarity (coloured dots).
+        PositionFamiliarity::Ratings familiarity{};
+        bool familiarityValid = true;
+        for (const auto &[saveIndex, position] : kFamiliarity) {
+            const int value = p.positions[size_t(saveIndex)];
+            if (value < 1 || value > 20) {
+                familiarityValid = false;
+                break;
+            }
+            familiarity[size_t(PositionFamiliarity::indexOf(QLatin1String(position)))] = uint8_t(value);
+        }
+        if (familiarityValid)
+            out->positionRatingsByUid.insert(QString::number(p.uniqueId),
+                                             PositionFamiliarity::pack(familiarity));
         out->rows.append(std::move(row));
         if (p.clubUniqueId && !p.clubShortName.isEmpty())
             out->clubIdByName.insert(p.clubShortName, p.clubUniqueId);
