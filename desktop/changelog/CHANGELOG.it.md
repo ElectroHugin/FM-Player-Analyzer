@@ -3,7 +3,7 @@
 <!-- Italian translation of CHANGELOG.md, shown in the app ("What's new").
      Only the newest versions are translated; older ones show in English. -->
 
-## Unreleased
+## 2.3.2 – 2026-12-06
 
 - Nuove lingue dell'interfaccia: cinese semplificato (简体中文, contributo della community), francese, italiano, spagnolo e russo. Si scelgono nel menu Lingua. Francese, italiano, spagnolo e russo sono stati tradotti con uno strumento di IA e non sono ancora stati revisionati da madrelingua; le correzioni sono benvenute come segnalazione Translation.
 - I testi non ancora tradotti appaiono in inglese.
