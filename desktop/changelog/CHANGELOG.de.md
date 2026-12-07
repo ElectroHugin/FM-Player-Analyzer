@@ -3,7 +3,7 @@
 <!-- German translation of CHANGELOG.md, shown in the app ("What's new").
      Only the newest versions are translated; older ones show in English. -->
 
-## Unreleased
+## 2.3.2 – 2026-12-06
 
 - Neue Sprachen der Oberfläche: Vereinfachtes Chinesisch (简体中文, von der Community beigesteuert), Französisch, Italienisch, Spanisch und Russisch. Auswahl im Menü Sprache. Französisch, Italienisch, Spanisch und Russisch wurden mit einem KI-Werkzeug übersetzt und noch nicht von Muttersprachlern geprüft; Korrekturen gern als Translation-Issue.
 - Noch nicht übersetzte Texte erscheinen auf Englisch.
