@@ -3,6 +3,14 @@
 <!-- Spanish translation of CHANGELOG.md, shown in the app ("What's new").
      Only the newest versions are translated; older ones show in English. -->
 
+## Unreleased
+
+## 2.3.3 – 2026-12-07
+
+- Mejor XI de FM27: los jugadores mantienen su banda entre las dos alineaciones (la izquierda sigue a la izquierda, la derecha a la derecha); solo los extremos de la línea de mediapuntas pueden intercambiarse. Se elige Estricto, Equilibrado (por defecto) o Libre, o línea por línea, en Ajustes → Plantilla y análisis → Alineación automática. Los puestos fijados con clic derecho no se limitan.
+- Cuando dos alineaciones son casi iguales (hasta 2 DWRS para todo el equipo, ajustable), gana la que tiene más jugadores en sus demarcaciones naturales.
+- Corregido: el margen DWRS para recorridos más cortos se guardaba como máximo en 1; ahora se mantienen valores hasta 20. La vista previa de la familiaridad con la demarcación en los ajustes ya no se corta.
+
 ## 2.3.2 – 2026-12-06
 
 - Nuevos idiomas de la interfaz: chino simplificado (简体中文, aportado por la comunidad), francés, italiano, español y ruso. Se eligen en el menú Idioma. Francés, italiano, español y ruso se tradujeron con una herramienta de IA y aún no los han revisado hablantes nativos; las correcciones son bienvenidas como incidencia Translation.
@@ -24,8 +32,6 @@
 - Los jugadores también se valoran para roles que no tienen asignados cuando la alineación los necesita.
 - Mejor XI de FM27: los jugadores del equipo B también se pueden mover con clic derecho, como el once inicial.
 - El margen DWRS para recorridos más cortos entre las dos alineaciones llega ahora hasta 20 (antes 1).
-- Mejor XI de FM27: los jugadores mantienen su banda entre las dos alineaciones (la izquierda sigue a la izquierda, la derecha a la derecha); solo los extremos de la línea de mediapuntas pueden intercambiarse. Se elige Estricto, Equilibrado (por defecto) o Libre, o línea por línea, en Ajustes → Plantilla y análisis → Alineación automática. Los puestos fijados con clic derecho no se limitan.
-- Cuando dos alineaciones son casi iguales (hasta 2 DWRS para todo el equipo, ajustable), gana la que tiene más jugadores en sus demarcaciones naturales.
 - Vista combinada: un puesto libre con y sin posesión aparece como un solo recuadro, y los puestos libres ya no dibujan líneas de unión.
 - El perfil de valoración de FM27 «DWRS FM27 · harvestgreen22» usa las nuevas mediciones de harvestgreen22: niveles de atributo de 1 a 20 (antes hasta 18), partidos contra los 19 equipos de la Premier League con sus tácticas reales. Velocidad y Aceleración siguen contando más; Sacrificio cuenta menos, Recuperación física y Centros ya no cuentan, Decisiones ahora sí.
 - Las partidas con este perfil pasan a los nuevos datos y se recalculan una vez. Los perfiles editados conservan tus cambios; «Restaurar original» da los nuevos datos.

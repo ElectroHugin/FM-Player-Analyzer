@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+## 2.3.3 – 2026-12-07
+
+- FM27 Best XI: players keep their flank between the two line-ups (left stays left, right stays right); only wingers on the attacking-midfield line may swap. Choose Strict, Balanced (default) or Free, or set it per line, under Settings → Squad and analysis → Automatic line-up. Places you set by right-click are not restricted.
+- When two line-ups are almost equal (up to 2 DWRS for the whole team, adjustable), the one with more players on their natural positions wins.
+- Fixed: the DWRS allowance for shorter paths was saved as at most 1; values up to 20 now stick. The position familiarity preview in the settings is no longer cut off.
+
 ## 2.3.2 – 2026-12-06
 
 - New interface languages: Simplified Chinese (简体中文, contributed by the community), French, Italian, Spanish and Russian. Choose them in the Language menu. French, Italian, Spanish and Russian were made with an AI tool and are not yet reviewed by native speakers; corrections are welcome as a Translation issue.
@@ -21,8 +29,6 @@
 - Players are also rated for roles they have not been assigned when the line-up needs them.
 - FM27 Best XI: players of the B-Team can be moved by right-click too, like the starting XI.
 - The DWRS allowance for shorter paths between the two line-ups now goes up to 20 (previously 1).
-- FM27 Best XI: players keep their flank between the two line-ups (left stays left, right stays right); only wingers on the attacking-midfield line may swap. Choose Strict, Balanced (default) or Free, or set it per line, under Settings → Squad and analysis → Automatic line-up. Places you set by right-click are not restricted.
-- When two line-ups are almost equal (up to 2 DWRS for the whole team, adjustable), the one with more players on their natural positions wins.
 - Combined view: a place that is free with and without the ball shows as one box, and free places no longer draw connecting lines.
 - FM27 rating profile "DWRS FM27 · harvestgreen22" uses harvestgreen22's new measurements: attribute levels 1 to 20 (previously up to 18), matches against all 19 Premier League sides with their real tactics. Pace and Acceleration still count most; Work Rate counts less, Natural Fitness and Crossing no longer count, Decisions now does.
 - Saves using this profile switch to the new data and recalculate once. Edited profiles keep your changes; "Restore original" gives the new data.
