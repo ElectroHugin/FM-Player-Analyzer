@@ -7,6 +7,7 @@
 - FM27 Best XI: players keep their flank between the two line-ups (left stays left, right stays right); only wingers on the attacking-midfield line may swap. Choose Strict, Balanced (default) or Free, or set it per line, under Settings → Squad and analysis → Automatic line-up. Places you set by right-click are not restricted.
 - When two line-ups are almost equal (up to 2 DWRS for the whole team, adjustable), the one with more players on their natural positions wins.
 - Fixed: the DWRS allowance for shorter paths was saved as at most 1; values up to 20 now stick. The position familiarity preview in the settings is no longer cut off.
+- Fixed: some FM27 saves could not be imported ("the save layout … differs from the known builds"). Players created during a career could hide the Unique ID of other players.
 
 ## 2.3.2 – 2026-12-06
 

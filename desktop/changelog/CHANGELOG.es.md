@@ -10,6 +10,7 @@
 - Mejor XI de FM27: los jugadores mantienen su banda entre las dos alineaciones (la izquierda sigue a la izquierda, la derecha a la derecha); solo los extremos de la línea de mediapuntas pueden intercambiarse. Se elige Estricto, Equilibrado (por defecto) o Libre, o línea por línea, en Ajustes → Plantilla y análisis → Alineación automática. Los puestos fijados con clic derecho no se limitan.
 - Cuando dos alineaciones son casi iguales (hasta 2 DWRS para todo el equipo, ajustable), gana la que tiene más jugadores en sus demarcaciones naturales.
 - Corregido: el margen DWRS para recorridos más cortos se guardaba como máximo en 1; ahora se mantienen valores hasta 20. La vista previa de la familiaridad con la demarcación en los ajustes ya no se corta.
+- Corregido: algunas partidas guardadas de FM27 no se podían importar («the save layout … differs from the known builds»). Los jugadores creados durante una carrera podían ocultar el Unique ID de otros jugadores.
 
 ## 2.3.2 – 2026-12-06
 

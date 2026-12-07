@@ -659,8 +659,15 @@ bool locatePlayerRecords(const QByteArray &db, qint64 namePoolsEnd, std::vector<
     return true;
 }
 
+} // namespace
+
 // The database Unique ID: the doubled id of the unique header that carries
 // pindex + 1 and closes this person's object (fmsave closing_person_header).
+// Ids normally rise with the record order, so the Unique ID lies above this
+// record's id field (uidFloor) and at most at the next record's (uidCeiling).
+// A person created during the career (a regen in a reused slot) breaks that
+// order: the record after it carries the regen's high id as its floor, above
+// its own Unique ID. Then only the ceiling applies.
 std::optional<std::pair<qint64, quint32>> closingHeader(const QByteArray &db, quint32 pindex,
                                                         qint64 searchStart, qint64 searchEnd,
                                                         quint32 uidFloor,
@@ -675,6 +682,7 @@ std::optional<std::pair<qint64, quint32>> closingHeader(const QByteArray &db, qu
     const char *cursor = base + std::max<qint64>(searchStart, 0);
     const char *limit = base + end; // the needle must end at or before searchEnd
     const char *needleBytes = reinterpret_cast<const char *>(&needleValue);
+    const bool ordered = !uidCeiling || *uidCeiling > uidFloor;
     while (cursor + 4 <= limit) {
         cursor = std::search(cursor, limit, needleBytes, needleBytes + 4);
         if (cursor + 4 > limit)
@@ -683,7 +691,8 @@ std::optional<std::pair<qint64, quint32>> closingHeader(const QByteArray &db, qu
         if (hit + 12 <= db.size()) {
             const quint32 uid = u32(base + hit + 4);
             const quint32 uidCopy = u32(base + hit + 8);
-            if (uid == uidCopy && uid != kMissing && uid > uidFloor && (!uidCeiling || uid <= *uidCeiling)) {
+            if (uid == uidCopy && uid != kMissing && (!ordered || uid > uidFloor)
+                && (!uidCeiling || uid <= *uidCeiling)) {
                 if (found)
                     return std::nullopt;
                 found = std::make_pair(hit, uid);
@@ -693,6 +702,8 @@ std::optional<std::pair<qint64, quint32>> closingHeader(const QByteArray &db, qu
     }
     return found;
 }
+
+namespace {
 
 // --- Person blocks (FM27 offsets from the birth date) ---------------------------------------
 
