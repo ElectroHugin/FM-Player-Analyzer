@@ -3,6 +3,15 @@
 <!-- Simplified Chinese translation of CHANGELOG.md, shown in the app ("What's new").
      Only the newest versions are translated; older ones show in English. -->
 
+## Unreleased
+
+## 2.3.3 – 2026-12-07
+
+- FM27 最佳阵容：球员在两套阵型之间保持所在一侧（左路留左，右路留右）；只有进攻型中场线上的边锋可以互换。可在设置 → 阵容与分析 → 自动排阵中选择严格、均衡（默认）或自由，也可按线单独设置。通过右键设定的位置不受限制。
+- 当两套阵容几乎相同时（全队最多 2 DWRS，可调整），本职位置球员更多的一方胜出。
+- 已修复：缩短换位距离的 DWRS 容差最多只能保存为 1；现在最高 20 的数值都会保留。设置中的位置熟练度预览不再被截断。
+- 已修复：部分 FM27 存档无法导入（“the save layout … differs from the known builds”）。生涯中新生成的球员可能导致其他球员的 Unique ID 无法读取。
+
 ## 2.3.2 – 2026-12-06
 
 - 新增界面语言：简体中文（由社区贡献）、法语、意大利语、西班牙语和俄语。可在“语言”菜单中选择。法语、意大利语、西班牙语和俄语由 AI 工具翻译，尚未经母语者审校；欢迎以 Translation issue 提交更正。

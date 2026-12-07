@@ -3,6 +3,15 @@
 <!-- Spanish translation of CHANGELOG.md, shown in the app ("What's new").
      Only the newest versions are translated; older ones show in English. -->
 
+## Unreleased
+
+## 2.3.3 – 2026-12-07
+
+- Mejor XI de FM27: los jugadores mantienen su banda entre las dos alineaciones (la izquierda sigue a la izquierda, la derecha a la derecha); solo los extremos de la línea de mediapuntas pueden intercambiarse. Se elige Estricto, Equilibrado (por defecto) o Libre, o línea por línea, en Ajustes → Plantilla y análisis → Alineación automática. Los puestos fijados con clic derecho no se limitan.
+- Cuando dos alineaciones son casi iguales (hasta 2 DWRS para todo el equipo, ajustable), gana la que tiene más jugadores en sus demarcaciones naturales.
+- Corregido: el margen DWRS para recorridos más cortos se guardaba como máximo en 1; ahora se mantienen valores hasta 20. La vista previa de la familiaridad con la demarcación en los ajustes ya no se corta.
+- Corregido: algunas partidas guardadas de FM27 no se podían importar («the save layout … differs from the known builds»). Los jugadores creados durante una carrera podían ocultar el Unique ID de otros jugadores.
+
 ## 2.3.2 – 2026-12-06
 
 - Nuevos idiomas de la interfaz: chino simplificado (简体中文, aportado por la comunidad), francés, italiano, español y ruso. Se eligen en el menú Idioma. Francés, italiano, español y ruso se tradujeron con una herramienta de IA y aún no los han revisado hablantes nativos; las correcciones son bienvenidas como incidencia Translation.

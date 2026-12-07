@@ -1294,10 +1294,6 @@ Details: %1</source>
         <translation>Как выбирается команда</translation>
     </message>
     <message>
-        <source>Player selection considers both phases, playing time and natural positions. Within the configured DWRS allowance, the same players are assigned by manual side preferences first, then short paths between phases. Pinned positions are kept.</source>
-        <translation>При выборе игроков учитываются обе фазы, игровое время и естественные позиции. В пределах заданного допуска DWRS те же игроки сначала расставляются по ручным предпочтениям сторон, затем по кратчайшим перемещениям между фазами. Закреплённые позиции сохраняются.</translation>
-    </message>
-    <message>
         <source>OOP: %1</source>
         <translation>БМ: %1</translation>
     </message>
@@ -1410,6 +1406,46 @@ DWRS change from the assignment: Starting XI %3 · B-Team %4. Allowance per team
     <message>
         <source>Place · swap with · DWRS points of the B-Team</source>
         <translation>Место · поменять с · очки DWRS команды B</translation>
+    </message>
+    <message>
+        <source>Line-up settings →</source>
+        <translation>Настройки расстановки →</translation>
+    </message>
+    <message>
+        <source>Side switches, specialist allowance and position familiarity (Settings → Squad and analysis)</source>
+        <translation>Смена фланга, допуск для специалистов и знание позиции (Настройки → Состав и анализ)</translation>
+    </message>
+    <message>
+        <source>Player selection considers both phases, playing time and natural positions. Players keep their side between the two line-ups as set under side switches; when two teams are almost level, the one with more natural specialists wins. Within the configured DWRS allowance, the same players are assigned by manual side preferences first, then short paths between phases. Pinned positions are kept.</source>
+        <translation>Выбор игроков учитывает обе фазы, игровое время и родные позиции. Игроки сохраняют свой фланг между двумя расстановками так, как задано в смене фланга; если два состава почти равны, побеждает тот, где больше настоящих специалистов. В пределах заданного допуска DWRS одни и те же игроки сначала распределяются по ручным предпочтениям сторон, затем по коротким путям между фазами. Закреплённые позиции сохраняются.</translation>
+    </message>
+    <message>
+        <source>Strict</source>
+        <translation>Строго</translation>
+    </message>
+    <message>
+        <source>Balanced</source>
+        <translation>Сбалансированно</translation>
+    </message>
+    <message>
+        <source>Free</source>
+        <translation>Свободно</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Своя</translation>
+    </message>
+    <message>
+        <source>Side switches between the line-ups: %1.</source>
+        <translation>Смена фланга между расстановками: %1.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n place(s) stay empty. A lower familiarity cut-off lets more players stand in.</source>
+        <translation>
+            <numerusform>%n место остаётся пустым. Более низкий порог знания позиции позволит большему числу игроков подменить.</numerusform>
+            <numerusform>%n места остаются пустыми. Более низкий порог знания позиции позволит большему числу игроков подменить.</numerusform>
+            <numerusform>%n мест остаются пустыми. Более низкий порог знания позиции позволит большему числу игроков подменить.</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -6820,6 +6856,78 @@ Sample tactics: copies the two bundled sample tactics (Control Press · 4-2-3-1 
     <message>
         <source>Position familiarity runs from 1 to 20 (the coloured dots in the game). From 8 upwards a player plays a position without a measurable penalty, so 8 is the default for the full value. Below the cut-off (default 5) he is not picked for that position. In between, his value there drops slightly along the curve. You can change both values here; the factor at the cut-off and the curve shape fine-tune the drop. Goalkeepers stay in goal.</source>
         <translation>Знание позиции измеряется от 1 до 20 (цветные точки в игре). Начиная с 8 игрок играет на позиции без измеримого штрафа, поэтому 8 — значение по умолчанию для полного значения. Ниже порога (по умолчанию 5) он не ставится на эту позицию. Между ними его значение там слегка снижается по кривой. Оба значения можно изменить здесь; коэффициент на пороге и форма кривой тонко настраивают снижение. Вратари остаются в воротах.</translation>
+    </message>
+    <message>
+        <source>Automatic line-up (FM27 and later)</source>
+        <translation>Автоматическая расстановка (FM27 и новее)</translation>
+    </message>
+    <message>
+        <source>Strict</source>
+        <translation>Строго</translation>
+    </message>
+    <message>
+        <source>Balanced</source>
+        <translation>Сбалансированно</translation>
+    </message>
+    <message>
+        <source>Free</source>
+        <translation>Свободно</translation>
+    </message>
+    <message>
+        <source>Side switches between the line-ups</source>
+        <translation>Смена фланга между расстановками</translation>
+    </message>
+    <message>
+        <source>Line without the ball</source>
+        <translation>Линия без мяча</translation>
+    </message>
+    <message>
+        <source>Left ↔ right</source>
+        <translation>Слева ↔ справа</translation>
+    </message>
+    <message>
+        <source>Centre ↔ flank</source>
+        <translation>Центр ↔ фланг</translation>
+    </message>
+    <message>
+        <source>Defence</source>
+        <translation>Оборона</translation>
+    </message>
+    <message>
+        <source>Wing-backs and defensive midfield</source>
+        <translation>Фланговые защитники и опорная зона</translation>
+    </message>
+    <message>
+        <source>Midfield</source>
+        <translation>Середина поля</translation>
+    </message>
+    <message>
+        <source>Attacking midfield</source>
+        <translation>Атакующая полузащита</translation>
+    </message>
+    <message>
+        <source>Strikers</source>
+        <translation>Нападение</translation>
+    </message>
+    <message>
+        <source>Back to default (Balanced)</source>
+        <translation>Вернуть по умолчанию (Сбалансированно)</translation>
+    </message>
+    <message>
+        <source>Customize</source>
+        <translation>Настроить</translation>
+    </message>
+    <message>
+        <source>DWRS allowance for specialists</source>
+        <translation>Допуск DWRS для специалистов</translation>
+    </message>
+    <message>
+        <source>When two line-ups are almost equal, the one whose players know their positions better wins: up to this many DWRS for the whole team. A clearly better player still plays. 0 turns this off. Default 2.</source>
+        <translation>Если две расстановки почти равны, побеждает та, где игроки лучше знают свои позиции: до этого числа DWRS на всю команду. Явно более сильный игрок всё равно играет. 0 отключает правило. По умолчанию 2.</translation>
+    </message>
+    <message>
+        <source>Applies when the app picks the Best XI and B-team itself. Without the ball a player has his base position; with the ball he may move elsewhere. Changes of height are always allowed. Balanced keeps every player on his flank (left stays left, right stays right), except on the attacking-midfield line, where wingers may swap. Strict keeps wingers on their flank too, and keeps defenders and defensive midfielders in the centre or on the flank. Free allows every switch. Places you set by right-click are never restricted, and a place only stays empty if it would without the rules too.</source>
+        <translation>Действует, когда приложение само составляет лучший состав и команду B. Без мяча игрок занимает свою базовую позицию, с мячом может смещаться. Смена высоты всегда разрешена. «Сбалансированно» держит каждого игрока на своём фланге (левый остаётся слева, правый справа), кроме линии атакующей полузащиты, где вингеры могут меняться. «Строго» также держит вингеров на своём фланге, а защитников и опорных полузащитников — либо в центре, либо на фланге. «Свободно» разрешает любую смену. Места, заданные правым кликом, никогда не ограничиваются, а место остаётся пустым, только если оно осталось бы пустым и без правил.</translation>
     </message>
 </context>
 <context>

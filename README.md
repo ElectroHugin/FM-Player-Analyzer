@@ -128,6 +128,13 @@ relative to its original assignment, for both raw and weighted totals. Set it
 to zero to allow only ties. Pinned positions and the selected players stay fixed.
 The displayed arrangement can therefore trade a small rating gain for shorter paths.
 
+In FM27 the automatic line-up also keeps players on their flank between the two
+phases: by default nobody switches from left to right, except wingers on the
+attacking-midfield line (Settings → Squad and analysis → Automatic line-up:
+Strict, Balanced, Free, or per line). Places set by right-click are not
+restricted. When two line-ups are almost equal (up to 2 DWRS for the whole team
+by default), the one with more players on their natural positions wins.
+
 *A real case:* a step-by-step picker started a defender at centre-back,
 although he was the better defensive midfielder, so the B-team had to field a
 49% teenager in midfield. The exact method found the line-up in which **both**

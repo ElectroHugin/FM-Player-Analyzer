@@ -3,6 +3,15 @@
 <!-- German translation of CHANGELOG.md, shown in the app ("What's new").
      Only the newest versions are translated; older ones show in English. -->
 
+## Unreleased
+
+## 2.3.3 – 2026-12-07
+
+- FM27 Best XI: Spieler behalten ihre Seite zwischen den beiden Aufstellungen (links bleibt links, rechts bleibt rechts); nur Flügelspieler auf der Linie des offensiven Mittelfelds dürfen tauschen. Wählbar als Streng, Ausgewogen (Standard) oder Frei, oder je Linie, unter Einstellungen → Kader und Analyse → Automatische Aufstellung. Plätze, die du per Rechtsklick setzt, sind nicht eingeschränkt.
+- Sind zwei Aufstellungen fast gleich (bis 2 DWRS für das ganze Team, einstellbar), gewinnt die mit mehr Spielern auf ihren angestammten Positionen.
+- Behoben: Der DWRS-Spielraum für kürzere Wege wurde höchstens als 1 gespeichert; Werte bis 20 bleiben jetzt erhalten. Die Vorschau der Positionsvertrautheit in den Einstellungen wird nicht mehr abgeschnitten.
+- Behoben: Manche FM27-Spielstände ließen sich nicht importieren („the save layout … differs from the known builds“). Während einer Karriere neu erzeugte Spieler konnten die Unique ID anderer Spieler verdecken.
+
 ## 2.3.2 – 2026-12-06
 
 - Neue Sprachen der Oberfläche: Vereinfachtes Chinesisch (简体中文, von der Community beigesteuert), Französisch, Italienisch, Spanisch und Russisch. Auswahl im Menü Sprache. Französisch, Italienisch, Spanisch und Russisch wurden mit einem KI-Werkzeug übersetzt und noch nicht von Muttersprachlern geprüft; Korrekturen gern als Translation-Issue.

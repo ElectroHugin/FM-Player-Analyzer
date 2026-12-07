@@ -816,7 +816,33 @@ bool AppConfig::setBridgeTolerance(double value)
     if (!std::isfinite(value))
         return false;
     return writeValue(QStringLiteral("Phases/bridge_tolerance"),
-                      QString::number(std::clamp(value, 0.0, 1.0)));
+                      QString::number(std::clamp(value, 0.0, kMaxBridgeTolerance)));
+}
+
+double AppConfig::familiarityTieTolerance() const
+{
+    const double value = readValue(QStringLiteral("Phases/familiarity_tie_tolerance"),
+                                   QStringLiteral("2")).toDouble();
+    return std::isfinite(value) ? std::clamp(value, 0.0, kMaxBridgeTolerance) : 2.0;
+}
+
+bool AppConfig::setFamiliarityTieTolerance(double value)
+{
+    if (!std::isfinite(value))
+        return false;
+    return writeValue(QStringLiteral("Phases/familiarity_tie_tolerance"),
+                      QString::number(std::clamp(value, 0.0, kMaxBridgeTolerance)));
+}
+
+SideSwitch::Rules AppConfig::sideSwitchRules() const
+{
+    return SideSwitch::unpack(readValue(QStringLiteral("Phases/side_switch"),
+                                        SideSwitch::pack(SideSwitch::preset(SideSwitch::Level::Balanced))));
+}
+
+bool AppConfig::setSideSwitchRules(const SideSwitch::Rules &rules)
+{
+    return writeValue(QStringLiteral("Phases/side_switch"), SideSwitch::pack(rules));
 }
 
 double AppConfig::selectionBonus(const QString &key) const

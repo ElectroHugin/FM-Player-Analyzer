@@ -255,6 +255,40 @@ private slots:
         QVERIFY(knowledge.isEmpty());
     }
 
+    // Issue #48: a regen in a reused slot carries a high id, which becomes
+    // the floor of the next record and hid that player's Unique ID.
+    void closingHeaderAfterRegen()
+    {
+        const auto header = [](quint32 pindex, quint32 uid) {
+            QByteArray bytes(32, '\x00');
+            const quint32 values[3] = {pindex + 1, uid, uid};
+            std::memcpy(bytes.data() + 10, values, sizeof values);
+            return bytes;
+        };
+        const QByteArray db = header(64619, 2000169043u);
+        const qint64 end = db.size();
+
+        // Ordered neighbours: floor < id <= ceiling.
+        auto hit = closingHeader(db, 64619, 0, end, 2000169039u, 2000169043u);
+        QVERIFY(hit);
+        QCOMPARE(hit->first, qint64(10));
+        QCOMPARE(hit->second, 2000169043u);
+        QVERIFY(!closingHeader(db, 64619, 0, end, 2000169043u, 2000169050u));
+        QVERIFY(!closingHeader(db, 64619, 0, end, 2000169000u, 2000169042u));
+
+        // The previous record is a regen: its high id is the floor here.
+        hit = closingHeader(db, 64619, 0, end, 2002083722u, 2000169043u);
+        QVERIFY(hit);
+        QCOMPARE(hit->second, 2000169043u);
+        // The ceiling still applies.
+        QVERIFY(!closingHeader(db, 64619, 0, end, 2002083722u, 2000169042u));
+        // Another pindex does not match.
+        QVERIFY(!closingHeader(db, 64620, 0, end, 2002083722u, 2000169043u));
+        // Two candidates stay ambiguous.
+        const QByteArray twice = db + header(64619, 2000169041u);
+        QVERIFY(!closingHeader(twice, 64619, 0, twice.size(), 2002083722u, 2000169043u));
+    }
+
     void clubTableLayouts_data()
     {
         QTest::addColumn<int>("lastFinanceBlock");

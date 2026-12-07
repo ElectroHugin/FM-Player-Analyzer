@@ -2,6 +2,8 @@
         // user swapped him to the right by hand. The advisor must start from
         // that line-up, and a left-only signing then replaces Lio, not Kai.
 #include "core/AppConfig.h"
+#include "core/PositionFamiliarity.h"
+#include "core/SideSwitch.h"
 #include "core/BridgeAssignment.h"
 #include "core/Definitions.h"
 #include "core/MinCostFlow.h"
@@ -114,6 +116,25 @@ private:
         for (const Player &p : players)
             pool.push_back(&p);
         return builder.calculateTwoPhaseSquad(pool, QStringLiteral("T"), ratings, ipShare, false);
+    }
+
+    // Runs `body` with other side-switch rules / tie allowance, then restores
+    // the defaults (Balanced, 2).
+    template <typename Body>
+    void withRules(SideSwitch::Level level, double tie, Body body)
+    {
+        QVERIFY(m_config->setSideSwitchRules(SideSwitch::preset(level)));
+        QVERIFY(m_config->setFamiliarityTieTolerance(tie));
+        body();
+        QVERIFY(m_config->setSideSwitchRules(SideSwitch::preset(SideSwitch::Level::Balanced)));
+        QVERIFY(m_config->setFamiliarityTieTolerance(2.0));
+    }
+
+    static void setFamiliarity(Player &p, const QHash<QString, int> &values, int other = 1)
+    {
+        p.positionRatings.fill(uint8_t(other));
+        for (auto it = values.cbegin(); it != values.cend(); ++it)
+            p.positionRatings[size_t(PositionFamiliarity::indexOf(it.key()))] = uint8_t(it.value());
     }
 
 private slots:
@@ -352,11 +373,168 @@ private slots:
         ratings[QStringLiteral("W")] = {{QStringLiteral("x"), 70}, {QStringLiteral("y"), 70}};
         ratings[QStringLiteral("WM")] = {{QStringLiteral("x"), 60}, {QStringLiteral("y"), 60}};
 
+        // With free side switches (Balanced would keep them on their flank).
+        withRules(SideSwitch::Level::Free, 2.0, [&] {
+            const auto r = solve(defs, players, ratings, 0.5);
+            QCOMPARE(r.slotsOfUid.value(QStringLiteral("x")),
+                     qMakePair(QStringLiteral("AML"), QStringLiteral("MR")));
+            QCOMPARE(r.slotsOfUid.value(QStringLiteral("y")),
+                     qMakePair(QStringLiteral("AMR"), QStringLiteral("ML")));
+        });
+    }
+
+    void balancedKeepsMidfieldersOnTheirFlank()
+    {
+        // x is worth most on the right with the ball but plays M (L) without
+        // it, y the other way round. Free: both cross over. Balanced: the
+        // midfield line keeps its flank, so both stay on their side.
+        Definitions defs;
+        defs.setRoot(root(slotMap({{"AML", "IW"}, {"AMR", "W"}}),
+                          slotMap({{"ML", "WM"}, {"MR", "WM"}})));
+        const std::vector<Player> players = {makePlayer(QStringLiteral("x"), QStringLiteral("AM (RL), M (L)")),
+                                             makePlayer(QStringLiteral("y"), QStringLiteral("AM (RL), M (R)"))};
+        RoleRatings ratings;
+        ratings[QStringLiteral("W")] = {{QStringLiteral("x"), 90}, {QStringLiteral("y"), 60}};
+        ratings[QStringLiteral("IW")] = {{QStringLiteral("x"), 60}, {QStringLiteral("y"), 90}};
+        ratings[QStringLiteral("WM")] = {{QStringLiteral("x"), 70}, {QStringLiteral("y"), 70}};
+        QVERIFY(m_config->setOffPositionFactor(0.0)); // no stand-ins: M (L) / M (R) only
+        withRules(SideSwitch::Level::Free, 2.0, [&] {
+            const auto r = solve(defs, players, ratings, 0.5);
+            QCOMPARE(r.slotsOfUid.value(QStringLiteral("x")),
+                     qMakePair(QStringLiteral("AMR"), QStringLiteral("ML")));
+        });
         const auto r = solve(defs, players, ratings, 0.5);
         QCOMPARE(r.slotsOfUid.value(QStringLiteral("x")),
-                 qMakePair(QStringLiteral("AML"), QStringLiteral("MR")));
+                 qMakePair(QStringLiteral("AML"), QStringLiteral("ML")));
         QCOMPARE(r.slotsOfUid.value(QStringLiteral("y")),
+                 qMakePair(QStringLiteral("AMR"), QStringLiteral("MR")));
+        QVERIFY(m_config->setOffPositionFactor(0.8));
+    }
+
+    void balancedLetsWingersSwapFlanks()
+    {
+        // Without the ball on the attacking-midfield line: wingers may swap.
+        Definitions defs;
+        defs.setRoot(root(slotMap({{"AML", "IW"}, {"AMR", "W"}}),
+                          slotMap({{"AML", "A"}, {"AMR", "B"}})));
+        const std::vector<Player> players = {makePlayer(QStringLiteral("x"), QStringLiteral("AM (RL)")),
+                                             makePlayer(QStringLiteral("y"), QStringLiteral("AM (RL)"))};
+        RoleRatings ratings;
+        ratings[QStringLiteral("W")] = {{QStringLiteral("x"), 90}, {QStringLiteral("y"), 10}};
+        ratings[QStringLiteral("IW")] = {{QStringLiteral("x"), 10}, {QStringLiteral("y"), 90}};
+        ratings[QStringLiteral("A")] = {{QStringLiteral("x"), 90}, {QStringLiteral("y"), 10}};
+        ratings[QStringLiteral("B")] = {{QStringLiteral("x"), 10}, {QStringLiteral("y"), 90}};
+        const auto r = solve(defs, players, ratings, 0.5);
+        QCOMPARE(r.slotsOfUid.value(QStringLiteral("x")),
+                 qMakePair(QStringLiteral("AMR"), QStringLiteral("AML")));
+        // Strict keeps them on their flank, at a lower value.
+        withRules(SideSwitch::Level::Strict, 2.0, [&] {
+            const auto s = solve(defs, players, ratings, 0.5);
+            const auto x = s.slotsOfUid.value(QStringLiteral("x"));
+            QCOMPARE(SideSwitch::sideOf(x.first), SideSwitch::sideOf(x.second));
+        });
+    }
+
+    void manualBridgeIgnoresSideRules()
+    {
+        Definitions defs;
+        defs.setRoot(root(slotMap({{"AML", "IW"}, {"AMR", "W"}}),
+                          slotMap({{"ML", "WM"}, {"MR", "WM"}})));
+        const std::vector<Player> players = {makePlayer(QStringLiteral("x"), QStringLiteral("AM (RL), M (RL)")),
+                                             makePlayer(QStringLiteral("y"), QStringLiteral("AM (RL), M (RL)"))};
+        RoleRatings ratings;
+        for (const char *role : {"IW", "W", "WM"})
+            ratings[QLatin1String(role)] = {{QStringLiteral("x"), 70}, {QStringLiteral("y"), 70}};
+        SquadBuilder builder(defs, *m_config);
+        std::vector<const Player *> pool{&players[0], &players[1]};
+        const QHash<QString, QPair<QString, QString>> bridges{
+            {QStringLiteral("x"), {QStringLiteral("AMR"), QStringLiteral("ML")}}};
+        const auto r = builder.calculateTwoPhaseSquad(pool, QStringLiteral("T"), ratings, 0.5, false, bridges);
+        QCOMPARE(r.slotsOfUid.value(QStringLiteral("x")),
                  qMakePair(QStringLiteral("AMR"), QStringLiteral("ML")));
+        // y has to cross over to fill the rest: a place never stays empty
+        // because of the side rules.
+        QCOMPARE(r.slotsOfUid.value(QStringLiteral("y")),
+                 qMakePair(QStringLiteral("AML"), QStringLiteral("MR")));
+    }
+
+    void specialistWinsNearTie()
+    {
+        // One right-back place. The all-rounder (familiarity 12) is 0.5 DWRS
+        // better than the specialist (18): within the allowance of 2 the
+        // specialist plays; without it, or with a clear gap, the all-rounder.
+        Definitions defs;
+        defs.setRoot(root(slotMap({{"DR", "FB"}}), slotMap({{"DR", "FB"}})));
+        std::vector<Player> players = {makePlayer(QStringLiteral("spec"), QStringLiteral("D (R)")),
+                                       makePlayer(QStringLiteral("all"), QStringLiteral("D (RL), M (C)"))};
+        setFamiliarity(players[0], {{QStringLiteral("D (R)"), 18}});
+        setFamiliarity(players[1], {{QStringLiteral("D (R)"), 12}, {QStringLiteral("D (L)"), 20},
+                                    {QStringLiteral("M (C)"), 20}});
+        RoleRatings ratings;
+        ratings[QStringLiteral("FB")] = {{QStringLiteral("spec"), 76.9}, {QStringLiteral("all"), 77.4}};
+        auto r = solve(defs, players, ratings, 0.5);
+        QCOMPARE(r.startingOop.value(QStringLiteral("DR")).playerUid, QStringLiteral("spec"));
+        withRules(SideSwitch::Level::Balanced, 0.0, [&] {
+            const auto s = solve(defs, players, ratings, 0.5);
+            QCOMPARE(s.startingOop.value(QStringLiteral("DR")).playerUid, QStringLiteral("all"));
+        });
+        ratings[QStringLiteral("FB")][QStringLiteral("spec")] = 74.0;
+        r = solve(defs, players, ratings, 0.5);
+        QCOMPARE(r.startingOop.value(QStringLiteral("DR")).playerUid, QStringLiteral("all"));
+    }
+
+    void allRoundersStillFillEveryPlace()
+    {
+        // A thin squad of all-rounders with low familiarity: every place is
+        // filled under every level.
+        Definitions defs;
+        defs.setRoot(root(slotMap({{"AML", "W"}, {"AMC", "AM"}, {"AMR", "W"}}),
+                          slotMap({{"ML", "WM"}, {"MC", "CM"}, {"MR", "WM"}})));
+        std::vector<Player> players = {makePlayer(QStringLiteral("a"), QStringLiteral("ST (C)")),
+                                       makePlayer(QStringLiteral("b"), QStringLiteral("ST (C)")),
+                                       makePlayer(QStringLiteral("c"), QStringLiteral("ST (C)"))};
+        for (Player &p : players)
+            setFamiliarity(p, {{QStringLiteral("ST (C)"), 20}}, 8);
+        RoleRatings ratings;
+        for (const char *role : {"W", "AM", "WM", "CM"})
+            ratings[QLatin1String(role)] = {{QStringLiteral("a"), 60}, {QStringLiteral("b"), 55},
+                                            {QStringLiteral("c"), 50}};
+        for (SideSwitch::Level level : {SideSwitch::Level::Strict, SideSwitch::Level::Balanced,
+                                        SideSwitch::Level::Free}) {
+            withRules(level, 2.0, [&] {
+                const auto r = solve(defs, players, ratings, 0.5);
+                for (const QString &slot : {QStringLiteral("ML"), QStringLiteral("MC"), QStringLiteral("MR")})
+                    QVERIFY2(r.startingOop.value(slot).isFilled(), qPrintable(slot));
+                for (const auto &[ip, oop] : r.slotsOfUid)
+                    QVERIFY(SideSwitch::allows(SideSwitch::preset(level), ip, oop));
+            });
+        }
+    }
+
+    void sideSwitchRules()
+    {
+        using namespace SideSwitch;
+        QCOMPARE(sideOf(QStringLiteral("DL")), -1);
+        QCOMPARE(sideOf(QStringLiteral("DML")), -1);
+        QCOMPARE(sideOf(QStringLiteral("AMR")), 1);
+        QCOMPARE(sideOf(QStringLiteral("DCL")), 0);
+        QCOMPARE(sideOf(QStringLiteral("STL")), 0);
+        QCOMPARE(lineOf(QStringLiteral("GK")), -1);
+        QCOMPARE(lineOf(QStringLiteral("WBR")), int(Defense));
+        QCOMPARE(lineOf(QStringLiteral("DMR")), int(DefensiveMidfield));
+        QCOMPARE(lineOf(QStringLiteral("STC")), int(Strikers));
+        const Rules balanced = preset(Level::Balanced);
+        QVERIFY(!allows(balanced, QStringLiteral("DL"), QStringLiteral("DR")));
+        QVERIFY(allows(balanced, QStringLiteral("AML"), QStringLiteral("AMR")));
+        QVERIFY(allows(balanced, QStringLiteral("AML"), QStringLiteral("DL")));  // height is free
+        QVERIFY(allows(balanced, QStringLiteral("DMCL"), QStringLiteral("DL"))); // centre <-> side
+        QVERIFY(!allows(preset(Level::Strict), QStringLiteral("DMCL"), QStringLiteral("DL")));
+        QVERIFY(preset(Level::Free).unrestricted());
+        QCOMPARE(levelOf(unpack(pack(balanced))), Level::Balanced);
+        Rules custom = balanced;
+        custom.leftRight[Midfield] = true;
+        QCOMPARE(levelOf(unpack(pack(custom))), Level::Custom);
+        QCOMPARE(unpack(QStringLiteral("garbage")), balanced);
     }
 
     void playerNeedsAPositionInBothLineUps()
@@ -484,11 +662,13 @@ private slots:
         RoleRatings ratings;
         ratings[QStringLiteral("W")] = {{QStringLiteral("star"), 99}, {QStringLiteral("a"), 10}};
         ratings[QStringLiteral("WM")] = {{QStringLiteral("star"), 99}, {QStringLiteral("a"), 10}};
-        const auto r = solve(defs, players, ratings, 0.5);
-        QCOMPARE(r.startingOop.value(QStringLiteral("MR")).playerUid, QStringLiteral("star"));
-        QCOMPARE(r.startingOop.value(QStringLiteral("ML")).playerUid, QStringLiteral("a"));
-        QCOMPARE(r.startingIp.value(QStringLiteral("AML")).playerUid, QStringLiteral("star"));
-        QCOMPARE(r.startingIp.value(QStringLiteral("AMR")).playerUid, QStringLiteral("a"));
+        withRules(SideSwitch::Level::Free, 2.0, [&] {
+            const auto r = solve(defs, players, ratings, 0.5);
+            QCOMPARE(r.startingOop.value(QStringLiteral("MR")).playerUid, QStringLiteral("star"));
+            QCOMPARE(r.startingOop.value(QStringLiteral("ML")).playerUid, QStringLiteral("a"));
+            QCOMPARE(r.startingIp.value(QStringLiteral("AML")).playerUid, QStringLiteral("star"));
+            QCOMPARE(r.startingIp.value(QStringLiteral("AMR")).playerUid, QStringLiteral("a"));
+        });
     }
 
     void primaryRolePinsItsPhase()

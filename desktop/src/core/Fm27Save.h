@@ -20,6 +20,8 @@
 #include <array>
 #include <cstdint>
 #include <functional>
+#include <optional>
+#include <utility>
 
 namespace fm::fm27save {
 
@@ -148,5 +150,14 @@ bool isKnownBuild(const QString &build);
 
 // fog_of_war: count (u32) at 17, then per entry u8 knowledge + u32 (pindex + 1).
 bool parseFogOfWar(const QByteArray &section, QHash<quint32, int> *out);
+
+// The Unique ID that closes a player record: searches [searchStart, searchEnd)
+// for pindex + 1 followed by a doubled id above uidFloor (the record's id
+// field) and at most uidCeiling (the next record's). Returns its offset and
+// the id, or nothing when there is no single match.
+std::optional<std::pair<qint64, quint32>> closingHeader(const QByteArray &db, quint32 pindex,
+                                                        qint64 searchStart, qint64 searchEnd,
+                                                        quint32 uidFloor,
+                                                        std::optional<quint32> uidCeiling);
 
 } // namespace fm::fm27save

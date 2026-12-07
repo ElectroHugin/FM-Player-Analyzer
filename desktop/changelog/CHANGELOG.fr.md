@@ -3,6 +3,15 @@
 <!-- French translation of CHANGELOG.md, shown in the app ("What's new").
      Only the newest versions are translated; older ones show in English. -->
 
+## Unreleased
+
+## 2.3.3 – 2026-12-07
+
+- Meilleur XI FM27 : les joueurs gardent leur côté entre les deux compositions (la gauche reste à gauche, la droite à droite) ; seuls les ailiers de la ligne des milieux offensifs peuvent permuter. Au choix Strict, Équilibré (par défaut) ou Libre, ou ligne par ligne, sous Paramètres → Effectif et analyse → Composition automatique. Les places fixées par clic droit ne sont pas limitées.
+- Quand deux compositions sont presque égales (jusqu'à 2 DWRS pour toute l'équipe, réglable), celle qui a le plus de joueurs à leur poste naturel l'emporte.
+- Corrigé : la tolérance DWRS pour des chemins plus courts était enregistrée à 1 au maximum ; les valeurs jusqu'à 20 sont désormais conservées. L'aperçu de la connaissance du poste dans les paramètres n'est plus coupé.
+- Corrigé : certaines sauvegardes FM27 ne pouvaient pas être importées (« the save layout … differs from the known builds »). Les joueurs créés au cours d'une carrière pouvaient masquer l'Unique ID d'autres joueurs.
+
 ## 2.3.2 – 2026-12-06
 
 - Nouvelles langues de l'interface : chinois simplifié (简体中文, proposé par la communauté), français, italien, espagnol et russe. À choisir dans le menu Langue. Le français, l'italien, l'espagnol et le russe ont été traduits avec un outil d'IA et ne sont pas encore relus par des locuteurs natifs ; les corrections sont les bienvenues sous forme de ticket Translation.

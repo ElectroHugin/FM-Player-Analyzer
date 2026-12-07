@@ -80,6 +80,8 @@ void SquadBuilder::reloadConfig()
     m_naturalPosMultiplier = m_config.selectionBonus(QStringLiteral("natural_position"));
     m_offPositionFactor = m_config.offPositionFactor();
     m_familiarity = m_config.familiarityCurve();
+    m_sideRules = m_config.sideSwitchRules();
+    m_familiarityTieTolerance = m_config.familiarityTieTolerance();
 
     m_aptWeights.clear();
     for (const QString &apt : fieldPlayerAptOptions())
@@ -649,6 +651,7 @@ TwoPhaseSquadResult SquadBuilder::calculateTwoPhaseSquad(const std::vector<const
         QString apt;
         bool offPosition = false; // stand-in without the slot's position
         double positionFactor = 1.0; // familiarity curve or off-position factor
+        int familiarity = 0; // 1-20 with the slot's positions (20 = in goal or listed without values)
     };
     // Game positions per slot, built once per call (not per player).
     QHash<QString, QStringList> allowedBySlot;
@@ -724,6 +727,10 @@ TwoPhaseSquadResult SquadBuilder::calculateTwoPhaseSquad(const std::vector<const
         // value, otherwise when the slot is outside his listed positions.
         o.offPosition = rated && !goalkeeper ? positionFactor < 1.0 : !fits;
         o.positionFactor = positionFactor;
+        o.familiarity = goalkeeper ? 20
+                        : rated    ? PositionFamiliarity::best(player.positionRatings, allowed)
+                        : fits     ? 20
+                                   : 0;
         o.apt = player.agreedPlayingTime.isEmpty() ? QStringLiteral("None")
                                                    : player.agreedPlayingTime;
         const double aptWeight = applyAptWeight ? m_aptWeights.value(o.apt, 1.0) : 1.0;
@@ -770,12 +777,6 @@ TwoPhaseSquadResult SquadBuilder::calculateTwoPhaseSquad(const std::vector<const
         const int nIp = static_cast<int>(ipSlots.size());
         const int nOop = static_cast<int>(oopSlots.size());
         const int nPlayers = static_cast<int>(available.size());
-        // Nodes: 0 source, 1 sink, ip slots, player in, player out, oop slots.
-        const int ipBase = 2;
-        const int inBase = ipBase + nIp;
-        const int outBase = inBase + nPlayers;
-        const int oopBase = outBase + nPlayers;
-
         constexpr double kScale = 1e4;
         // > the largest possible total of scaled scores (11 x 2 x 100 x weights).
         double maxScore = 0.0;
@@ -800,79 +801,287 @@ TwoPhaseSquadResult SquadBuilder::calculateTwoPhaseSquad(const std::vector<const
                     maxScore = std::max(maxScore, oopOpt[static_cast<size_t>(p)].back()->score);
             }
         }
-        const std::int64_t halfReward =
-            std::llround(maxScore * kScale) * std::max(nIp, nOop) + 1;
+        // Strictly in this order: most players placed, fewest side switches
+        // the rules forbid (only taken when a place would stay empty
+        // otherwise), highest value. scoreCap > any team total, including the
+        // familiarity reward of the tie rule below.
+        const int maxSlots = std::max(nIp, nOop);
+        const std::int64_t scoreCap =
+            std::llround(maxScore * kScale + 20.0 * kScale * m_familiarityTieTolerance) * 2 * maxSlots + 1;
+        const std::int64_t crossPenalty = scoreCap;
+        const std::int64_t halfReward = crossPenalty * maxSlots + scoreCap;
 
-        // Builds and solves the flow; `penalty` is charged per placed player of
-        // the limited group (XiLimit), 0 = no limit.
-        struct Solved {
-            std::unique_ptr<MinCostFlow> flow;
-            std::vector<std::vector<int>> ipEdge, oopEdge;
+        // Lanes (side switches, SideSwitch): every lane of a player joins a set
+        // of slots with the ball to a set of slots without it so that each
+        // pair in it is allowed. Without restrictions, and for players with a
+        // manual bridge, one lane takes every pair (the plain flow).
+        struct Lane {
+            std::vector<bool> ip;
+            std::vector<bool> oop;
+            bool forbidden = false; // any pair, at crossPenalty: never leave a place empty
         };
-        const auto solveWith = [&](std::int64_t penalty) {
-            Solved solved;
-            solved.flow = std::make_unique<MinCostFlow>(oopBase + nOop);
-            MinCostFlow &flow = *solved.flow;
-            std::vector<std::vector<int>> &ipEdge = solved.ipEdge;
-            std::vector<std::vector<int>> &oopEdge = solved.oopEdge;
+        std::vector<std::vector<Lane>> lanes(static_cast<size_t>(nPlayers));
+        std::vector<bool> freeSides(static_cast<size_t>(nPlayers), true);
+        for (int p = 0; p < nPlayers; ++p) {
+            const auto &ipRow = ipOpt[static_cast<size_t>(p)];
+            const auto &oopRow = oopOpt[static_cast<size_t>(p)];
+            const bool anyIp = std::any_of(ipRow.cbegin(), ipRow.cend(),
+                                           [](const auto &o) { return o.has_value(); });
+            const bool anyOop = std::any_of(oopRow.cbegin(), oopRow.cend(),
+                                            [](const auto &o) { return o.has_value(); });
+            if (!anyIp || !anyOop)
+                continue; // must fit both line-ups
+            const bool free = m_sideRules.unrestricted()
+                              || fixed.contains(available[static_cast<size_t>(p)]->uid);
+            freeSides[static_cast<size_t>(p)] = free;
+            std::vector<Lane> &own = lanes[static_cast<size_t>(p)];
+            for (int j = 0; j < nOop; ++j) {
+                if (!oopRow[static_cast<size_t>(j)])
+                    continue;
+                std::vector<bool> mask(static_cast<size_t>(nIp), false);
+                bool any = false;
+                for (int k = 0; k < nIp; ++k) {
+                    const bool ok = ipRow[static_cast<size_t>(k)].has_value()
+                                    && (free || SideSwitch::allows(m_sideRules, ipSlots[k], oopSlots[j]));
+                    mask[static_cast<size_t>(k)] = ok;
+                    any |= ok;
+                }
+                if (!any)
+                    continue;
+                auto it = std::find_if(own.begin(), own.end(),
+                                       [&](const Lane &lane) { return lane.ip == mask; });
+                if (it == own.end()) {
+                    own.push_back({mask, std::vector<bool>(static_cast<size_t>(nOop), false)});
+                    it = own.end() - 1;
+                }
+                it->oop[static_cast<size_t>(j)] = true;
+            }
+            if (!free) {
+                bool restricted = false;
+                for (int k = 0; k < nIp && !restricted; ++k)
+                    for (int j = 0; j < nOop && !restricted; ++j)
+                        restricted = ipRow[static_cast<size_t>(k)] && oopRow[static_cast<size_t>(j)]
+                                     && !SideSwitch::allows(m_sideRules, ipSlots[k], oopSlots[j]);
+                if (restricted) {
+                    Lane any{std::vector<bool>(static_cast<size_t>(nIp)),
+                             std::vector<bool>(static_cast<size_t>(nOop)), true};
+                    for (int k = 0; k < nIp; ++k)
+                        any.ip[static_cast<size_t>(k)] = ipRow[static_cast<size_t>(k)].has_value();
+                    for (int j = 0; j < nOop; ++j)
+                        any.oop[static_cast<size_t>(j)] = oopRow[static_cast<size_t>(j)].has_value();
+                    own.push_back(std::move(any));
+                }
+            }
+        }
+        int laneCount = 0;
+        for (const auto &own : lanes)
+            laneCount += static_cast<int>(own.size());
+
+        // One selection: per player (ip slot, oop slot), -1 = not placed.
+        struct Solved {
+            std::vector<std::pair<int, int>> place;
+            std::int64_t cost = 0;
+        };
+        // Flow with lanes: source -> ip slot -> lane in -> lane out -> oop
+        // slot -> sink. A fixed reward per placed player (split over his two
+        // edges) outweighs any score, so the most players are placed first,
+        // then the value is maximal. `penalty` is charged per placed player of
+        // the limited group (XiLimit), `lambda` rewards familiarity (scaled
+        // units per point, the tie rule). A player may use only the lanes
+        // `allow` leaves open; *conflict receives a player who uses more than
+        // one lane (-1 = none) and *conflictLane one of them.
+        using Allow = std::vector<std::vector<bool>>;
+        const int ipBase = 2;
+        const int oopBase = ipBase + nIp;
+        const int laneBase = oopBase + nOop;
+        const auto relax = [&](std::int64_t penalty, double lambda, const Allow &allow,
+                               int *conflict, int *conflictLane, bool chargeCross = true) {
+            MinCostFlow flow(laneBase + 2 * laneCount);
             for (int k = 0; k < nIp; ++k)
                 flow.addEdge(0, ipBase + k, 1, 0);
             for (int j = 0; j < nOop; ++j)
                 flow.addEdge(oopBase + j, 1, 1, 0);
-            ipEdge.assign(static_cast<size_t>(nPlayers), std::vector<int>(static_cast<size_t>(nIp), -1));
-            oopEdge.assign(static_cast<size_t>(nPlayers), std::vector<int>(static_cast<size_t>(nOop), -1));
+            struct LaneEdges {
+                int p = 0;
+                int lane = 0;
+                int through = -1;
+                std::vector<std::pair<int, int>> ip, oop; // (slot, edge)
+            };
+            std::vector<LaneEdges> laneEdges;
+            int node = laneBase;
             for (int p = 0; p < nPlayers; ++p) {
-                bool anyIp = false;
-                bool anyOop = false;
-                for (int k = 0; k < nIp; ++k)
-                    anyIp |= ipOpt[static_cast<size_t>(p)][static_cast<size_t>(k)].has_value();
-                for (int j = 0; j < nOop; ++j)
-                    anyOop |= oopOpt[static_cast<size_t>(p)][static_cast<size_t>(j)].has_value();
-                if (!anyIp || !anyOop)
-                    continue; // must fit both line-ups
+                const auto &own = lanes[static_cast<size_t>(p)];
                 const bool limited =
                     penalty > 0 && limit.uids.contains(available[static_cast<size_t>(p)]->uid);
-                flow.addEdge(inBase + p, outBase + p, 1, limited ? penalty : 0);
-                for (int k = 0; k < nIp; ++k) {
-                    if (const auto &o = ipOpt[static_cast<size_t>(p)][static_cast<size_t>(k)]) {
-                        ipEdge[static_cast<size_t>(p)][static_cast<size_t>(k)] = flow.addEdge(
-                            ipBase + k, inBase + p, 1,
-                            -(halfReward + std::llround(ipShare * o->score * kScale)));
+                for (int l = 0; l < static_cast<int>(own.size()); ++l) {
+                    const int in = node++;
+                    const int out = node++;
+                    if (!allow[static_cast<size_t>(p)][static_cast<size_t>(l)])
+                        continue;
+                    LaneEdges edges;
+                    edges.p = p;
+                    edges.lane = l;
+                    const Lane &lane = own[static_cast<size_t>(l)];
+                    edges.through = flow.addEdge(in, out, 1,
+                                                 (limited ? penalty : 0)
+                                                     + (lane.forbidden && chargeCross ? crossPenalty : 0));
+                    for (int k = 0; k < nIp; ++k) {
+                        if (!lane.ip[static_cast<size_t>(k)])
+                            continue;
+                        const Option &o = *ipOpt[static_cast<size_t>(p)][static_cast<size_t>(k)];
+                        edges.ip.push_back({k, flow.addEdge(ipBase + k, in, 1,
+                                                             -(halfReward
+                                                               + std::llround(ipShare * (o.score * kScale
+                                                                                         + lambda * o.familiarity))))});
                     }
-                }
-                for (int j = 0; j < nOop; ++j) {
-                    if (const auto &o = oopOpt[static_cast<size_t>(p)][static_cast<size_t>(j)]) {
-                        oopEdge[static_cast<size_t>(p)][static_cast<size_t>(j)] = flow.addEdge(
-                            outBase + p, oopBase + j, 1,
-                            -(halfReward + std::llround((1.0 - ipShare) * o->score * kScale)));
+                    for (int j = 0; j < nOop; ++j) {
+                        if (!lane.oop[static_cast<size_t>(j)])
+                            continue;
+                        const Option &o = *oopOpt[static_cast<size_t>(p)][static_cast<size_t>(j)];
+                        edges.oop.push_back({j, flow.addEdge(out, oopBase + j, 1,
+                                                              -(halfReward
+                                                                + std::llround((1.0 - ipShare)
+                                                                               * (o.score * kScale
+                                                                                  + lambda * o.familiarity))))});
                     }
+                    laneEdges.push_back(std::move(edges));
                 }
             }
-
-            flow.solve(0, 1, std::min(nIp, nOop));
+            Solved solved;
+            solved.cost = flow.solve(0, 1, std::min(nIp, nOop)).second;
+            solved.place.assign(static_cast<size_t>(nPlayers), {-1, -1});
+            *conflict = -1;
+            for (const LaneEdges &edges : laneEdges) {
+                if (flow.flowOn(edges.through) <= 0)
+                    continue;
+                auto &place = solved.place[static_cast<size_t>(edges.p)];
+                if (place.first >= 0 && *conflict < 0) {
+                    *conflict = edges.p;
+                    *conflictLane = edges.lane;
+                }
+                for (const auto &[k, e] : edges.ip)
+                    if (flow.flowOn(e) > 0)
+                        place.first = k;
+                for (const auto &[j, e] : edges.oop)
+                    if (flow.flowOn(e) > 0)
+                        place.second = j;
+            }
             return solved;
+        };
+        // Exact selection under the lanes: branch on a player who uses two
+        // lanes (only this lane / every other lane), prune by the relaxed
+        // cost. Conflicts are rare, a budget keeps odd cases bounded.
+        // Without rules: a player's "any pair" lane alone, where he has one.
+        Allow freeOnly(static_cast<size_t>(nPlayers));
+        bool anyForbidden = false;
+        for (int p = 0; p < nPlayers; ++p) {
+            const auto &own = lanes[static_cast<size_t>(p)];
+            const bool hasAny = std::any_of(own.cbegin(), own.cend(),
+                                            [](const Lane &lane) { return lane.forbidden; });
+            anyForbidden |= hasAny;
+            auto &mine = freeOnly[static_cast<size_t>(p)];
+            mine.resize(own.size());
+            for (size_t l = 0; l < own.size(); ++l)
+                mine[l] = !hasAny || own[l].forbidden;
+        }
+        const auto respectsRules = [&](const Solved &s) {
+            for (int p = 0; p < nPlayers; ++p) {
+                const auto [k, j] = s.place[static_cast<size_t>(p)];
+                if (k >= 0 && j >= 0 && !freeSides[static_cast<size_t>(p)]
+                    && !SideSwitch::allows(m_sideRules, ipSlots[k], oopSlots[j]))
+                    return false;
+            }
+            return true;
+        };
+        // The lanes that cross the rules are only opened when the team would
+        // otherwise stay smaller than without any rules.
+        bool fallback = false;
+        const auto solveWith = [&](std::int64_t penalty, double lambda) {
+            Allow all(static_cast<size_t>(nPlayers));
+            for (int p = 0; p < nPlayers; ++p) {
+                const auto &own = lanes[static_cast<size_t>(p)];
+                auto &mine = all[static_cast<size_t>(p)];
+                mine.resize(own.size());
+                for (size_t l = 0; l < own.size(); ++l)
+                    mine[l] = fallback || !own[l].forbidden;
+            }
+            if (anyForbidden) {
+                // Fast path: the best team without rules already keeps them
+                // (the usual case) -- then it is also the best with them.
+                int conflict = -1;
+                int conflictLane = -1;
+                Solved unrestricted = relax(penalty, lambda, freeOnly, &conflict, &conflictLane, false);
+                if (respectsRules(unrestricted))
+                    return unrestricted;
+            }
+            std::optional<Solved> best;
+            int budget = 256;
+            std::function<void(const Allow &)> branch = [&](const Allow &allow) {
+                if (budget-- <= 0)
+                    return;
+                int conflict = -1;
+                int conflictLane = -1;
+                Solved relaxed = relax(penalty, lambda, allow, &conflict, &conflictLane);
+                if (best && relaxed.cost >= best->cost)
+                    return;
+                if (conflict < 0) {
+                    best = std::move(relaxed);
+                    return;
+                }
+                Allow only = allow;
+                auto &mine = only[static_cast<size_t>(conflict)];
+                std::fill(mine.begin(), mine.end(), false);
+                mine[static_cast<size_t>(conflictLane)] = true;
+                branch(only);
+                Allow others = allow;
+                others[static_cast<size_t>(conflict)][static_cast<size_t>(conflictLane)] = false;
+                branch(others);
+            };
+            branch(all);
+            if (!best) {
+                // Budget spent without a feasible selection: one lane each.
+                Allow single = all;
+                for (auto &mine : single)
+                    for (size_t l = 1; l < mine.size(); ++l)
+                        mine[l] = false;
+                int conflict = -1;
+                int conflictLane = -1;
+                best = relax(penalty, lambda, single, &conflict, &conflictLane);
+            }
+            return *best;
         };
         const auto limitedPlaced = [&](const Solved &solved) {
             int count = 0;
             for (int p = 0; p < nPlayers; ++p) {
-                if (!limit.uids.contains(available[static_cast<size_t>(p)]->uid))
-                    continue;
-                for (const int e : solved.ipEdge[static_cast<size_t>(p)])
-                    if (e >= 0 && solved.flow->flowOn(e) > 0)
-                        ++count;
+                if (solved.place[static_cast<size_t>(p)].first >= 0
+                    && limit.uids.contains(available[static_cast<size_t>(p)]->uid))
+                    ++count;
             }
             return count;
         };
-        Solved solved = solveWith(0);
+        const auto placedIn = [&](const Solved &s) {
+            return static_cast<int>(std::count_if(s.place.cbegin(), s.place.cend(),
+                                                  [](const auto &place) { return place.first >= 0; }));
+        };
+        std::int64_t penalty = 0;
+        Solved solved = solveWith(0, 0.0);
+        if (anyForbidden) {
+            int conflict = -1;
+            int conflictLane = -1;
+            if (placedIn(relax(0, 0.0, freeOnly, &conflict, &conflictLane, false)) > placedIn(solved)) {
+                fallback = true;
+                solved = solveWith(0, 0.0);
+            }
+        }
         if (limit.active() && limitedPlaced(solved) > limit.max) {
             // Smallest penalty that keeps the cap (Lagrangian relaxation); at
             // the upper end placing a limited player is never worth it.
             std::int64_t lo = 0;
             std::int64_t hi = 2 * halfReward + 2 * (std::llround(maxScore * kScale) + 1);
-            Solved best;
+            std::optional<Solved> best;
             while (lo + 1 < hi) {
                 const std::int64_t mid = lo + (hi - lo) / 2;
-                Solved trial = solveWith(mid);
+                Solved trial = solveWith(mid, 0.0);
                 if (limitedPlaced(trial) <= limit.max) {
                     hi = mid;
                     best = std::move(trial);
@@ -880,11 +1089,62 @@ TwoPhaseSquadResult SquadBuilder::calculateTwoPhaseSquad(const std::vector<const
                     lo = mid;
                 }
             }
-            solved = best.flow ? std::move(best) : solveWith(hi);
+            penalty = hi;
+            solved = best ? std::move(*best) : solveWith(hi, 0.0);
         }
-        const MinCostFlow &flow = *solved.flow;
-        const std::vector<std::vector<int>> &ipEdge = solved.ipEdge;
-        const std::vector<std::vector<int>> &oopEdge = solved.oopEdge;
+
+        // Tie rule: within the familiarity allowance (DWRS over the whole
+        // team) the team whose players know their positions best wins. The
+        // largest familiarity reward that keeps the team inside the allowance
+        // (Lagrangian, as for the cap above).
+        struct Totals {
+            int placed = 0;
+            double rating = 0.0;
+            double score = 0.0;
+            bool improvable = false;
+        };
+        const auto totalsOf = [&](const Solved &s) {
+            Totals t;
+            for (int p = 0; p < nPlayers; ++p) {
+                const auto [k, j] = s.place[static_cast<size_t>(p)];
+                if (k < 0 || j < 0)
+                    continue;
+                const Option &a = *ipOpt[static_cast<size_t>(p)][static_cast<size_t>(k)];
+                const Option &b = *oopOpt[static_cast<size_t>(p)][static_cast<size_t>(j)];
+                ++t.placed;
+                t.rating += ipShare * a.rating + (1.0 - ipShare) * b.rating;
+                t.score += ipShare * a.score + (1.0 - ipShare) * b.score;
+                t.improvable |= a.familiarity < 20 || b.familiarity < 20;
+            }
+            return t;
+        };
+        const double tieTolerance = m_familiarityTieTolerance;
+        const Totals base = totalsOf(solved);
+        if (tieTolerance > 0.0 && base.improvable) {
+            const auto withinAllowance = [&](const Solved &s) {
+                const Totals t = totalsOf(s);
+                return t.placed == base.placed && t.rating >= base.rating - tieTolerance - 1e-9
+                       && t.score >= base.score - tieTolerance - 1e-9
+                       && (!limit.active() || limitedPlaced(s) <= limit.max);
+            };
+            // One familiarity point is worth at most this much score (scaled).
+            double lo = 0.0;
+            double hi = kScale * tieTolerance;
+            Solved top = solveWith(penalty, hi);
+            const bool topWithin = withinAllowance(top);
+            if (topWithin)
+                solved = std::move(top);
+            for (int step = 0; !topWithin && step < 5; ++step) {
+                const double mid = (lo + hi) / 2.0;
+                Solved trial = solveWith(penalty, mid);
+                if (withinAllowance(trial)) {
+                    lo = mid;
+                    solved = std::move(trial);
+                } else {
+                    hi = mid;
+                }
+            }
+        }
 
         std::vector<int> selected;
         std::vector<BridgeAssignment::Option> original;
@@ -901,18 +1161,7 @@ TwoPhaseSquadResult SquadBuilder::calculateTwoPhaseSquad(const std::vector<const
                 std::hypot(delta.x() * 68.0, delta.y() * 105.0)};
         };
         for (int p = 0; p < nPlayers; ++p) {
-            int ipK = -1;
-            int oopJ = -1;
-            for (int k = 0; k < nIp; ++k) {
-                const int e = ipEdge[static_cast<size_t>(p)][static_cast<size_t>(k)];
-                if (e >= 0 && flow.flowOn(e) > 0)
-                    ipK = k;
-            }
-            for (int j = 0; j < nOop; ++j) {
-                const int e = oopEdge[static_cast<size_t>(p)][static_cast<size_t>(j)];
-                if (e >= 0 && flow.flowOn(e) > 0)
-                    oopJ = j;
-            }
+            const auto [ipK, oopJ] = solved.place[static_cast<size_t>(p)];
             if (ipK < 0 || oopJ < 0)
                 continue;
             selected.push_back(p);
@@ -922,7 +1171,9 @@ TwoPhaseSquadResult SquadBuilder::calculateTwoPhaseSquad(const std::vector<const
                 if (!ipOpt[p][ip])
                     continue;
                 for (int oop = 0; oop < nOop; ++oop) {
-                    if (oopOpt[p][oop])
+                    if (oopOpt[p][oop]
+                        && (freeSides[static_cast<size_t>(p)]
+                            || SideSwitch::allows(m_sideRules, ipSlots[ip], oopSlots[oop])))
                         choices.push_back(bridgeOption(p, ip, oop));
                 }
             }

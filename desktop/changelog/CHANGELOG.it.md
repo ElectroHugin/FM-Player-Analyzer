@@ -3,6 +3,15 @@
 <!-- Italian translation of CHANGELOG.md, shown in the app ("What's new").
      Only the newest versions are translated; older ones show in English. -->
 
+## Unreleased
+
+## 2.3.3 – 2026-12-07
+
+- Migliore XI FM27: i giocatori mantengono la loro fascia tra le due formazioni (la sinistra resta a sinistra, la destra a destra); solo le ali sulla linea della trequarti possono scambiarsi. Si sceglie Rigido, Bilanciato (predefinito) o Libero, oppure linea per linea, in Impostazioni → Rosa e analisi → Formazione automatica. I posti fissati con il clic destro non sono limitati.
+- Quando due formazioni sono quasi uguali (fino a 2 DWRS per l'intera squadra, regolabile), vince quella con più giocatori nelle loro posizioni naturali.
+- Corretto: la tolleranza DWRS per percorsi più brevi veniva salvata al massimo come 1; ora i valori fino a 20 restano. L'anteprima della familiarità con la posizione nelle impostazioni non è più tagliata.
+- Corretto: alcuni salvataggi di FM27 non si potevano importare («the save layout … differs from the known builds»). I giocatori creati durante una carriera potevano nascondere l'Unique ID di altri giocatori.
+
 ## 2.3.2 – 2026-12-06
 
 - Nuove lingue dell'interfaccia: cinese semplificato (简体中文, contributo della community), francese, italiano, spagnolo e russo. Si scelgono nel menu Lingua. Francese, italiano, spagnolo e russo sono stati tradotti con uno strumento di IA e non sono ancora stati revisionati da madrelingua; le correzioni sono benvenute come segnalazione Translation.
